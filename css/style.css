@@ -31,7 +31,11 @@
   --lane-babytalk: #a3713e;
   --lane-pikler: #735f8a;
   --lane-play: #995e6f;
+  /* Illustrations are dark line art on white: multiplied onto light paper,
+     or inverted and screened onto a dark plate in the dark themes. */
   --illus-paper: #faf9f5;
+  --illus-filter: none;
+  --illus-blend: multiply;
 }
 
 [data-theme="dark"] {
@@ -58,7 +62,9 @@
   --lane-babytalk: #c79c6c;
   --lane-pikler: #a694ba;
   --lane-play: #c28e9c;
-  --illus-paper: #dad8d0;
+  --illus-paper: #2a2f2d;
+  --illus-filter: invert(1) hue-rotate(180deg) brightness(0.82);
+  --illus-blend: screen;
 }
 
 [data-theme="night"] {
@@ -85,7 +91,9 @@
   --lane-babytalk: #c0935c;
   --lane-pikler: #a1868f;
   --lane-play: #b37e74;
-  --illus-paper: #cabaa4;
+  --illus-paper: #272019;
+  --illus-filter: invert(1) hue-rotate(180deg) sepia(0.55) brightness(0.62);
+  --illus-blend: screen;
 }
 
 *,
@@ -667,7 +675,8 @@ a:focus-visible {
   height: 100%;
   object-fit: contain;
   display: block;
-  mix-blend-mode: multiply;
+  filter: var(--illus-filter);
+  mix-blend-mode: var(--illus-blend);
 }
 
 /* No illustration for this topic, or the image failed to load */
