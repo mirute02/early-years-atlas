@@ -31,6 +31,9 @@
   --lane-babytalk: #a3713e;
   --lane-pikler: #735f8a;
   --lane-play: #995e6f;
+  /* Illustrations are dark line art on white, multiplied onto this paper
+     colour. Dark themes use a dim mid-tone paper rather than inverting the
+     image, which would turn faces into dark negatives. */
   --illus-paper: #faf9f5;
 }
 
@@ -58,7 +61,7 @@
   --lane-babytalk: #c79c6c;
   --lane-pikler: #a694ba;
   --lane-play: #c28e9c;
-  --illus-paper: #dad8d0;
+  --illus-paper: #8d8f88;
 }
 
 [data-theme="night"] {
@@ -85,7 +88,7 @@
   --lane-babytalk: #c0935c;
   --lane-pikler: #a1868f;
   --lane-play: #b37e74;
-  --illus-paper: #cabaa4;
+  --illus-paper: #7a6a58;
 }
 
 *,
@@ -668,6 +671,15 @@ a:focus-visible {
   object-fit: contain;
   display: block;
   mix-blend-mode: multiply;
+}
+
+/* No illustration for this topic, or the image failed to load */
+.illus-plate--empty::before {
+  content: "";
+  width: 30%;
+  aspect-ratio: 1;
+  border: 2px dashed var(--border);
+  border-radius: 50%;
 }
 
 .topic-top {
