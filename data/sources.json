@@ -241,6 +241,328 @@
       "journal": "Primary Book Reference (Overview link: Wikipedia)",
       "evidenceType": "practice",
       "url": "https://en.wikipedia.org/wiki/Waldorf_education"
+    },
+    "kuhl2003": {
+      "id": "kuhl2003",
+      "short": "Kuhl et al. (2003) PNAS",
+      "authors": "Kuhl PK, Tsao FM, Liu HM",
+      "year": 2003,
+      "title": "Foreign-language experience in infancy: effects of short-term exposure and social interaction on phonetic learning",
+      "journal": "PNAS, 100(15), 9096-9101",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12861072/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC166444"
+    },
+    "goldstein2008": {
+      "id": "goldstein2008",
+      "short": "Goldstein & Schwade (2008) Psychol Sci",
+      "authors": "Goldstein MH, Schwade JA",
+      "year": 2008,
+      "title": "Social feedback to infants' babbling facilitates rapid phonological learning",
+      "journal": "Psychological Science, 19(5), 515-523",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18466414/"
+    },
+    "bergelson2012": {
+      "id": "bergelson2012",
+      "short": "Bergelson & Swingley (2012) PNAS",
+      "authors": "Bergelson E, Swingley D",
+      "year": 2012,
+      "title": "At 6-9 months, human infants know the meanings of many common nouns",
+      "journal": "PNAS, 109(9), 3253-3258",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22331874/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3295309"
+    },
+    "tomasello1986": {
+      "id": "tomasello1986",
+      "short": "Tomasello & Farrar (1986) Child Dev",
+      "authors": "Tomasello M, Farrar MJ",
+      "year": 1986,
+      "title": "Joint attention and early language",
+      "journal": "Child Development, 57(6), 1454-1463",
+      "evidenceType": "longitudinal",
+      "url": "https://doi.org/10.1111/j.1467-8624.1986.tb00470.x"
+    },
+    "weisleder2013": {
+      "id": "weisleder2013",
+      "short": "Weisleder & Fernald (2013) Psychol Sci",
+      "authors": "Weisleder A, Fernald A",
+      "year": 2013,
+      "title": "Talking to children matters: early language experience strengthens processing and builds vocabulary",
+      "journal": "Psychological Science, 24(11), 2143-2152",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24022649/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5510534"
+    },
+    "christakis2009": {
+      "id": "christakis2009",
+      "short": "Christakis et al. (2009) Arch Pediatr Adolesc Med",
+      "authors": "Christakis DA, Gilkerson J, Richards JA, Zimmerman FJ, Garrison MM, Xu D, et al.",
+      "year": 2009,
+      "title": "Audible television and decreased adult words, infant vocalizations, and conversational turns: a population-based study",
+      "journal": "Archives of Pediatrics & Adolescent Medicine, 163(6), 554-558",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19487612/"
+    },
+    "sosa2016": {
+      "id": "sosa2016",
+      "short": "Sosa (2016) JAMA Pediatr",
+      "authors": "Sosa AV",
+      "year": 2016,
+      "title": "Association of the Type of Toy Used During Play With the Quantity and Quality of Parent-Infant Communication",
+      "journal": "JAMA Pediatrics, 170(2), 132-137",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26720437/"
+    },
+    "rowe2012": {
+      "id": "rowe2012",
+      "short": "Rowe (2012) Child Dev",
+      "authors": "Rowe ML",
+      "year": 2012,
+      "title": "A longitudinal investigation of the role of quantity and quality of child-directed speech in vocabulary development",
+      "journal": "Child Development, 83(5), 1762-1774",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22716950/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440540"
+    },
+    "mol2008": {
+      "id": "mol2008",
+      "short": "Mol et al. (2008) Early Educ Dev",
+      "authors": "Mol SE, Bus AG, de Jong MT, Smeets DJH",
+      "year": 2008,
+      "title": "Added value of dialogic parent-child book readings: a meta-analysis",
+      "journal": "Early Education and Development, 19(1), 7-26",
+      "evidenceType": "meta",
+      "url": "https://doi.org/10.1080/10409280701838603"
+    },
+    "salmon2016": {
+      "id": "salmon2016",
+      "short": "Salmon & Reese (2016) Curr Dir Psychol Sci",
+      "authors": "Salmon K, Reese E",
+      "year": 2016,
+      "title": "The Benefits of Reminiscing With Young Children",
+      "journal": "Current Directions in Psychological Science, 25(4), 233-238",
+      "evidenceType": "review",
+      "url": "https://doi.org/10.1177/0963721416655100"
+    },
+    "harvard_5steps": {
+      "id": "harvard_5steps",
+      "short": "Harvard CDC: 5 Steps for Serve and Return",
+      "authors": "Center on the Developing Child at Harvard University",
+      "year": 2019,
+      "title": "5 Steps for Brain-Building Serve and Return",
+      "journal": "Center on the Developing Child at Harvard University (practice guide)",
+      "evidenceType": "guideline",
+      "url": "https://developingchild.harvard.edu/resources/briefs/5-steps-for-brain-building-serve-and-return/"
+    },
+    "harvard_ef_guide": {
+      "id": "harvard_ef_guide",
+      "short": "Harvard CDC: Executive Function Activities Guide",
+      "authors": "Center on the Developing Child at Harvard University",
+      "year": 2014,
+      "title": "Enhancing and Practicing Executive Function Skills with Children from Infancy to Adolescence",
+      "journal": "Center on the Developing Child at Harvard University (activities guide)",
+      "evidenceType": "guideline",
+      "url": "https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/"
+    },
+    "tronick1989": {
+      "id": "tronick1989",
+      "short": "Tronick & Cohn (1989) Child Dev",
+      "authors": "Tronick EZ, Cohn JF",
+      "year": 1989,
+      "title": "Infant-mother face-to-face interaction: age and gender differences in coordination and the occurrence of miscoordination",
+      "journal": "Child Development, 60(1), 85-92",
+      "evidenceType": "longitudinal",
+      "url": "https://doi.org/10.2307/1131074"
+    },
+    "bakermans2003": {
+      "id": "bakermans2003",
+      "short": "Bakermans-Kranenburg et al. (2003) Psychol Bull",
+      "authors": "Bakermans-Kranenburg MJ, van IJzendoorn MH, Juffer F",
+      "year": 2003,
+      "title": "Less is more: meta-analyses of sensitivity and attachment interventions in early childhood",
+      "journal": "Psychological Bulletin, 129(2), 195-215",
+      "evidenceType": "meta",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12696839/",
+      "openAccessUrl": "https://hdl.handle.net/1887/2348"
+    },
+    "feldman2014": {
+      "id": "feldman2014",
+      "short": "Feldman et al. (2014) Biol Psychiatry",
+      "authors": "Feldman R, Rosenthal Z, Eidelman AI",
+      "year": 2014,
+      "title": "Maternal-preterm skin-to-skin contact enhances child physiologic organization and cognitive control across the first 10 years of life",
+      "journal": "Biological Psychiatry, 75(1), 56-64",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24094511/"
+    },
+    "gunderson2013": {
+      "id": "gunderson2013",
+      "short": "Gunderson et al. (2013) Child Dev",
+      "authors": "Gunderson EA, Gripshover SJ, Romero C, Dweck CS, Goldin-Meadow S, Levine SC",
+      "year": 2013,
+      "title": "Parent praise to 1- to 3-year-olds predicts children's motivational frameworks 5 years later",
+      "journal": "Child Development, 84(5), 1526-1541",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23397904/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655123"
+    },
+    "henderlong2002": {
+      "id": "henderlong2002",
+      "short": "Henderlong & Lepper (2002) Psychol Bull",
+      "authors": "Henderlong J, Lepper MR",
+      "year": 2002,
+      "title": "The effects of praise on children's intrinsic motivation: a review and synthesis",
+      "journal": "Psychological Bulletin, 128(5), 774-795",
+      "evidenceType": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12206194/"
+    },
+    "lillard2013": {
+      "id": "lillard2013",
+      "short": "Lillard et al. (2013) Psychol Bull",
+      "authors": "Lillard AS, Lerner MD, Hopkins EJ, Dore RA, Smith ED, Palmquist CM",
+      "year": 2013,
+      "title": "The impact of pretend play on children's development: a review of the evidence",
+      "journal": "Psychological Bulletin, 139(1), 1-34",
+      "evidenceType": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22905949/"
+    },
+    "barker2014": {
+      "id": "barker2014",
+      "short": "Barker et al. (2014) Front Psychol",
+      "authors": "Barker JE, Semenov AD, Michaelson L, Provan LS, Snyder HR, Munakata Y",
+      "year": 2014,
+      "title": "Less-structured time in children's daily lives predicts self-directed executive functioning",
+      "journal": "Frontiers in Psychology, 5:593",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25071617/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060299"
+    },
+    "lillard2006": {
+      "id": "lillard2006",
+      "short": "Lillard & Else-Quest (2006) Science",
+      "authors": "Lillard A, Else-Quest N",
+      "year": 2006,
+      "title": "The early years. Evaluating Montessori education",
+      "journal": "Science, 313(5795), 1893-1894",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17008512/"
+    },
+    "randolph2023": {
+      "id": "randolph2023",
+      "short": "Randolph et al. (2023) Campbell Syst Rev",
+      "authors": "Randolph JJ, Bryson A, Menon L, et al.",
+      "year": 2023,
+      "title": "Montessori education's impact on academic and nonacademic outcomes: A systematic review",
+      "journal": "Campbell Systematic Reviews, 19(3), e1330",
+      "evidenceType": "meta",
+      "url": "https://doi.org/10.1002/cl2.1330",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10406168/"
+    },
+    "suggate2013": {
+      "id": "suggate2013",
+      "short": "Suggate et al. (2013) Early Child Res Q",
+      "authors": "Suggate SP, Schaughency EA, Reese E",
+      "year": 2013,
+      "title": "Children learning to read later catch up to children reading earlier",
+      "journal": "Early Childhood Research Quarterly, 28(1), 33-48",
+      "evidenceType": "longitudinal",
+      "url": "https://doi.org/10.1016/j.ecresq.2012.04.004"
+    },
+    "who2019": {
+      "id": "who2019",
+      "short": "WHO (2019) Under-5 Guidelines",
+      "authors": "World Health Organization",
+      "year": 2019,
+      "title": "Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age",
+      "journal": "Geneva: World Health Organization (ISBN 978-92-4-155053-6)",
+      "evidenceType": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789241550536",
+      "openAccessUrl": "https://www.ncbi.nlm.nih.gov/books/NBK541173/"
+    },
+    "aap_sleep2022": {
+      "id": "aap_sleep2022",
+      "short": "AAP (2022) Safe Sleep Recommendations",
+      "authors": "Moon RY, Carlin RF, Hand I; AAP Task Force on Sudden Infant Death Syndrome; Committee on Fetus and Newborn",
+      "year": 2022,
+      "title": "Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment",
+      "journal": "Pediatrics, 150(1), e2022057990",
+      "evidenceType": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35726558/"
+    },
+    "aap_media2016": {
+      "id": "aap_media2016",
+      "short": "AAP (2016) Media and Young Minds",
+      "authors": "AAP Council on Communications and Media",
+      "year": 2016,
+      "title": "Media and Young Minds",
+      "journal": "Pediatrics, 138(5), e20162591",
+      "evidenceType": "guideline",
+      "url": "https://doi.org/10.1542/peds.2016-2591"
+    },
+    "sims2018": {
+      "id": "sims2018",
+      "short": "Sims et al. (2018) Pediatrics",
+      "authors": "Sims A, Chounthirath T, Yang J, Hodges NL, Smith GA",
+      "year": 2018,
+      "title": "Infant Walker-Related Injuries in the United States",
+      "journal": "Pediatrics, 142(4), e20174332",
+      "evidenceType": "longitudinal",
+      "url": "https://doi.org/10.1542/peds.2017-4332"
+    },
+    "dauch2018": {
+      "id": "dauch2018",
+      "short": "Dauch et al. (2018) Infant Behav Dev",
+      "authors": "Dauch C, Imwalle M, Ocasio B, Metz AE",
+      "year": 2018,
+      "title": "The influence of the number of toys in the environment on toddlers' play",
+      "journal": "Infant Behavior and Development, 50, 78-87",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29190457/"
+    },
+    "bonawitz2011": {
+      "id": "bonawitz2011",
+      "short": "Bonawitz et al. (2011) Cognition",
+      "authors": "Bonawitz E, Shafto P, Gweon H, Goodman ND, Spelke E, Schulz L",
+      "year": 2011,
+      "title": "The double-edged sword of pedagogy: Instruction limits spontaneous exploration and discovery",
+      "journal": "Cognition, 120(3), 322-330",
+      "evidenceType": "rct",
+      "url": "https://doi.org/10.1016/j.cognition.2010.10.001",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3369499"
+    },
+    "schmidt2008": {
+      "id": "schmidt2008",
+      "short": "Schmidt et al. (2008) Child Dev",
+      "authors": "Schmidt ME, Pempek TA, Kirkorian HL, Lund AF, Anderson DR",
+      "year": 2008,
+      "title": "The effects of background television on the toy play behavior of very young children",
+      "journal": "Child Development, 79(4), 1137-1151",
+      "evidenceType": "rct",
+      "url": "https://doi.org/10.1111/j.1467-8624.2008.01180.x"
+    },
+    "adolph2012": {
+      "id": "adolph2012",
+      "short": "Adolph et al. (2012) Psychol Sci",
+      "authors": "Adolph KE, Cole WG, Komati M, et al.",
+      "year": 2012,
+      "title": "How Do You Learn to Walk? Thousands of Steps and Dozens of Falls per Day",
+      "journal": "Psychological Science, 23(11), 1387-1394",
+      "evidenceType": "longitudinal",
+      "url": "https://doi.org/10.1177/0956797612446346",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3591461"
+    },
+    "mindell2009": {
+      "id": "mindell2009",
+      "short": "Mindell et al. (2009) Sleep",
+      "authors": "Mindell JA, Telofski LS, Wiegand B, Kurtz ES",
+      "year": 2009,
+      "title": "A nightly bedtime routine: impact on sleep in young children and maternal mood",
+      "journal": "Sleep, 32(5), 599-606",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19480226/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2675894"
     }
   },
   "whoWindows": [
@@ -259,34 +581,34 @@
     { "id": "play_steiner", "colorToken": "--lane-play" }
   ],
   "itemSchedule": [
-    { "id": "sci-0-3-ssc", "lane": "science", "start": 0, "end": 3, "sources": ["moore2025", "harvard_sr"] },
-    { "id": "sci-1-6-tummy", "lane": "science", "start": 0.5, "end": 6, "sources": ["hewitt2020"] },
-    { "id": "sci-2-6-stillface", "lane": "science", "start": 2, "end": 6.5, "sources": ["harvard_sr", "mesman2009"] },
-    { "id": "sci-6-12-speech", "lane": "science", "start": 6, "end": 12, "sources": ["kuhl2004", "ferjan2020"] },
-    { "id": "sci-6-18-attachment", "lane": "science", "start": 6, "end": 18, "sources": ["dewolff1997", "harvard_sr"] },
-    { "id": "sci-9-18-joint", "lane": "science", "start": 9, "end": 18, "sources": ["mundy2007", "colonnesi2010"] },
-    { "id": "sci-18-36-dialogic", "lane": "science", "start": 18, "end": 36, "sources": ["whitehurst1988", "ferjan2020"] },
-    { "id": "sci-36-72-ef", "lane": "science", "start": 36, "end": 72, "sources": ["diamond2013", "romeo2018"] },
+    { "id": "sci-0-3-ssc", "lane": "science", "start": 0, "end": 3, "sources": ["moore2025", "harvard_sr", "feldman2014", "aap_sleep2022"] },
+    { "id": "sci-1-6-tummy", "lane": "science", "start": 0.5, "end": 6, "sources": ["hewitt2020", "who2019", "aap_sleep2022"] },
+    { "id": "sci-2-6-stillface", "lane": "science", "start": 2, "end": 6.5, "sources": ["harvard_sr", "mesman2009", "harvard_5steps", "tronick1989"] },
+    { "id": "sci-6-12-speech", "lane": "science", "start": 6, "end": 12, "sources": ["kuhl2004", "ferjan2020", "kuhl2003", "goldstein2008", "christakis2009"] },
+    { "id": "sci-6-18-attachment", "lane": "science", "start": 6, "end": 18, "sources": ["dewolff1997", "harvard_sr", "bakermans2003"] },
+    { "id": "sci-9-18-joint", "lane": "science", "start": 9, "end": 18, "sources": ["mundy2007", "colonnesi2010", "tomasello1986", "bergelson2012"] },
+    { "id": "sci-18-36-dialogic", "lane": "science", "start": 18, "end": 36, "sources": ["whitehurst1988", "ferjan2020", "mol2008", "weisleder2013"] },
+    { "id": "sci-36-72-ef", "lane": "science", "start": 36, "end": 72, "sources": ["diamond2013", "romeo2018", "harvard_ef_guide", "barker2014"] },
 
-    { "id": "mon-0-5-visual", "lane": "montessori", "start": 0, "end": 5, "sources": ["montessori_book"] },
-    { "id": "mon-5-12-grasp", "lane": "montessori", "start": 5, "end": 12, "sources": ["montessori_book"] },
+    { "id": "mon-0-5-visual", "lane": "montessori", "start": 0, "end": 5, "sources": ["montessori_book", "who2019", "aap_sleep2022"] },
+    { "id": "mon-5-12-grasp", "lane": "montessori", "start": 5, "end": 12, "sources": ["montessori_book", "dauch2018"] },
     { "id": "mon-12-30-order", "lane": "montessori", "start": 12, "end": 30, "sources": ["montessori_book"] },
-    { "id": "mon-18-36-small", "lane": "montessori", "start": 18, "end": 36, "sources": ["montessori_book"] },
-    { "id": "mon-36-72-sensory", "lane": "montessori", "start": 36, "end": 72, "sources": ["lillard2017", "lillard2025", "montessori_book"] },
+    { "id": "mon-18-36-small", "lane": "montessori", "start": 18, "end": 36, "sources": ["montessori_book", "rowe2012"] },
+    { "id": "mon-36-72-sensory", "lane": "montessori", "start": 36, "end": 72, "sources": ["lillard2017", "lillard2025", "montessori_book", "lillard2006", "randolph2023"] },
 
-    { "id": "bt-0-4-quiet", "lane": "babytalk", "start": 0, "end": 4, "sources": ["ward_book"] },
-    { "id": "bt-4-9-focus", "lane": "babytalk", "start": 4, "end": 9, "sources": ["ward_book", "ferjan2020"] },
-    { "id": "bt-9-18-label", "lane": "babytalk", "start": 9, "end": 18, "sources": ["ward1999", "ward_book", "colonnesi2010"] },
-    { "id": "bt-18-36-expand", "lane": "babytalk", "start": 18, "end": 36, "sources": ["ward1999", "ward_book", "whitehurst1988"] },
-    { "id": "bt-36-72-narrative", "lane": "babytalk", "start": 36, "end": 72, "sources": ["romeo2018", "whitehurst1988"] },
+    { "id": "bt-0-4-quiet", "lane": "babytalk", "start": 0, "end": 4, "sources": ["ward_book", "christakis2009", "aap_media2016"] },
+    { "id": "bt-4-9-focus", "lane": "babytalk", "start": 4, "end": 9, "sources": ["ward_book", "ferjan2020", "bergelson2012", "tomasello1986", "sosa2016"] },
+    { "id": "bt-9-18-label", "lane": "babytalk", "start": 9, "end": 18, "sources": ["ward1999", "ward_book", "colonnesi2010", "weisleder2013"] },
+    { "id": "bt-18-36-expand", "lane": "babytalk", "start": 18, "end": 36, "sources": ["ward1999", "ward_book", "whitehurst1988", "rowe2012"] },
+    { "id": "bt-36-72-narrative", "lane": "babytalk", "start": 36, "end": 72, "sources": ["romeo2018", "whitehurst1988", "rowe2012", "salmon2016"] },
 
-    { "id": "pik-0-4-care", "lane": "pikler", "start": 0, "end": 4.5, "sources": ["pikler_book", "gerber_book"] },
-    { "id": "pik-4-15-freemove", "lane": "pikler", "start": 4, "end": 15, "sources": ["pikler_book", "who2006"] },
-    { "id": "pik-12-36-uninterrupted", "lane": "pikler", "start": 12, "end": 36, "sources": ["sagastui2020", "gerber_book"] },
-    { "id": "pik-36-72-autonomy", "lane": "pikler", "start": 36, "end": 72, "sources": ["gerber_book", "yogman2018"] },
+    { "id": "pik-0-4-care", "lane": "pikler", "start": 0, "end": 4.5, "sources": ["pikler_book", "gerber_book", "who2019", "aap_sleep2022"] },
+    { "id": "pik-4-15-freemove", "lane": "pikler", "start": 4, "end": 15, "sources": ["pikler_book", "who2006", "adolph2012", "sims2018", "who2019"] },
+    { "id": "pik-12-36-uninterrupted", "lane": "pikler", "start": 12, "end": 36, "sources": ["sagastui2020", "gerber_book", "schmidt2008", "dauch2018", "bonawitz2011"] },
+    { "id": "pik-36-72-autonomy", "lane": "pikler", "start": 36, "end": 72, "sources": ["gerber_book", "yogman2018", "gunderson2013", "henderlong2002"] },
 
-    { "id": "ps-0-12-rhythm", "lane": "play_steiner", "start": 0, "end": 12, "sources": ["steiner_book", "yogman2018"] },
-    { "id": "ps-12-36-openplay", "lane": "play_steiner", "start": 12, "end": 36, "sources": ["yogman2018", "steiner_book"] },
-    { "id": "ps-36-72-pretend", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["yogman2018", "diamond2013", "steiner_book"] }
+    { "id": "ps-0-12-rhythm", "lane": "play_steiner", "start": 0, "end": 12, "sources": ["steiner_book", "yogman2018", "mindell2009", "sosa2016", "who2019", "aap_media2016"] },
+    { "id": "ps-12-36-openplay", "lane": "play_steiner", "start": 12, "end": 36, "sources": ["yogman2018", "steiner_book", "bonawitz2011", "dauch2018", "who2019"] },
+    { "id": "ps-36-72-pretend", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["yogman2018", "diamond2013", "steiner_book", "lillard2013", "barker2014", "suggate2013", "who2019"] }
   ]
 }

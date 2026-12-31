@@ -1,6 +1,6 @@
 /* ==========================================================================
    Early Years Atlas — Visual Charts Module (Pure Theme-Aware Inline SVG)
-   1. Developmental Focus Radar Chart (by current age 0m–72m)
+   1. Developmental focus guide (three-step levels by current age 0m–72m)
    2. Parenting Approaches 2x2 Positioning Matrix
    3. WHO Gross Motor Normal Range Bar Chart
    ========================================================================== */
@@ -16,72 +16,39 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Smooth stage profile for the 5 developmental domains (0.25 to 1.0 illustrative weight)
-  function getStageScores(months) {
-    // [Attachment/Calm, Gross Motor, Language/Talk, Hand/Explore, Thinking/Play]
-    if (months < 4)  return [1.0, 0.55, 0.55, 0.45, 0.35];
-    if (months < 9)  return [0.9, 0.85, 0.72, 0.80, 0.45];
-    if (months < 15) return [0.85, 0.95, 0.88, 0.85, 0.55];
-    if (months < 24) return [0.8, 0.85, 0.98, 0.90, 0.72];
-    if (months < 36) return [0.75, 0.80, 1.0, 0.92, 0.85];
-    return [0.72, 0.78, 0.92, 0.85, 1.0];
+  // Editorial three-step guide (not measured data): which of five broad areas
+  // the topics in this app concentrate on at each stage.
+  // 3 = surging now, 2 = growing, 1 = emerging.
+  // [Attachment/Calm, Gross Motor, Language/Talk, Hand/Explore, Thinking/Play]
+  function getStageLevels(months) {
+    if (months < 4)  return [3, 2, 2, 1, 1];
+    if (months < 9)  return [3, 3, 2, 3, 1];
+    if (months < 15) return [3, 3, 3, 3, 2];
+    if (months < 24) return [2, 3, 3, 3, 2];
+    if (months < 36) return [2, 2, 3, 3, 3];
+    return [2, 2, 3, 2, 3];
   }
 
-  function renderRadarChart(months, lang) {
-    const labels = lang === 'en'
-      ? ['Bonding\n& Calm', 'Body &\nMotor', 'Words &\nTalk', 'Hands &\nExplore', 'Play &\nThinking']
-      : ['愛着・\n安心', 'からだ・\n運動', 'ことば・\n対話', '手先・\n探索', '遊び・\n考える'];
-
-    const scores = getStageScores(months);
-    const cx = 170;
-    const cy = 122;
-    const maxR = 76;
-    const levels = [0.33, 0.66, 1.0];
-
-    function pt(i, ratio) {
-      const angle = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
-      return [
-        cx + Math.cos(angle) * maxR * ratio,
-        cy + Math.sin(angle) * maxR * ratio
-      ];
-    }
-
-    const webRings = levels.map((lv) => {
-      const pts = [0, 1, 2, 3, 4].map((i) => pt(i, lv).map((v) => v.toFixed(1)).join(',')).join(' ');
-      return `<polygon points="${pts}" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="${lv < 1 ? '3 3' : ''}"/>`;
-    }).join('');
-
-    const spokes = [0, 1, 2, 3, 4].map((i) => {
-      const [x, y] = pt(i, 1);
-      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1.2"/>`;
-    }).join('');
-
-    const dataPts = scores.map((sc, i) => pt(i, sc).map((v) => v.toFixed(1)).join(',')).join(' ');
-    const dots = scores.map((sc, i) => {
-      const [x, y] = pt(i, sc);
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--primary)" stroke="var(--surface)" stroke-width="1.8"/>`;
-    }).join('');
-
-    const labelNodes = labels.map((lb, i) => {
-      const [x, y] = pt(i, 1.32);
-      const lines = lb.split('\n');
-      const anchor = Math.abs(x - cx) < 12 ? 'middle' : (x > cx ? 'start' : 'end');
-      const dx = anchor === 'start' ? -6 : (anchor === 'end' ? 6 : 0);
-      return `
-        <text x="${(x + dx).toFixed(1)}" y="${(y - (lines.length - 1) * 6).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="var(--fg)">
-          ${lines.map((line, li) => `<tspan x="${(x + dx).toFixed(1)}" dy="${li === 0 ? 0 : 15}">${esc(line)}</tspan>`).join('')}
-        </text>
-      `;
-    }).join('');
+  function renderFocusLevels(months, lang) {
+    const isEn = lang === 'en';
+    const labels = isEn
+      ? ['Bonding & calm', 'Body & movement', 'Words & talk', 'Hands & exploring', 'Play & thinking']
+      : ['愛着・安心', 'からだ・運動', 'ことば・対話', '手先・探索', '遊び・考える'];
+    const levelNames = isEn
+      ? { 3: 'Surging now', 2: 'Growing', 1: 'Emerging' }
+      : { 3: 'いま特に伸びる', 2: '伸びている', 1: '芽ばえ' };
+    const levels = getStageLevels(months);
 
     return `
-      <svg viewBox="0 0 340 248" width="100%" style="max-width:360px; display:block; margin:0 auto;" role="img" aria-label="${lang === 'en' ? 'Developmental focus radar chart' : 'いまの時期の発達バランス図'}">
-        ${webRings}
-        ${spokes}
-        <polygon points="${dataPts}" fill="color-mix(in srgb, var(--primary) 22%, transparent)" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round"/>
-        ${dots}
-        ${labelNodes}
-      </svg>
+      <div class="focus-rows">
+        ${labels.map((lb, i) => `
+          <div class="focus-row focus-row--${levels[i]}">
+            <span class="focus-name">${esc(lb)}</span>
+            <span class="focus-steps" aria-hidden="true">${[1, 2, 3].map((n) => `<i class="${n <= levels[i] ? 'on' : ''}"></i>`).join('')}</span>
+            <span class="focus-level">${esc(levelNames[levels[i]])}</span>
+          </div>
+        `).join('')}
+      </div>
     `;
   }
 
@@ -93,7 +60,7 @@
 
     const nodes = [
       { id: 'play_steiner', x: 108, y: 66,  color: '--lane-play',       label: isEn ? 'Play / Waldorf' : '遊び・シュタイナー' },
-      { id: 'babytalk',     x: 312, y: 66,  color: '--lane-babytalk',   label: isEn ? 'BabyTalk' : '語りかけ育児' },
+      { id: 'babytalk',     x: 318, y: 100, color: '--lane-babytalk',   label: isEn ? 'BabyTalk' : '語りかけ育児' },
       { id: 'science',      x: 210, y: 128, color: '--lane-science',    label: isEn ? 'Dev Science' : '発達科学' },
       { id: 'pikler',       x: 108, y: 186, color: '--lane-pikler',     label: isEn ? 'Pikler / RIE' : 'ピクレ / RIE' },
       { id: 'montessori',   x: 312, y: 186, color: '--lane-montessori', label: isEn ? 'Montessori' : 'モンテッソーリ' }
@@ -123,16 +90,16 @@
   }
 
   function renderWhoRangeChart(whoWindows, whoLabels, months, lang) {
-    const maxM = 20;
-    const leftPad = 196;
-    const rightPad = 24;
-    const width = 620;
+    const maxM = 18;
+    const leftPad = 250;
+    const rightPad = 96;
+    const width = 734;
     const chartW = width - leftPad - rightPad;
     const rowH = 34;
     const topPad = 32;
     const height = topPad + whoWindows.length * rowH + 28;
     const xOf = (m) => leftPad + (Math.min(maxM, Math.max(0, m)) / maxM) * chartW;
-    const ticks = [0, 4, 8, 12, 16, 20];
+    const ticks = [0, 3, 6, 9, 12, 15, 18];
     const nowIn = months >= 0 && months <= maxM;
 
     return `
@@ -153,7 +120,7 @@
             <rect x="${x0.toFixed(1)}" y="${y + 3}" width="${Math.max(16, x1 - x0).toFixed(1)}" height="21" rx="10.5"
               fill="${hit ? 'color-mix(in srgb, var(--primary) 26%, var(--surface))' : 'var(--surface-alt)'}"
               stroke="${hit ? 'var(--primary)' : 'var(--border-strong)'}" stroke-width="${hit ? '2' : '1.2'}"/>
-            <text x="${((x0 + x1) / 2).toFixed(1)}" y="${y + 17.5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">${w.start}–${w.end}m</text>
+            <text x="${(Math.max(x1, x0 + 16) + 8).toFixed(1)}" y="${y + 17.5}" text-anchor="start" font-size="12" font-weight="700" fill="${hit ? 'var(--fg)' : 'var(--fg-muted)'}">${w.start}–${w.end}m</text>
           `;
         }).join('')}
 
@@ -167,7 +134,7 @@
   }
 
   global.EarlyYearsCharts = {
-    renderRadarChart,
+    renderFocusLevels,
     renderPositioningMatrix,
     renderWhoRangeChart
   };

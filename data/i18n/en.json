@@ -43,6 +43,8 @@
     "whyNowTitle": "Why this matters now",
     "actionsTitle": "Practical ideas & environment",
     "phrasesTitle": "Everyday phrases you can use",
+    "deeperTitle": "Going deeper: what the research and sources say",
+    "watchTitle": "Things to watch and common misreadings",
     "sourcesTitle": "Primary citations & papers",
     "caveatLabel": "Nuance / Limitations",
     "openPrimary": "Open PubMed / DOI / Source ↗",
@@ -220,6 +222,130 @@
     "steiner_book": {
       "summary": "Foundational Waldorf/Steiner text emphasizing predictable daily rhythms, natural materials, protecting young senses from overstimulation, and delaying abstract academics until around age 7.",
       "caveat": "A philosophical and practical educational tradition; empirical testing covers individual elements (like play and rhythm) rather than the entire philosophy."
+    },
+    "kuhl2003": {
+      "summary": "Nine-month-old American infants kept their ability to tell apart a Mandarin sound contrast after 12 live sessions (25 minutes each over 4 weeks) with Mandarin speakers. In a separate experiment the same speakers and material shown on video or audio alone had no effect.",
+      "caveat": "Small sample (21 infants analysed) and one sound contrast. It does not mean the infants 'learned Mandarin', and it says nothing about video chat."
+    },
+    "goldstein2008": {
+      "summary": "Sixty infants around 9.5 months. When mothers responded right after a babble (moving closer, smiling, touching, speaking), infants quickly reshaped their babbling toward the sound patterns in the mother's speech. The same responses given at unrelated moments did not do this.",
+      "caveat": "One short lab session measuring an immediate change in babbling; later language was not followed."
+    },
+    "bergelson2012": {
+      "summary": "When a parent named a food or body part, 6–9-month-olds looked longer at the named picture (26 of 33 infants). Infants start learning what common words mean well before they speak.",
+      "caveat": "A small group-level looking-time effect on a narrow set of words; it does not mean any single 6-month-old reliably understands words."
+    },
+    "tomasello1986": {
+      "summary": "Twenty-four mother–child pairs observed at 15 and 21 months. Mothers' talk about objects the child was already attending to correlated positively with vocabulary at 21 months; talk that tried to redirect the child's attention correlated negatively.",
+      "caveat": "A small observational study from the 1980s; correlations, not proof of cause."
+    },
+    "weisleder2013": {
+      "summary": "All-day home recordings of 29 Spanish-learning infants at 19 months. More speech addressed directly to the child went with faster word processing and larger vocabulary at 24 months; speech the child merely overheard was unrelated to vocabulary.",
+      "caveat": "29 children, one day of recording, one community. Observational; the 'via faster processing' link is statistical mediation."
+    },
+    "christakis2009": {
+      "summary": "Home audio recordings of 329 children aged 2–48 months. Each additional hour of audible television went with about 770 fewer adult words heard (636 female + 134 male), and with fewer child vocalisations and conversational turns.",
+      "caveat": "Observational, so it cannot show TV caused less talk. The recorder cannot tell watched TV from background TV. Some authors worked for the recorder's maker."
+    },
+    "sosa2016": {
+      "summary": "Twenty-six parent–infant pairs (10–16 months) recorded during 15-minute play sessions at home. With electronic toys parents said fewer words (about 40 per minute) and there were fewer conversational turns than with traditional toys (about 56) or books (about 67).",
+      "caveat": "Only 26 families and 15-minute sessions; it measured talk during play, not children's later language."
+    },
+    "rowe2012": {
+      "summary": "Fifty parent–child pairs observed at 18, 30 and 42 months and related to vocabulary a year later. Beyond sheer quantity, a diverse and sophisticated vocabulary with toddlers and decontextualised talk (narratives, explanations) with preschoolers explained additional vocabulary growth.",
+      "caveat": "Fifty families, correlational. The ages are measurement points, not sharp stages, and quality adds to quantity rather than replacing it."
+    },
+    "mol2008": {
+      "summary": "Meta-analysis of 16 studies comparing dialogic reading with ordinary parent–child reading. A moderate effect on expressive vocabulary (d = 0.59; 9 studies, 322 children), mainly for 2–3-year-olds and much smaller for 4–5-year-olds.",
+      "caveat": "The comparison is with reading as usual, not with no reading. Mostly short interventions and researcher-made vocabulary tests."
+    },
+    "salmon2016": {
+      "summary": "A review of evidence that when parents talk about past events in a detailed, emotional and collaborative way (elaborative reminiscing), children have stronger autobiographical memory, with benefits for language and socio-emotional skills.",
+      "caveat": "A short narrative review by researchers in the field, not a meta-analysis; mostly Western samples."
+    },
+    "harvard_5steps": {
+      "summary": "Five everyday steps: (1) notice the serve and share the child's focus, (2) return the serve by supporting and encouraging, (3) give it a name, (4) take turns and wait, (5) practise endings and beginnings (follow when the child moves on).",
+      "caveat": "A practice guide built on research; the five steps themselves were not tested as a programme."
+    },
+    "harvard_ef_guide": {
+      "summary": "An age-by-age guide to practising executive function through play: lap games, hiding games, imitation and fingerplays at 6–18 months; active games, conversation and storytelling, imaginary play at 18–36 months; imaginary play, storytelling, freeze-type songs and games, and sorting games with changing rules at 3–5 years.",
+      "caveat": "The guide itself notes that not every activity has been proven effective in studies; it reflects expert judgment."
+    },
+    "tronick1989": {
+      "summary": "Videotaped face-to-face play of 54 mother–infant pairs at 3, 6 and 9 months. The share of time mother and infant were coordinated grew with age but was small; interaction moves from matched to mismatched states and back.",
+      "caveat": "A small 1980s lab study. The often-quoted 'about 30%' comes from secondary sources; the abstract says only 'small'. It did not test whether repair predicts later outcomes."
+    },
+    "bakermans2003": {
+      "summary": "Meta-analysis of 70 studies. Randomised interventions improved parental sensitivity (d = 0.33) and infant attachment security (d = 0.20). The most effective used a moderate number of sessions and a clear behavioural focus on sensitive responding.",
+      "caveat": "Both effects are small, and these are professionally delivered programmes, not everyday parenting tips."
+    },
+    "feldman2014": {
+      "summary": "Seventy-three preterm infants given kangaroo care (maternal skin-to-skin contact) for 14 consecutive days were compared with 73 matched incubator-care infants seven times up to age 10. At 10 they showed a calmer stress response, more organised sleep and better cognitive control.",
+      "caveat": "Preterm infants only, so it may not transfer to healthy full-term babies. Case-matched rather than randomised; one research group."
+    },
+    "gunderson2013": {
+      "summary": "Home videos of 53 parent–child pairs at 14–38 months. The larger the share of praise that was about effort and strategy (process praise), the more likely children were at 7–8 years to believe ability can grow.",
+      "caveat": "Fifty-three families, correlational; it cannot show that praise style causes the mindset. The outcome is a belief questionnaire, not achievement."
+    },
+    "henderlong2002": {
+      "summary": "A review concluding that praise can raise, lower or not affect children's intrinsic motivation. Sincere praise helps when it points to controllable causes such as effort, supports autonomy, and builds competence without leaning on comparison with others.",
+      "caveat": "A narrative synthesis without effect sizes; much of the evidence is short experiments with school-age children, little with toddlers."
+    },
+    "lillard2013": {
+      "summary": "A review testing whether pretend play is crucial for development. It concluded that existing evidence does not support strong causal claims about its unique importance; it may be one of several routes or a by-product of other factors, and better research is needed.",
+      "caveat": "It does not show pretend play is useless, only that the evidence is weak. The conclusion was contested in commentaries, and it concerns pretend play, not play in general."
+    },
+    "barker2014": {
+      "summary": "Parents of 6–7-year-olds reported how their children spent time. More less-structured time (such as free play) went with better self-directed executive function, measured by a verbal fluency task; more adult-structured time went with poorer scores.",
+      "caveat": "A cross-sectional correlation in a small, fairly affluent sample aged 6–7, using a single task; the authors call it suggestive."
+    },
+    "lillard2006": {
+      "summary": "Compared lottery winners and losers at one public Montessori school in Milwaukee. At age 5 the Montessori children did better on some reading and maths measures, executive function and social cognition. At age 12 reading and maths were similar, with differences on social measures.",
+      "caveat": "One school, a small sample, and a lottery used after the fact, so not a clean randomised trial. A two-page report."
+    },
+    "randolph2023": {
+      "summary": "A systematic review of 32 studies. Montessori education showed small-to-moderate positive effects on academic (g = 0.24) and non-academic outcomes (g = 0.33), with executive function at g = 0.36. The creativity estimate was too uncertain to call a benefit.",
+      "caveat": "Most included studies are non-randomised comparisons and the evidence quality is low to moderate depending on the outcome; implementation varies between schools."
+    },
+    "suggate2013": {
+      "summary": "In New Zealand, children taught to read from age 5 were compared with Steiner-school children who began at about 7 (287 children plus an older sample). By around age 10 the later starters had caught up, with no long-term disadvantage in decoding or fluency and slightly better comprehension.",
+      "caveat": "Not randomised: families and schools differ in more than reading start age. One English-speaking country, and it says nothing about children with reading difficulties, for whom early help matters."
+    },
+    "who2019": {
+      "summary": "Guidance on a young child's 24-hour day. Infants not yet mobile: at least 30 minutes of tummy time spread through the waking day; not restrained (pram, high chair, carrier) for more than 1 hour at a time. Ages 1–4: at least 180 minutes of physical activity a day (at 3–4, 60 of them energetic). Sedentary screen time is not recommended at 1 year and should be no more than 1 hour at 2 (less is better). Sleep: 14–17 h at 0–3 months, 12–16 h at 4–11 months, 11–14 h at 1–2 years, 10–13 h at 3–4 years.",
+      "caveat": "WHO grades these as strong recommendations based on very low quality evidence. The figures describe a whole day and are not clinical thresholds."
+    },
+    "aap_sleep2022": {
+      "summary": "American Academy of Pediatrics safe-sleep recommendations: on the back for every sleep, on a firm, flat, non-inclined surface with no soft bedding; room sharing on a separate surface for at least the first 6 months; sitting devices such as car seats and swings are not for routine sleep. Supervised awake tummy time should start in short periods soon after hospital discharge, building to at least 15–30 minutes total a day by 7 weeks.",
+      "caveat": "US guidance; check your own country's current advice too. Tummy time is for development and head shape, and only while the baby is awake and watched."
+    },
+    "aap_media2016": {
+      "summary": "American Academy of Pediatrics policy on media for young children: under 18 months avoid screen media other than video chatting; at 18–24 months, if introduced, choose high-quality content and use it together; at 2–5 years limit to 1 hour a day of high-quality programming, watched together.",
+      "caveat": "The statement itself notes limited evidence of benefit under 2. It is US guidance, and the AAP's newer advice puts more weight on content and context than on fixed time limits."
+    },
+    "sims2018": {
+      "summary": "From US emergency-department data, an estimated 230,676 children under 15 months were treated for walker-related injuries in 1990–2014; about 9 in 10 injuries were to the head or neck and nearly three-quarters involved falling down stairs. The authors support the AAP's call to ban infant walkers.",
+      "caveat": "Annual injuries fell by about 90% over the period after safety standards. US data, counting only injuries treated in emergency departments."
+    },
+    "dauch2018": {
+      "summary": "Thirty-six toddlers aged 18–30 months each played in a room with 4 toys and a room with 16. With 4 toys they played longer with each toy and in a greater variety of ways.",
+      "caveat": "A small lab study with unfamiliar toys and one session per condition; no developmental outcomes were measured."
+    },
+    "bonawitz2011": {
+      "summary": "Eighty-five children aged 4–6 were given a new toy with several hidden functions. Those deliberately taught one function played almost only with that function; children who were not taught, or who saw an adult appear to find it by accident, explored more broadly.",
+      "caveat": "Children were 4–6, not infants; one toy and a few minutes of play. Teaching is efficient for what is taught, so this does not mean teaching is bad."
+    },
+    "schmidt2008": {
+      "summary": "Fifty children aged 12, 24 and 36 months played with toys for an hour, with an adult programme on for half of it. Although they rarely looked at the screen, play episodes were shorter and focused attention was reduced while the TV was on.",
+      "caveat": "A single one-hour lab session; the authors call the effect real but small. Maturity of play was unchanged and long-term effects were not measured."
+    },
+    "adolph2012": {
+      "summary": "Watching 12–19-month-olds in free play, infants averaged 2,368 steps and 17 falls per hour. Walking is learned through an enormous amount of self-initiated practice, falls included.",
+      "caveat": "Observed in a lab playroom; the figures are averages with wide variation. The falls are ordinary learning events, not injuries."
+    },
+    "mindell2009": {
+      "summary": "A randomised trial with 405 mothers and their children aged 7–36 months. Two weeks of the same nightly routine (for infants: bath, massage, then quiet activities such as cuddling or singing, with lights out within 30 minutes of the bath) improved time to fall asleep and night wakings, and mothers' mood.",
+      "caveat": "Funded by a maker of bath and lotion products. Outcomes were reported by mothers, with no long-term follow-up."
     }
   },
   "items": {
@@ -230,9 +356,21 @@
       "actions": [
         "Respond promptly to crying—you cannot 'spoil' a young infant; responsiveness builds security",
         "Make unhurried eye contact at 20–30 cm during feeds and diaper changes",
-        "Enjoy brief daytime skin-to-skin holding when calm and comfortable"
+        "Enjoy brief daytime skin-to-skin holding when calm and comfortable",
+        "Do skin-to-skin while you are fully awake and can see the baby's face (nose and mouth). If you feel sleepy, put the baby down on their back in their own bed",
+        "Partners and other family members can take turns; it does not have to be at feeding time",
+        "When the baby cries, check hunger, nappy, tiredness and temperature in turn. On days with no clear reason, holding and a calm voice are enough"
       ],
-      "phrases": ["\"You're warm and safe right here.\"", "\"You're hungry—milk is coming right now.\""]
+      "phrases": ["\"You're warm and safe right here.\"", "\"You're hungry—milk is coming right now.\"", "\"What is it? Let's have a cuddle. Take your time.\""],
+      "deeper": [
+        "The 2025 Cochrane review pooled 69 randomised trials (7,290 mother–infant pairs): immediate or early skin-to-skin contact supported continued exclusive breastfeeding and newborn blood glucose. Most trials took place in hospital right after birth.",
+        "In a study of preterm infants (Feldman 2014), those given 14 days of kangaroo care showed a calmer stress response and more organised sleep at age 10. This was a preterm sample and not a randomised comparison.",
+        "The AAP (2022) recommends the back for every sleep, a firm flat surface with no soft bedding, and room sharing on a separate surface. Treat cuddle time and sleep time as separate."
+      ],
+      "watch": [
+        "It is dangerous for an adult to fall asleep holding a baby, especially on a sofa or armchair. Move the baby to their bed when you feel drowsy.",
+        "Never shake a baby, however long the crying lasts. If it gets too much, lay the baby safely in their bed and step away to catch your breath."
+      ]
     },
     "sci-1-6-tummy": {
       "title": "Supervised Awake Tummy Time",
@@ -241,9 +379,22 @@
       "actions": [
         "Start with 1–2 minutes on a parent's chest in the newborn weeks and gradually build up",
         "Get down to eye level or place a high-contrast cloth nearby to make it engaging",
-        "Always place baby on their back on a firm, clear surface for sleep"
+        "Always place baby on their back on a firm, clear surface for sleep",
+        "Do it in several short spells a day, a few minutes each, when the baby is content — after a nappy change, for example",
+        "If the baby dislikes it, ease in with a rolled towel under the chest, or tummy-down on your own chest or lap",
+        "As a guide: at least 15–30 minutes total a day by 7 weeks (AAP); WHO suggests at least 30 minutes a day for infants who are not yet mobile",
+        "If the baby falls asleep on their tummy, turn them onto their back and move them to their bed"
       ],
-      "phrases": ["\"Look at you lifting your head—you can see me over here!\""]
+      "phrases": ["\"Look at you lifting your head—you can see me over here!\"", "\"You're working hard. When you're tired, we'll roll over.\""],
+      "deeper": [
+        "Hewitt 2020 pooled 16 papers (4,237 children in 8 countries): tummy time was associated with gross motor development, rolling and crawling, and prevention of a flattened head. Most studies were observational.",
+        "The WHO (2019) guidelines also advise not keeping infants restrained in a pram, chair or carrier for more than 1 hour at a time, and giving them more floor time to move freely.",
+        "The AAP (2022) recommends starting with short periods soon after coming home and building up. The purpose is motor development and head shape; it is a separate matter from safe sleep."
+      ],
+      "watch": [
+        "Only while the baby is awake and an adult is watching. Not on soft bedding or a sofa.",
+        "Pikler/RIE practice does not place a baby on the tummy before they can roll there themselves. That is a difference of approach; choose with your health visitor's advice and your own comfort."
+      ]
     },
     "sci-2-6-stillface": {
       "title": "Serve & Return & Social Smiling",
@@ -252,9 +403,22 @@
       "actions": [
         "Echo baby's 'ooo' and 'aaa' sounds, then pause 3–5 seconds to invite a turn",
         "Put the phone down during brief check-ins so your face responds when eyes meet",
-        "When baby looks away, treat it as a healthy 'I need a breather' signal"
+        "When baby looks away, treat it as a healthy 'I need a breather' signal",
+        "First notice the 'serve': watch for a few seconds to see what the baby is looking at and what sound or expression they make",
+        "Return it with a short name for the thing or the feeling (\"That's the light.\" \"You're happy.\")",
+        "When the baby turns away or shifts interest, that is the end of this exchange. Don't chase it; wait for the next beginning",
+        "When an exchange doesn't click, reconnecting with a smile the next time your eyes meet is enough"
       ],
-      "phrases": ["\"Ooo-aaa! Are you telling me a story?\"", "\"Hi there—what a big smile!\""]
+      "phrases": ["\"Ooo-aaa! Are you telling me a story?\"", "\"Hi there—what a big smile!\"", "\"Oh, you're looking over there? That's the light. Shiny!\""],
+      "deeper": [
+        "Harvard's Center on the Developing Child describes serve and return in five steps: notice and share the focus, return with support, give it a name, take turns and wait, practise endings and beginnings.",
+        "A meta-analysis of the Still-Face Paradigm (Mesman 2009) consistently found that when a parent suddenly goes expressionless, infants smile less, look away and show distress.",
+        "Observing 54 mother–infant pairs (Tronick & Cohn 1989), the share of face-to-face play spent in sync was small; interaction cycles through match, mismatch and match again. Mismatches are ordinary."
+      ],
+      "watch": [
+        "You do not need to respond perfectly every time. Stepping away for chores or the toilet, or being slow when tired, is everyday life.",
+        "If low mood or a loss of pleasure persists and makes interaction hard, talk early to your health visitor, midwife or doctor."
+      ]
     },
     "sci-6-12-speech": {
       "title": "Phonetic Tuning & Parentese",
@@ -263,9 +427,22 @@
       "actions": [
         "Use real words in a warm, melodic, slightly slower voice rather than clipped adult speed",
         "Respond to babbling ('ba-ba', 'ma-ma') as if taking turns in a real chat",
-        "Prioritize 5 minutes of face-to-face banter over background audio or videos"
+        "Prioritize 5 minutes of face-to-face banter over background audio or videos",
+        "When the baby babbles, lean in within a few seconds and answer in words with a smile — the timing matters",
+        "Don't rely on foreign-language videos or audio; have plenty of back-and-forth in the language your family actually uses",
+        "Keep some parts of the day free of background TV (meals, dressing, play)"
       ],
-      "phrases": ["\"Whoa, the red ball rolled all the way over there!\"", "\"Ba-ba-ba? Yes, you have lots to say!\""]
+      "phrases": ["\"Whoa, the red ball rolled all the way over there!\"", "\"Ba-ba-ba? Yes, you have lots to say!\"", "\"Ma-ma-ma? Is that about food? Munch munch, yummy.\""],
+      "deeper": [
+        "In Kuhl 2003, 9-month-olds who spent 12 live sessions (under 5 hours in all) with Mandarin speakers kept their ability to hear a Mandarin sound contrast; the same material on video or audio alone had no effect.",
+        "In Goldstein & Schwade 2008, when mothers responded right after a babble, infants' babbling quickly moved toward the sound patterns of the mother's speech. Responses at unrelated moments did not do this.",
+        "In a randomised coaching trial (Ferjan Ramirez 2020), guidance at 6, 10 and 14 months increased parentese and turn-taking, and vocabulary at 18 months was larger.",
+        "In home recordings (Christakis 2009), each hour of audible TV went with about 770 fewer adult words heard by the child (an observational finding)."
+      ],
+      "watch": [
+        "This does not mean a window slams shut. What matters is the amount and quality of interaction with people, not teaching materials.",
+        "If the baby does not react to loud sounds or hardly babbles, raise it at a check-up or with your doctor."
+      ]
     },
     "sci-6-18-attachment": {
       "title": "Secure Base & Stranger Caution",
@@ -274,9 +451,21 @@
       "actions": [
         "See clinginess and stranger wariness as healthy signs that baby knows who matters",
         "Say a brief goodbye instead of sneaking away ('I'm going to the kitchen and coming right back')",
-        "Offer a quick cuddle 'recharge' whenever needed, then let them explore again"
+        "Offer a quick cuddle 'recharge' whenever needed, then let them explore again",
+        "When the child cries or clings, receive and calm them first; encouragement and reasoning come after",
+        "When leaving the child with someone, don't slip away. Use a short, regular goodbye and say hello when you return",
+        "While the child explores, hold back on words and hands; when they look back at you, meet their eyes and nod"
       ],
-      "phrases": ["\"That startled you—I'm right here, you're safe.\"", "\"Go explore! I'll stay right here watching.\""]
+      "phrases": ["\"That startled you—I'm right here, you're safe.\"", "\"Go explore! I'll stay right here watching.\"", "\"I'm back. You waited for me. I missed you.\""],
+      "deeper": [
+        "Sensitivity means noticing the child's signals, reading them correctly and responding promptly and fittingly. In a meta-analysis of 66 studies (De Wolff 1997) its correlation with secure attachment was r = .24 — important, but not the only factor.",
+        "In a meta-analysis of 70 studies (Bakermans-Kranenburg 2003), programmes that raised parental sensitivity also improved attachment security (d = 0.20). The most effective had a moderate number of sessions and a clear focus on behaviour.",
+        "A secure base does two jobs: a safe haven to return to when anxious, and a base from which to go out and explore."
+      ],
+      "watch": [
+        "How strongly a child shows stranger anxiety or clinging depends a good deal on temperament; it is not a score for attachment or for your parenting.",
+        "You do not need to respond perfectly every time. Moments you missed can be repaired later."
+      ]
     },
     "sci-9-18-joint": {
       "title": "Joint Attention & Pointing",
@@ -285,9 +474,22 @@
       "actions": [
         "Always look where your child points and immediately name what they noticed",
         "Point out interesting sights yourself ('Look, a dog!') to practice shared attention",
-        "Celebrate declarative 'Look at that!' moments, not just 'Give me that' requests"
+        "Celebrate declarative 'Look at that!' moments, not just 'Give me that' requests",
+        "Rather than redirecting the child's attention, put a name to what they are already looking at or touching",
+        "Even before pointing appears, respond to other sharing gestures: showing, handing over, catching your eye",
+        "On walks and with books, follow the child's gaze and spend time looking at the same thing together"
       ],
-      "phrases": ["\"Yes! That's a big yellow bus driving by!\"", "\"You spotted a little bird up in the tree!\""]
+      "phrases": ["\"Yes! That's a big yellow bus driving by!\"", "\"You spotted a little bird up in the tree!\"", "\"Oh, you're looking at that? It's a plane. Way up high.\""],
+      "deeper": [
+        "Following 95 infants (Mundy 2007), the ability to follow gaze and pointing at 12 months and to initiate sharing at 18 months predicted language at 24 months.",
+        "A meta-analysis (Colonnesi 2010) confirmed the link between pointing and later language, especially declarative pointing ('look!').",
+        "Observing 24 mother–child pairs (Tomasello & Farrar 1986), talk about what the child was already attending to correlated positively with vocabulary at 21 months; talk that redirected attention correlated negatively.",
+        "Even at 6–9 months infants look slightly longer at a named food or body part (Bergelson 2012). Words are getting through before speech begins."
+      ],
+      "watch": [
+        "The age at which pointing appears varies. Joint attention is not something to drill; it grows from sharing enjoyment.",
+        "If by around 18 months there is no pointing, shared gaze or response to their name and you are concerned, raise it at a check-up."
+      ]
     },
     "sci-18-36-dialogic": {
       "title": "Dialogic Book Reading & Vocabulary Burst",
@@ -296,9 +498,22 @@
       "actions": [
         "You don't have to read every printed word—talk about the pictures your child points to",
         "Expand 1-word comments by adding 1–2 words ('Truck!' → 'Yes, a big blue truck!')",
-        "Welcome rereading the same favorite book—repetition cements words and story structure"
+        "Welcome rereading the same favorite book—repetition cements words and story structure",
+        "Ask about the pictures (\"What's this?\" \"What's it doing?\"), accept the answer and hand it back slightly bigger (\"Yes, an elephant. The elephant is drinking water.\")",
+        "If the child can't answer, say the answer yourself. Don't make it a test; linger on the pages they like",
+        "You don't have to finish the book, and skipping pages is fine. The child leads",
+        "Away from books too, talk directly to the child — speech they merely overhear does little for vocabulary"
       ],
-      "phrases": ["\"What do you think the bear is going to do next?\"", "\"Yes, the blue truck is going super fast!\""]
+      "phrases": ["\"What do you think the bear is going to do next?\"", "\"Yes, the blue truck is going super fast!\"", "\"An elephant! What's the elephant doing? … Yes, drinking water.\""],
+      "deeper": [
+        "Whitehurst 1988 was the first experiment to show that teaching parents dialogic reading raised children's expressive vocabulary after about a month.",
+        "A meta-analysis of 16 studies (Mol 2008) found a moderate effect on expressive vocabulary compared with ordinary reading (d = 0.59), mainly at ages 2–3 and smaller at 4–5.",
+        "In all-day home recordings (Weisleder 2013), more speech addressed directly to the child at 19 months went with larger vocabulary at 24 months; overheard speech did not."
+      ],
+      "watch": [
+        "A barrage of questions takes the fun out of a book. One question every few pages is plenty.",
+        "As the child grows, shift from naming things to questions about the story and reasons: \"Why do you think…?\" \"What happens next?\""
+      ]
     },
     "sci-36-72-ef": {
       "title": "Executive Functions & Conversational Turns",
@@ -307,9 +522,23 @@
       "actions": [
         "Ask 'Why?' and 'What do you think?' to keep multi-turn conversations flowing",
         "Play freeze dance, Simon Says, simple card games, and pretend play to build self-control",
-        "Treat mistakes as problem-solving puzzles ('What could we try differently next time?')"
+        "Treat mistakes as problem-solving puzzles ('What could we try differently next time?')",
+        "Play move-and-freeze games to music, or dance fast then slow on a signal",
+        "Play sorting games where the rule changes midway (sort by colour, then by shape)",
+        "In pretend play, let the child decide the roles and the rules",
+        "Leave unscheduled free time every day. Good sleep and physical activity also underpin executive function"
       ],
-      "phrases": ["\"That's an interesting idea—what made you think of that?\"", "\"Five minutes until cleanup: blocks or books first?\""]
+      "phrases": ["\"That's an interesting idea—what made you think of that?\"", "\"Five minutes until cleanup: blocks or books first?\"", "\"This time we sort by shape. Can you do it?\""],
+      "deeper": [
+        "Diamond 2013 describes three core executive functions — inhibition, working memory and cognitive flexibility — and reviews how they suffer under stress, lack of sleep, loneliness and lack of exercise, and improve when continually challenged.",
+        "In an fMRI study of 36 children aged 4–6 (Romeo 2018), the number of conversational turns with adults, more than the number of words heard, was linked to activity in language-related brain areas.",
+        "Harvard's guide lists imaginary play, storytelling, freeze-type songs and games, and sorting with changing rules for ages 3–5. The guide itself notes that not all of these have been proven in studies.",
+        "In a survey of 6–7-year-olds (Barker 2014), children with more time not organised by adults tended to be better at self-directed goal setting (a single-time correlation)."
+      ],
+      "watch": [
+        "This is not about training endurance. Young children can't wait or switch easily because these skills are still developing, over many years.",
+        "Where a switch is needed, saying what is coming (\"five more minutes\", \"after this, bath\") lightens the load."
+      ]
     },
     "mon-0-5-visual": {
       "title": "Visual Exploration & Movement Mat",
@@ -318,9 +547,21 @@
       "actions": [
         "Hang a slow, air-moving mobile 25–30 cm above chest height (black/white, then colors)",
         "Use a firm floor mat with a shatterproof low mirror so baby observes their own movement",
-        "Pause before interrupting when baby is deeply absorbed looking at something"
+        "Pause before interrupting when baby is deeply absorbed looking at something",
+        "Offer one mobile at a time and change it every few weeks as interest fades (black-and-white, then bold colours, then shades of one colour)",
+        "Hang the mobile over the play area, not the sleep area. Once the baby can reach it, swap it for something safe to grasp or take it down",
+        "Rather than long spells in a bouncer or seat, give more time on a floor mat where arms and legs move freely"
       ],
-      "phrases": ["(Once eye contact returns) \"You were watching that so closely.\""]
+      "phrases": ["(Once eye contact returns) \"You were watching that so closely.\"", "\"It's turning round and round. Take your time looking.\""],
+      "deeper": [
+        "In The Absorbent Mind, Montessori described 0–3 as a period in which the child takes in the surroundings whole and without conscious effort; the adult's job is less to teach than to prepare the environment.",
+        "The practices for this age (the sequence of mobiles, the low mat, the wall mirror) were systematised by later practitioners from Montessori's ideas; there is almost no research testing the individual materials.",
+        "More free time on the floor fits the WHO (2019) advice not to keep infants restrained for more than 1 hour at a time."
+      ],
+      "watch": [
+        "Fix mobiles and cords firmly out of the baby's reach. Choose a shatter-resistant mirror and fasten it to the wall.",
+        "For sleep: on the back, on a firm flat surface with nothing around (AAP 2022). The same applies if you use a floor bed."
+      ]
     },
     "mon-5-12-grasp": {
       "title": "Hand-Eye Coordination (Grasp, Transfer, Drop)",
@@ -329,9 +570,23 @@
       "actions": [
         "Display 3–4 objects spaced neatly on a low shelf rather than a crowded toy bin",
         "Offer single-skill materials like an object permanence box or chunky ring stacker",
-        "Include safe natural textures (wood, fabric, silicone) to explore with hands and mouth"
+        "Include safe natural textures (wood, fabric, silicone) to explore with hands and mouth",
+        "Rotate some of the shelf items every week or two; leave whatever the child is absorbed in",
+        "Keep one activity per basket, and show the child each time that it goes back to the same place",
+        "Give the hands work at mealtimes too: soft finger foods, a small cup held in two hands",
+        "Safe kitchen items (a wooden spoon, a whisk, containers with lids) make fine materials"
       ],
-      "phrases": ["\"Plop—it fell right in! Want to try again?\""]
+      "phrases": ["\"Plop—it fell right in! Want to try again?\"", "\"You passed it from your right hand to your left.\""],
+      "deeper": [
+        "Montessori called the hand 'the instrument of intelligence' and held that activity with the hands supports the development of the mind.",
+        "In an experiment with 18–30-month-olds (Dauch 2018), children played longer with each toy, and in more varied ways, in a room with 4 toys than with 16. The children were somewhat older, but it supports the idea of offering few items.",
+        "In the WHO motor study, sitting without support was reached anywhere from 3.8 to 9.2 months. The age at which both hands become free varies."
+      ],
+      "watch": [
+        "Everything goes in the mouth at this age. Keep small parts, button batteries, magnets, plastic bags and cords out of reach.",
+        "Anything that fits through a toilet-roll tube is a rough sign of a choking hazard.",
+        "Offer food in a size and softness suited to the age, and always stay beside the child while they eat."
+      ]
     },
     "mon-12-30-order": {
       "title": "Sensitive Period for Order & Practical Life",
@@ -340,9 +595,23 @@
       "actions": [
         "Create low, consistent spots for shoes, cup, and a small towel within child reach",
         "Demonstrate tasks slowly with minimal talking so your hands are easy to imitate",
-        "Keep a tiny cloth handy—spills become a calm wiping activity rather than a scolding"
+        "Keep a tiny cloth handy—spills become a calm wiping activity rather than a scolding",
+        "Keep the morning and bedtime sequence the same each day; give notice when it has to change",
+        "Provide real tools that fit small hands: a small jug, a small broom, a sponge, a sturdy cup",
+        "Show one movement at a time, slowly and in clear steps. Stay silent while you show, so the child watches your hands",
+        "Build in extra time before going out for the slow business of 'me do it'",
+        "Do household work together: washing hands, rinsing vegetables, putting laundry in the basket, wiping the table"
       ],
-      "phrases": ["\"You want to do it yourself. Watch my hands first... now your turn.\"", "\"Oops, it spilled. Here's our cloth—let's wipe it together.\""]
+      "phrases": ["\"You want to do it yourself. Watch my hands first... now your turn.\"", "\"Oops, it spilled. Here's our cloth—let's wipe it together.\"", "\"This is where your shoes live. Thank you for putting them back.\""],
+      "deeper": [
+        "In The Secret of Childhood, Montessori called the strong attachment to where things belong and the order they happen in a 'sensitive period for order', through which the child makes sense of the world.",
+        "'Practical life' activities aim at coordination of movement, concentration and independence; the process matters more than a tidy result.",
+        "The ages given for sensitive periods are conceptual guides based on observation, not boundaries established by modern developmental research."
+      ],
+      "watch": [
+        "Tears over a broken routine are a search for security, not wilfulness. You still don't have to comply every time: state briefly and calmly what cannot change.",
+        "Always stay close for activities involving water, step stools, knives or anything hot."
+      ]
     },
     "mon-18-36-small": {
       "title": "Sensitive Period for Tiny Objects & Rich Vocabulary",
@@ -352,9 +621,22 @@
         "Build 5 extra minutes into walks so stopping to inspect pebbles or ants isn't rushed",
         "Use realistic photo books or cards to share accurate names of animals and objects",
         "Offer safe fine-motor tasks like peeling stickers, clothespins, or large bead stringing",
-        "Safety (choking prevention): Supervise within arm's reach around small items like pebbles or beads, and stick to larger, mouth-safe objects if your child still puts things in their mouth"
+        "Safety (choking prevention): Supervise within arm's reach around small items like pebbles or beads, and stick to larger, mouth-safe objects if your child still puts things in their mouth",
+        "Teach names in three steps: (1) name it — \"This is a dandelion\"; (2) ask the child to choose — \"Which one is the dandelion?\"; (3) ask \"What is this?\". Don't hurry to step 3; enjoy step 2 at length",
+        "On walks, let the journey matter more than the destination. Crouch down and look from the child's eye level",
+        "Take a magnifying glass or a small basket, and line up the leaves and seeds you collect to compare them",
+        "Put the differences you notice into words: big and small, rough and smooth"
       ],
-      "phrases": ["\"You found a tiny ant! Look how fast its little legs move.\""]
+      "phrases": ["\"You found a tiny ant! Look how fast its little legs move.\"", "\"This is an acorn. This is a pine cone. Which one is the acorn?\""],
+      "deeper": [
+        "Montessori observed young children drawn to objects so small that adults overlook them, and saw this as a period when attention to detail develops.",
+        "The 'three-period lesson' for names is widely used in Montessori education and derives from Séguin's teaching method.",
+        "Following 50 parent–child pairs (Rowe 2012), children who heard a more diverse and sophisticated vocabulary at around 30 months tended to have larger vocabularies a year later — in line with offering precise names."
+      ],
+      "watch": [
+        "Until about age 3 the risk of choking on small objects is high. Handle beads, pebbles and seeds only while an adult is within arm's reach and watching.",
+        "When the child can't say the word, don't correct or keep testing. Go back to step 1 and let them hear the name again."
+      ]
     },
     "mon-36-72-sensory": {
       "title": "Sensory Refinement & Tactile Letters/Numbers (3–6y Cycle)",
@@ -363,9 +645,24 @@
       "actions": [
         "Follow curiosity with concrete materials (counters, kitchen measuring, letter tracing) instead of forced drills",
         "Invite children into real cooking (measuring, slicing soft foods, setting the table)",
-        "Notice effort and concentration rather than praising only finished results"
+        "Notice effort and concentration rather than praising only finished results",
+        "Letters begin with tracing, not writing: trace a letter made of a rough material with the fingers while saying its sound",
+        "Go beyond reciting numbers: match them one-to-one with things (a plate for each person, counting the stairs as you climb)",
+        "Play at ordering things by a single difference: size, length, weight, shade of colour",
+        "When the child is concentrating, don't speak; wait until they finish. Make tidying away part of the same activity",
+        "Arrange materials so the child can choose them and put them back unaided"
       ],
-      "phrases": ["\"You stayed with that all the way through. Which part was your favorite?\""]
+      "phrases": ["\"You stayed with that all the way through. Which part was your favorite?\"", "\"Which one is the longest? Shall we compare?\""],
+      "deeper": [
+        "A study using admission lotteries at public Montessori preschools (Lillard 2017) found better academic achievement, theory of mind and enjoyment of tasks over three years, and a narrower income gap. Executive function differed only at age 4.",
+        "An earlier lottery study (Lillard & Else-Quest 2006) found advantages at age 5 in some reading and maths measures and executive function, but similar reading and maths at age 12.",
+        "A systematic review of 32 studies (Randolph 2023) reported small-to-moderate positive effects: g = 0.24 for academic and g = 0.33 for non-academic outcomes. Most studies were not randomised.",
+        "A retrospective survey of 1,907 adults (Lillard 2025) linked Montessori experience at ages 3–6 with adult wellbeing — a correlation, not proof of cause."
+      ],
+      "watch": [
+        "These results come from well-implemented Montessori schools; they do not test Montessori-inspired practice at home.",
+        "There is no need to push letters or numbers when the child shows no interest. The age at which interest appears varies."
+      ]
     },
     "bt-0-4-quiet": {
       "title": "Quiet Space & Warm Vocal Connection",
@@ -374,9 +671,23 @@
       "actions": [
         "Carve out 15–30 minutes a day with TV/videos off for calm 1-on-1 interaction",
         "Narrate what baby feels or looks at right now in short, gentle phrases",
-        "Smile and reply warmly whenever baby makes a sound—no pressure to 'perform'"
+        "Smile and reply warmly whenever baby makes a sound—no pressure to 'perform'",
+        "Use everyday care — feeding, nappy changes, bath — as your talking time",
+        "Bring your face to 20–30 cm and speak slowly, slightly higher than usual, with plenty of melody",
+        "Copy the baby's sound back, then pause for a breath and wait for the next one",
+        "Repeat the same songs and rhymes every day"
       ],
-      "phrases": ["\"Fresh dry diaper—that feels so much better!\"", "\"Look at the bright sunlight by the window.\""]
+      "phrases": ["\"Fresh dry diaper—that feels so much better!\"", "\"Look at the bright sunlight by the window.\"", "\"You said 'aah'. Aah. What a good talker.\""],
+      "deeper": [
+        "Ward held that a quiet background makes it easier for a baby to attend to a voice, and built the programme on half an hour a day of quiet one-to-one time.",
+        "Her clinical study (Ward 1999) began at a mean age of 10.6 months; the guidance for 0–4 months rests on the author's clinical experience.",
+        "In home recordings (Christakis 2009), more audible TV went with fewer adult words heard, fewer child vocalisations and fewer conversational turns.",
+        "The AAP (2016) advises avoiding screen media other than video chatting under 18 months."
+      ],
+      "watch": [
+        "The 30 minutes need not be in one stretch, and a missed day does not need making up.",
+        "You don't have to talk all day. Babies need quiet time too; turning the face away is a signal for a break."
+      ]
     },
     "bt-4-9-focus": {
       "title": "Follow Baby's Focus (Narrate What They See)",
@@ -385,9 +696,22 @@
       "actions": [
         "If baby shakes a rattle, narrate that moment ('Shake, shake—it's noisy!')",
         "Keep a brief daily quiet 'talk time' led entirely by your baby's gaze",
-        "Use short sentences, clear intonation, and unhurried pauses"
+        "Use short sentences, clear intonation, and unhurried pauses",
+        "At the moment the baby is looking at something, say its name in short sentences, several times (\"Ball. The ball is rolling.\")",
+        "Enjoy play sounds too: \"brmm\", \"woof\", \"whoosh\"",
+        "When the baby's interest moves on, move the talk with it",
+        "For talking time, choose books and simple toys over toys that flash and make sounds"
       ],
-      "phrases": ["\"That spoon is smooth and shiny. Tap, tap—hear that sound?\""]
+      "phrases": ["\"That spoon is smooth and shiny. Tap, tap—hear that sound?\"", "\"Ball. The ball is rolling. Oh, the ball went away.\""],
+      "deeper": [
+        "At 6–9 months infants look slightly longer at a named food or body part (Bergelson 2012). Long before speaking, they are starting to link the words they hear to things.",
+        "In Tomasello & Farrar 1986, talk about what the child was already attending to correlated positively with later vocabulary; talk that redirected attention correlated negatively — consistent with the principle of following the child's lead.",
+        "Observing parents with 10–16-month-olds (Sosa 2016), play with electronic toys came with fewer adult words and fewer conversational turns than play with books or traditional toys."
+      ],
+      "watch": [
+        "Constantly calling \"look here!\" makes it harder for the baby to connect words to what interests them.",
+        "Looking away, fussing or arching the back are signs of tiredness. Take a quiet break."
+      ]
     },
     "bt-9-18-label": {
       "title": "Label Cues & Model Naturally (Don't Correct)",
@@ -396,9 +720,24 @@
       "actions": [
         "Respond to early approximations ('ba!' for ball) with natural modeling ('Yes, ball!'), never criticism",
         "Avoid rapid-fire quizzing ('What's this? Say dog!'); comment and share instead",
-        "Pause before the punchline of familiar songs to invite a look or sound"
+        "Pause before the punchline of familiar songs to invite a look or sound",
+        "Guess what the child is trying to tell you and say it for them (\"Oh, you want more? More, please.\")",
+        "Use the same word many times a day in different settings (shoes in the morning, shoes at the door, shoes in a book)",
+        "Describe what is happening more than you instruct or ask",
+        "When you play together, sit on the floor at the child's eye level"
       ],
-      "phrases": ["\"Shoes! You want to put your shoes on and go outside.\""]
+      "phrases": ["\"Shoes! You want to put your shoes on and go outside.\"", "\"There's the doggy. The doggy is wagging its tail.\""],
+      "deeper": [
+        "Ward 1999 split 122 infants identified with language delay (mean age 10.6 months) into intervention and control groups and followed them to age 3, reporting less language delay in the intervention group.",
+        "It is a single study, and a discussion of its design appeared in the same issue. It is more reasonable to take the direction — quiet setting, child-led, responsive talk — than to generalise its figures.",
+        "The link between pointing and language development is confirmed by meta-analysis (Colonnesi 2010).",
+        "In all-day home recordings (Weisleder 2013), more speech addressed directly to the child at 19 months went with larger vocabulary at 24 months; overheard speech did not."
+      ],
+      "watch": [
+        "Don't make the child repeat a word correctly. Letting them hear the right form is enough.",
+        "Don't compare word counts with other children; the age of first words varies widely.",
+        "If by around 18 months there are no meaningful words, or understanding of simple words worries you, raise it at a check-up."
+      ]
     },
     "bt-18-36-expand": {
       "title": "Add-One-Word Expansion & Simple Choices",
@@ -407,9 +746,22 @@
       "actions": [
         "Child: 'Doggy sleep!' → Parent: 'Yes, the brown doggy is sleeping on the rug.'",
         "Offer simple two-option choices ('Apple or banana?') to invite confident answers",
-        "Wait a full 5 seconds after speaking so your child has time to formulate words"
+        "Wait a full 5 seconds after speaking so your child has time to formulate words",
+        "Don't point out mistakes; quietly hand back the right form (child: \"Me putted shoe\" → adult: \"Yes, you put your shoes on.\")",
+        "Add one short explanation to a new word (\"This is a watering can. It gives the flowers water.\")",
+        "Describe what you are doing together: cooking, laundry, a walk",
+        "During talking time, turn off TV and videos, and wait until the child has finished speaking"
       ],
-      "phrases": ["\"Yes, the kitty is taking a cozy nap on the pillow.\""]
+      "phrases": ["\"Yes, the kitty is taking a cozy nap on the pillow.\"", "\"The red car is fast. Oh, it turned! Where is it going?\""],
+      "deeper": [
+        "'Expansion' — taking what the child says and handing back a slightly longer sentence — is also a core technique of dialogic reading (Whitehurst 1988).",
+        "Following 50 parent–child pairs (Rowe 2012), beyond the amount of talk, hearing a diverse and sophisticated vocabulary at around 30 months went with larger vocabulary a year later.",
+        "Ward's programme continues the daily half hour of one-to-one time at this age, with fewer questions and instructions and more talk that follows the child's interest."
+      ],
+      "watch": [
+        "Don't ask for a repeat or say \"say it properly\". Keeping the wish to talk comes first.",
+        "Between about 2 and 4, some children go through a spell of non-fluent speech, such as repeating the start of words. Don't hurry them; listen to the end, and seek advice if it persists or distresses the child."
+      ]
     },
     "bt-36-72-narrative": {
       "title": "Storytelling the Day & Naming Emotions (4y+ Extension)",
@@ -418,9 +770,24 @@
       "actions": [
         "Chat at dinner or bedtime about one funny or surprising moment from the day",
         "Once calm after tears, help name the feeling ('You felt frustrated when the tower fell')",
-        "Listen all the way through without finishing their sentences too quickly"
+        "Listen all the way through without finishing their sentences too quickly",
+        "Ask open questions — \"Who with?\" \"Where?\" \"Then what happened?\" \"How did you feel?\" — and add detail to the child's answers",
+        "Look at photos or things brought home and recall the day together",
+        "Talk about tomorrow's plans and 'what if' as well as the past",
+        "Briefly tell the child about your own day and feelings too; it models how to tell",
+        "When the child can't remember, add a hint yourself instead of repeating the same question"
       ],
-      "phrases": ["\"First we went to the park—what happened right after that?\"", "\"It's frustrating when it topples over. Want to try again?\""]
+      "phrases": ["\"First we went to the park—what happened right after that?\"", "\"It's frustrating when it topples over. Want to try again?\"", "\"What was the best thing at the zoo? … Yes! The giraffe stuck out its tongue.\""],
+      "deeper": [
+        "Following 50 parent–child pairs (Rowe 2012), children who heard more talk removed from the here and now (narratives, explanations) at around 42 months tended to have larger vocabularies a year later.",
+        "A review (Salmon & Reese 2016) concludes that the more parents discuss past events in a detailed, emotional and collaborative way, the stronger children's memory, with benefits for language and socio-emotional skills.",
+        "In an fMRI study of 4–6-year-olds (Romeo 2018), the number of conversational turns was linked to activity in language-related brain areas.",
+        "The BabyTalk programme itself covers 0–4 years; this section extends its approach using later research."
+      ],
+      "watch": [
+        "To avoid an interrogation, ask one question at a time and wait. Don't press on days when the child doesn't want to talk.",
+        "Offer words for feelings once the child is calm, not in the middle of tears."
+      ]
     },
     "pik-0-4-care": {
       "title": "Caregiving as Dialogue & Freedom on the Back",
@@ -429,9 +796,25 @@
       "actions": [
         "Make eye contact and announce 'I'm going to pick you up now' a beat before lifting",
         "Slow down diaper changes and dressing to invite baby's tiny participations",
-        "Limit extended time in bouncers/seats so arms and legs move freely on a flat mat"
+        "Limit extended time in bouncers/seats so arms and legs move freely on a flat mat",
+        "During care, put the phone and TV aside and give the baby your whole attention, even if only briefly",
+        "Before touching, show your hands and speak; wait a beat for a response, then touch slowly",
+        "Say what you are about to do and what you are doing, in short phrases (\"I'm wiping your bottom.\" \"It's cold.\")",
+        "After care, lay the baby on their back on a safe mat and simply stay near and watch",
+        "When the baby cries, before rocking or distracting, watch for a few seconds and think about what they are telling you"
       ],
-      "phrases": ["\"I'm going to take your pants off now—let's slide out your right foot.\"", "\"Wait just a moment, I'll wash my hands and come right back.\""]
+      "phrases": ["\"I'm going to take your pants off now—let's slide out your right foot.\"", "\"Wait just a moment, I'll wash my hands and come right back.\"", "\"Show me your hand. The sleeve goes here… There. Thank you.\""],
+      "deeper": [
+        "Pikler saw nappy changes, feeding and bathing not as chores to get through but as the central time for building the relationship. A baby well filled-up during care is said to play contentedly alone afterwards.",
+        "Gerber (RIE) described this as two kinds of time: wholehearted involvement during care, and watching without interrupting during play.",
+        "These are practices based on long observation in group care; there are almost no randomised trials of them at home. The responsive element overlaps with serve and return.",
+        "Limiting time in restraining devices fits the WHO (2019) advice of no more than 1 hour at a time."
+      ],
+      "watch": [
+        "This does not mean leaving a baby to cry. The observing lasts seconds; hunger, pain and discomfort get a prompt response.",
+        "Lying freely on the back is for waking time. For sleep, also on the back, on a firm flat surface (AAP 2022).",
+        "Developmental science and the AAP recommend awake tummy time; this is a point where Pikler practice differs."
+      ]
     },
     "pik-4-15-freemove": {
       "title": "Self-Initiated Motor Development (No Propping)",
@@ -440,9 +823,25 @@
       "actions": [
         "Avoid propping baby upright with pillows or walkers before they sit independently",
         "Create a safe, open floor zone where baby can roll, pivot, and problem-solve freely",
-        "Note: This differs from active Tummy Time guidelines—choose what feels right with your pediatrician"
+        "Note: This differs from active Tummy Time guidelines—choose what feels right with your pediatrician",
+        "Dress the baby in clothes that allow movement, and give barefoot time indoors",
+        "Don't put toys into the hand; place two or three a little way off and wait for the baby to go to them",
+        "Check corners and drops, and make one room a safe place where you never have to say 'no'",
+        "After a tumble or a bump onto the bottom, watch first. Respond if the child turns to you for help",
+        "Around pulling-to-stand, offer a low, stable platform or step so the child can try climbing up and down"
       ],
-      "phrases": ["\"You rolled all the way over and reached it yourself!\"", "\"You're working hard on that—I'm right here watching.\""]
+      "phrases": ["\"You rolled all the way over and reached it yourself!\"", "\"You're working hard on that—I'm right here watching.\"", "\"You fell over… and you got up by yourself.\""],
+      "deeper": [
+        "From years of observation in a residential nursery, Pikler reported that children reach rolling, crawling, sitting, standing and walking in their own order and time without adults sitting them up, standing them up or walking them by the hands.",
+        "Watching new walkers (Adolph 2012), 12–19-month-olds averaged 2,368 steps and 17 falls per hour of free play. Walking is learned through a huge amount of self-initiated practice.",
+        "US emergency data (Sims 2018) estimated about 230,000 walker-related injuries in 1990–2014, mostly head and neck injuries from falls down stairs. The AAP has called for infant walkers to be banned.",
+        "In the WHO study, walking alone was reached anywhere from 8.2 to 17.6 months, and about 4% of healthy children never crawled. Neither order nor timing is fixed."
+      ],
+      "watch": [
+        "No study has established that sitting a baby up does harm. Pikler's approach is one option, based on observation that children develop without that help.",
+        "Watching is not leaving alone. Near heights, stairs and water, stay within arm's reach.",
+        "Whatever your approach, see a doctor if you notice strong arching, a marked difference between the two sides of the body, or no head control as the months pass."
+      ]
     },
     "pik-12-36-uninterrupted": {
       "title": "Uninterrupted Free Play & Calibrated Support",
@@ -451,9 +850,26 @@
       "actions": [
         "Sit nearby quietly instead of constantly shaking toys to entertain",
         "Pause a few seconds during mild frustration so your child can try solving it first",
-        "Set calm, clear safety limits without shaming ('Blocks stay low; balls are for throwing')"
+        "Set calm, clear safety limits without shaming ('Blocks stay low; balls are for throwing')",
+        "Observe first: before stepping in, watch for 10 seconds to see what the child is trying to do",
+        "Help from the least upward: come close, then say what you see, then lend a hand only where needed",
+        "Don't crowd the play space. A few simple things — baskets, cloths, cups, balls",
+        "Keep the TV off during play",
+        "When children both want the same thing and it isn't dangerous, crouch nearby and describe what is happening (\"You both want this car.\")"
       ],
-      "phrases": ["\"You're really focused on lining up those cups.\"", "\"That's tricky to reach. I wonder how you could get it.\""]
+      "phrases": ["\"You're really focused on lining up those cups.\"", "\"That's tricky to reach. I wonder how you could get it.\"", "\"The lid won't open… You're trying turning it.\""],
+      "deeper": [
+        "An observational study at the Pikler nursery school in Budapest (Sagastui 2020) found educators using three distinct levels of involvement in free play, supporting children's self-determination.",
+        "Gerber recommended putting what you see into words without judging it — the practice later nicknamed 'sportscasting'.",
+        "In an experiment with 12–36-month-olds (Schmidt 2008), having an adult programme on in the background shortened play episodes and reduced focus (a small effect).",
+        "In an experiment with 18–30-month-olds (Dauch 2018), children played longer and in more varied ways with each toy when there were 4 toys than when there were 16.",
+        "In an experiment with 4–6-year-olds (Bonawitz 2011), children taught one use of a toy played mostly with that use and were less likely to find its other functions."
+      ],
+      "watch": [
+        "Watching is not ignoring. Meet the child's eyes when they look at you, and respond when asked.",
+        "Stop danger, and harm to people or things, calmly and at once. Setting limits is the adult's job.",
+        "This is not a rule against playing together. When invited, join in and follow the child's script."
+      ]
     },
     "pik-36-72-autonomy": {
       "title": "Autonomy & Sportscasting Over Praise (3–6y Extension)",
@@ -461,9 +877,23 @@
       "whyNow": "Note: Pikler and RIE are primarily 0–3y approaches. As an extended application to ages 3–6, Gerber's (1998/2003) principle of reflecting specific observations ('You alternated red and blue beads!') rather than steering with generic praise ('Good job!') nurtures intrinsic motivation alongside child-led play (Yogman et al., 2018).",
       "actions": [
         "Replace automatic 'Good job!' with specific observations of effort or choices",
-        "During minor peer conflicts, narrate both sides calmly and give space to negotiate"
+        "During minor peer conflicts, narrate both sides calmly and give space to negotiate",
+        "Instead of praise, say specifically what you saw (\"You climbed to the top by yourself.\" \"You used a lot of blue.\")",
+        "Offer choices only where there truly is one (\"Teeth before the bath or after?\"). Don't phrase a non-choice as a question",
+        "State limits briefly with the reason, and accept the feeling (\"You wanted to keep playing. And it's time to go home.\")",
+        "Hand over jobs the child can do — dressing, setting the table, tidying — and don't redo them",
+        "After a mishap, ask \"What do you think we could do?\" before offering a solution"
       ],
-      "phrases": ["\"You rebuilt that tall tower three times until it balanced. You look proud!\""]
+      "phrases": ["\"You rebuilt that tall tower three times until it balanced. You look proud!\"", "\"You tidied up every last one yourself.\""],
+      "deeper": [
+        "Following 53 parent–child pairs (Gunderson 2013), the larger the share of praise at ages 1–3 that was about effort and strategy, the more likely children were at 7–8 to believe ability can grow (a correlation).",
+        "A review of praise (Henderlong & Lepper 2002) found it can raise or lower motivation, and helps when it is sincere, points to controllable things like effort, supports autonomy, and does not rest on comparison with other children.",
+        "Pikler/RIE is mainly a practice for ages 0–3; applying it at 3–6 extends the principles. The AAP (Yogman 2018) also recommends child-led play, supported by adults, at this age."
+      ],
+      "watch": [
+        "This does not mean 'never praise'. Sharing genuine delight is fine; the thing to avoid is using evaluation to steer the child.",
+        "Respecting autonomy is not permissiveness. Adults decide on safety, health and not hurting others."
+      ]
     },
     "ps-0-12-rhythm": {
       "title": "Protected Senses, Gentle Rhythm & Natural Materials",
@@ -472,9 +902,24 @@
       "actions": [
         "Favor silk/cotton cloths, wooden rattles, lullabies, and peek-a-boo over loud flashing toys",
         "Keep a gentle, predictable daily flow (morning light, walk, nap, bath, story)",
-        "Protect screen-free space around infants"
+        "Protect screen-free space around infants",
+        "Keep the same sequence every night before bed (for example: bath, lotion or massage, a lullaby or book, lights out)",
+        "Alternate active times (going out, moving) with settling times (cuddling, singing) through the day",
+        "Repeat the same lullabies and rhymes at the same moments each day",
+        "Offer a few everyday objects that differ in feel and weight: wood, cloth, a metal spoon",
+        "Let the baby stay near while you do household work, and talk as you go"
       ],
-      "phrases": ["\"Peek-a... BOO! There's that giggle!\"", "\"Feel the warm sunshine and cool breeze outside.\""]
+      "phrases": ["\"Peek-a... BOO! There's that giggle!\"", "\"Feel the warm sunshine and cool breeze outside.\"", "\"We had a bath, all warm. Next a song, then sleep.\""],
+      "deeper": [
+        "Steiner held that until about 7 children take in their surroundings and adults' behaviour by imitation, and stressed a calm environment and regular rhythm. This is an educational philosophy; only some elements have been tested scientifically.",
+        "A consistent bedtime routine has been tested in a randomised trial (Mindell 2009): within two weeks, falling asleep and night wakings improved, as did mothers' mood (industry funded).",
+        "Observing parents with 10–16-month-olds (Sosa 2016), play with electronic toys came with fewer adult words and fewer conversational turns than play with books or traditional toys.",
+        "WHO (2019) gives sleep ranges of 14–17 hours at 0–3 months and 12–16 hours at 4–11 months, naps included. The AAP (2016) advises avoiding screen media other than video chatting under 18 months."
+      ],
+      "watch": [
+        "Rhythm does not mean a strict timetable. Roughly the same order is enough, and it shifts as the baby grows.",
+        "Natural materials still need checking for small parts, long cords and flaking paint. Choose sizes and finishes that are safe in the mouth."
+      ]
     },
     "ps-12-36-openplay": {
       "title": "Open-Ended Play Materials",
@@ -483,20 +928,53 @@
       "actions": [
         "Offer open-ended items—blocks, scarves, nesting bowls, water, cardboard boxes",
         "Celebrate unconventional uses rather than correcting ('A pot as a hat—creative!')",
-        "Make room for messy outdoor sensory play with leaves, dirt, and puddles"
+        "Make room for messy outdoor sensory play with leaves, dirt, and puddles",
+        "Before showing how something works, watch how the child uses it. If it isn't dangerous, say nothing",
+        "Keep the number of toys small and rotate them. Empty boxes, pans and clothes pegs are good materials too",
+        "Make chances to play with shapeless materials — sand, water, mud, clay — in the bath, the garden, the park",
+        "Go outside every day and use the whole body: run, climb, squat",
+        "Make tidying part of the play (\"The blocks are going home.\")"
       ],
-      "phrases": ["\"Whoa, that scarf turned into a cozy tent (or superhero cape)!\""]
+      "phrases": ["\"Whoa, that scarf turned into a cozy tent (or superhero cape)!\"", "\"The box turned into a train. Where is it going?\""],
+      "deeper": [
+        "The AAP clinical report (Yogman 2018) describes object play, physical play, outdoor play and pretend play as each supporting development, and encourages paediatricians to 'prescribe' play.",
+        "In an experiment with 4–6-year-olds (Bonawitz 2011), children taught one use of a toy played mostly with that use and were less likely to find its other functions. Teaching is efficient but narrows exploration.",
+        "In an experiment with 18–30-month-olds (Dauch 2018), with fewer toys children played longer with each one and in more varied ways.",
+        "WHO (2019) recommends at least 180 minutes of physical activity a day at ages 1–4 (graded as very low quality evidence)."
+      ],
+      "watch": [
+        "This does not mean 'never teach'. Do teach safe use, and whatever the child asks to know.",
+        "Never look away during water play, however shallow. Stay close while the child still mouths sand, clay or small natural objects."
+      ]
     },
     "ps-36-72-pretend": {
       "title": "Imaginative Play & Unhurried Academics",
-      "tagline": "Pretend play is a powerhouse for executive function, empathy, and creativity",
+      "tagline": "Learning through play builds the ground for executive function, empathy and problem solving",
       "whyNow": "Ages 3–6 are the golden era of symbolic/pretend play. AAP (Yogman et al., 2018) stresses that playful learning—not didactic worksheets—builds executive function and resilience. Waldorf pedagogy likewise protects rhythm, movement, and imagination before formal academics around age 7.",
       "actions": [
         "Join pretend play occasionally in a supporting role (customer, patient, passenger)",
         "Protect generous daily free-play and outdoor time without rushing early worksheets",
-        "Enjoy both picture books and oral storytelling to spark mental imagery"
+        "Enjoy both picture books and oral storytelling to spark mental imagery",
+        "Keep things that can stand for anything within reach: cloths, boxes, seeds and nuts, empty containers",
+        "When you join pretend play, follow the child's story. Don't run it",
+        "Tell folk tales, or stories from your own childhood, without a book",
+        "Do real work together — cooking, cleaning, gardening — and be someone worth imitating",
+        "Don't overfill the schedule; leave do-anything time every day",
+        "If the child shows interest in letters, respond within play: writing 'letters', making signs"
       ],
-      "phrases": ["\"Welcome! What's on the menu at your café today?\"", "\"What do you think the dragon did next?\""]
+      "phrases": ["\"Welcome! What's on the menu at your café today?\"", "\"What do you think the dragon did next?\"", "\"Doctor, my tummy hurts. Could you take a look?\""],
+      "deeper": [
+        "The AAP (Yogman 2018) holds that learning through play supports executive function, language and social-emotional development, and recommends protecting playtime in the early years.",
+        "A review of pretend play specifically (Lillard 2013), however, concluded that the evidence for strong causal claims that it is crucial for development is still weak. That does not mean it is useless; it may be one of several routes.",
+        "In a New Zealand study (Suggate 2013), children who began learning to read at about 7 had caught up by around 10 with those who began at 5, with no long-term disadvantage (not a randomised comparison).",
+        "In a survey of 6–7-year-olds (Barker 2014), children with more time not organised by adults tended to be better at self-directed goal setting (a single-time correlation).",
+        "WHO (2019) recommends at least 180 minutes of physical activity a day at ages 3–4, at least 60 of them energetic."
+      ],
+      "watch": [
+        "This does not mean 'never teach letters or numbers'. If the child wants to know, respond. Montessori's position is to introduce them through concrete materials when interest appears.",
+        "For children who have difficulty learning to read, early recognition and support matter. The 'later starters catch up' finding does not apply to them.",
+        "The 'play is the strongest training' wording in this section's tagline is the approach's claim, not a settled research conclusion."
+      ]
     }
   },
   "stageSynthesis": [
