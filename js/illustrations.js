@@ -36,7 +36,24 @@
     'pik-36-72-autonomy',
     'ps-0-12-rhythm',
     'ps-12-36-openplay',
-    'ps-36-72-pretend'
+    'ps-36-72-pretend',
+    'sci-0-12-safesleep',
+    'sci-5-12-solids',
+    'sci-18-48-emotion',
+    'sci-12-60-daily',
+    'mon-12-36-effort',
+    'mon-36-72-grace',
+    'mon-36-66-writing',
+    'mon-48-72-math',
+    'bt-12-36-comment',
+    'pik-3-12-objects',
+    'pik-12-48-limits',
+    'ps-0-36-walkspeak',
+    'ps-12-72-outdoor',
+    'ps-18-72-helping',
+    'ps-36-72-story',
+    'ps-36-72-arts',
+    'ps-60-72-readiness'
   ]);
 
   // Neutral plate shown when a topic has no illustration or its image fails to load.
