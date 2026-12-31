@@ -157,13 +157,7 @@
 
       <!-- VIEW 2: VISUAL CHARTS GALLERY (4 Charts!) -->
       <section id="view-charts" class="hidden" style="display:flex; flex-direction:column; gap:14px;" aria-label="Visual charts and timeline">
-        <div class="charts-grid">
-          <div id="radarChartCard" class="card"></div>
-          <div id="matrixChartCard" class="card"></div>
-        </div>
-
-        <div id="whoChartCard" class="card"></div>
-
+        <!-- The cross-approach timeline is the map itself, so it leads this view -->
         <div class="card">
           <div class="timeline-toolbar">
             <div class="zoom-group">
@@ -177,6 +171,13 @@
           <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
           <p id="timelineHint" style="margin:8px 0 0; font-size:0.82rem; color:var(--fg-muted);"></p>
         </div>
+
+        <div class="charts-grid">
+          <div id="radarChartCard" class="card"></div>
+          <div id="matrixChartCard" class="card"></div>
+        </div>
+
+        <div id="whoChartCard" class="card"></div>
       </section>
 
       <!-- VIEW 3: COMPARE -->
