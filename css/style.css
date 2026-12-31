@@ -670,6 +670,15 @@ a:focus-visible {
   mix-blend-mode: multiply;
 }
 
+/* No illustration for this topic, or the image failed to load */
+.illus-plate--empty::before {
+  content: "";
+  width: 30%;
+  aspect-ratio: 1;
+  border: 2px dashed var(--border);
+  border-radius: 50%;
+}
+
 .topic-top {
   display: flex;
   align-items: flex-start;

@@ -41,9 +41,25 @@
     'ps-36-72-pretend':       'ill_dialogic_reading.webp'
   };
 
+  // Neutral plate shown when a topic has no illustration or its image fails to load.
+  const PLACEHOLDER = '<div class="illus-plate illus-plate--empty" aria-hidden="true"></div>';
+
+  // CSP forbids inline handlers, so image load failures are caught here
+  // ('error' does not bubble, hence the capture phase).
+  document.addEventListener('error', function (event) {
+    const img = event.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const plate = img.parentElement;
+    if (!plate || !plate.classList.contains('illus-plate')) return;
+    plate.classList.add('illus-plate--empty');
+    plate.setAttribute('aria-hidden', 'true');
+    img.remove();
+  }, true);
+
   global.EarlyYearsIllustrations = {
     get: function (id) {
-      const file = TOPIC_TO_IMAGE[id] || 'ill_skin_to_skin.webp';
+      const file = Object.prototype.hasOwnProperty.call(TOPIC_TO_IMAGE, id) ? TOPIC_TO_IMAGE[id] : null;
+      if (!file) return PLACEHOLDER;
       const src = `${basePath}/assets/illustrations/${file}`;
       return `<div class="illus-plate"><img src="${src}" alt="" loading="lazy" decoding="async" width="768" height="432" /></div>`;
     }

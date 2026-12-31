@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v7';
+const CACHE_NAME = 'early-years-atlas-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,10 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=7',
-  './js/illustrations.js?v=7',
-  './js/charts.js?v=7',
-  './js/app.js?v=7',
+  './css/style.css?v=8',
+  './js/illustrations.js?v=8',
+  './js/charts.js?v=8',
+  './js/app.js?v=8',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',
@@ -31,13 +31,17 @@ const ASSETS = [
   './assets/illustrations/ill_executive_chat.webp'
 ];
 
+// Every asset must be cached or the install fails: the browser then keeps the
+// previous worker and retries on a later visit, instead of activating a worker
+// whose offline cache has holes (e.g. cards with no illustration).
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => Promise.all(ASSETS.map((url) =>
         fetch(url, { cache: 'no-cache' }).then((res) => {
-          if (res && res.ok) return cache.put(url, res);
-        }).catch(() => {})
+          if (!res || !res.ok) throw new Error(`Precache failed: ${url}`);
+          return cache.put(url, res);
+        })
       )))
       .then(() => self.skipWaiting())
   );
@@ -56,6 +60,22 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Illustrations are immutable per file name: serve them cache-first so
+  // re-rendering the cards never waits on the network. Replacing an image
+  // under the same file name therefore needs a CACHE_NAME bump.
+  if (url.pathname.includes('/assets/illustrations/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
+        return res;
+      }))
+    );
+    return;
+  }
 
   event.respondWith(
     fetch(req, { cache: 'no-cache' })
