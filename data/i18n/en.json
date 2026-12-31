@@ -313,7 +313,7 @@
       "caveat": "Most included studies are non-randomised comparisons and the evidence quality is low to moderate depending on the outcome; implementation varies between schools."
     },
     "suggate2013": {
-      "summary": "In New Zealand, children taught to read from age 5 were compared with Steiner-school children who began at about 7 (287 children plus an older sample). By around age 10 the later starters had caught up, with no long-term disadvantage in decoding or fluency and slightly better comprehension.",
+      "summary": "In New Zealand, children taught to read from age 5 were compared with Steiner-school children who began at about 7 (287 children plus an older sample). By age 11 the later starters had caught up, with no long-term disadvantage in decoding or fluency and slightly better comprehension.",
       "caveat": "Not randomised: families and schools differ in more than reading start age. One English-speaking country, and it says nothing about children with reading difficulties, for whom early help matters."
     },
     "who2019": {
@@ -353,16 +353,20 @@
       "caveat": "Funded by a maker of bath and lotion products. Outcomes were reported by mothers, with no long-term follow-up."
     },
     "who_cf2023": {
-      "summary": "The global guideline on complementary feeding at 6–23 months: start foods at 6 months while continuing to breastfeed; meat, fish or eggs daily; fruit and vegetables daily; pulses, nuts and seeds often; avoid foods high in sugar, salt and trans fats and sweetened drinks; and feed responsively, following the child's cues.",
-      "caveat": "A worldwide guideline in which many recommendations rest on low-certainty evidence. Japan's national guide (2019) puts the start at around 5–6 months, and several paediatric societies have published objections to parts of it."
+      "summary": "The global guideline on complementary feeding at 6–23 months: start foods at 6 months while continuing to breastfeed; meat, fish or eggs daily; fruit and vegetables daily; pulses, nuts and seeds (in a non-choking form) frequently, particularly when animal-source foods and vegetables are limited (conditional recommendation); avoid foods high in sugar, salt and trans fats and sweetened drinks; and feed responsively, following the child's cues.",
+      "caveat": "A worldwide guideline in which many recommendations rest on low-certainty (and conditional ones very low-certainty) evidence. Japan's national guide (2019) puts the start at around 5–6 months, and several paediatric societies have published objections to parts of it."
     },
     "dutoit2015": {
-      "summary": "The LEAP trial. 640 infants aged 4–10 months with severe eczema, egg allergy or both were randomised to eat or avoid peanut until age 5. Among the 530 with a negative skin test, peanut allergy at age 5 was 13.7% with avoidance and 1.9% with consumption.",
+      "summary": "The LEAP trial. 640 infants aged 4 to <11 months with severe eczema, egg allergy or both were randomised to eat or avoid peanut until age 5. Among the 530 with a negative initial skin test, peanut allergy at age 5 was 13.7% with avoidance vs 1.9% with consumption (and among the 98 with a positive initial test, 35.3% vs 10.6%).",
       "caveat": "A trial in high-risk infants under medical supervision. It is not a basis for trying this unsupervised: children with severe eczema or an existing food allergy need medical advice first. It tested peanut only."
     },
     "warneken2006": {
-      "summary": "An experiment in which 18-month-olds watched an unfamiliar adult drop something, or fail to open a cupboard with full hands. Without being asked or rewarded, the children helped spontaneously in many of the situations.",
-      "caveat": "A small laboratory study. It shows that the wish to help appears early; it did not test the effects of involving children in chores at home."
+      "summary": "A behavioural lab experiment (within-subjects experimental vs control trials) in which 18-month-olds watched an unfamiliar adult drop something or fail to open a cupboard with full hands. Without being asked or rewarded, the children helped spontaneously in many of the situations.",
+      "caveat": "A small laboratory behavioural study (not a randomised intervention trial). It shows that the wish to help appears early; it did not test the effects of involving children in chores at home."
+    },
+    "cfa_sids": {
+      "summary": "Official safe-sleep guidance from Japan's Children and Families Agency on reducing SIDS and sleep-related suffocation: back sleeping until age 1, breastfeeding where feasible, avoiding tobacco smoke and overheating, and keeping a firm sleep space clear of loose bedding or toys.",
+      "caveat": "Japan's national public-health guidance; follow your doctor's individual advice if there is a medical condition."
     }
   },
   "items": {
@@ -983,7 +987,7 @@
       "deeper": [
         "The AAP (Yogman 2018) holds that learning through play supports executive function, language and social-emotional development, and recommends protecting playtime in the early years.",
         "A review of pretend play specifically (Lillard 2013), however, concluded that the evidence for strong causal claims that it is crucial for development is still weak. That does not mean it is useless; it may be one of several routes.",
-        "In a New Zealand study (Suggate 2013), children who began learning to read at about 7 had caught up by around 10 with those who began at 5, with no long-term disadvantage (not a randomised comparison).",
+        "In a New Zealand study (Suggate 2013), children who began learning to read at about 7 had caught up by age 11 with those who began at 5, with no long-term disadvantage (not a randomised comparison).",
         "In a survey of 6–7-year-olds (Barker 2014), children with more time not organised by adults tended to be better at self-directed goal setting (a single-time correlation).",
         "WHO (2019) recommends at least 180 minutes of physical activity a day at ages 3–4, at least 60 of them energetic."
       ],
@@ -996,7 +1000,7 @@
     "sci-0-12-safesleep": {
       "title": "A Safe Sleep Space (On the Back, Firm and Flat)",
       "tagline": "Until the first birthday, how and where a baby is laid down reduces preventable risk",
-      "whyNow": "Sudden infant death syndrome (SIDS) and accidental suffocation during sleep are most common at 2–6 months, and care is advised throughout the first year. The AAP (2022) and Japan's Children and Families Agency both recommend laying babies on their backs. Sleep happens every day, so it is worth setting up early.",
+      "whyNow": "According to the AAP (2022), SIDS peaks at 1–4 months with 90% of cases occurring before 6 months (Japan's Children and Families Agency notes it is most common at 2–6 months), and safe sleep practices are advised throughout the first year. Both recommend laying babies on their backs for every sleep. Because sleep happens every day, it is worth setting up early.",
       "actions": [
         "Lay the baby on their back for every sleep, naps and nights",
         "Use a firm, flat, non-inclined surface (never a sofa or cushion)",
@@ -1102,7 +1106,7 @@
       ],
       "phrases": ["\"That's heavy. You carried it with both hands.\"", "\"No hurry. Let's walk slowly.\""],
       "deeper": [
-        "In The Secret of Childhood and elsewhere, Montessori treated movement as inseparable from the development of intelligence, and put purposeful movement — carrying, pouring, wiping — at the heart of practical life.",
+        "In The Absorbent Mind, The Secret of Childhood, and her 1946 London lectures, Montessori described 'maximum effort' and treated movement as inseparable from the development of intelligence, putting purposeful movement — carrying, pouring, wiping — at the heart of practical life.",
         "Watching new walkers (Adolph 2012), 12–19-month-olds averaged 2,368 steps per hour of free play. Walking a great deal is simply what this age does.",
         "WHO (2019) recommends at least 180 minutes of movement a day at ages 1–2, and no more than 1 hour at a time restrained in a pushchair."
       ],
@@ -1195,7 +1199,7 @@
       "deeper": [
         "Gerber framed limits as a form of respect, not punishment or threat. When the adult holds the line calmly, the child can hand over an impulse they cannot yet control.",
         "Keep \"Would you…?\" for times when 'no' is an acceptable answer. Where there is no choice, state it; don't ask it.",
-        "A review of praise and motivation (Henderlong & Lepper 2002) found that supporting autonomy sustains motivation better than evaluation used to control. It is not a test of RIE methods themselves."
+        "This approach comes from Gerber's observational Educaring practice (Dear Parent) rather than controlled trials testing RIE limit-setting directly."
       ],
       "watch": [
         "Stopping with your body means a steadying hand that blocks the action — never gripping hard, hitting or shutting a child away.",
@@ -1289,7 +1293,7 @@
         "Montessori held that writing — splitting a word you know into sounds and setting them out — is easier than reading, which means taking in someone else's thought. Sandpaper letters use sight, hearing and touch together.",
         "Sources differ on the ages of the sensitive periods: some give writing as 3½–4½ and reading as 4½–5½, others a single span of 3–5½. They are rough guides, not fixed windows.",
         "In a lottery-based study (Lillard 2017), Montessori preschoolers gained more in academic achievement overall; the study did not isolate individual materials such as sandpaper letters.",
-        "By contrast, one study found that children who began reading at about 7 had caught up by around 10 (Suggate 2013), and Steiner education holds back letter teaching at this age. The approaches part ways here."
+        "By contrast, one study found that children who began reading at about 7 had caught up by age 11 (Suggate 2013), and Steiner education holds back letter teaching at this age. The approaches part ways here."
       ],
       "watch": [
         "This is not a way of drilling an uninterested child. Respond, as play, when interest shows.",
@@ -1335,7 +1339,7 @@
       "phrases": ["\"You stood up all by yourself.\"", "\"The sun has gone to bed, so it's dark.\""],
       "deeper": [
         "In The Education of the Child (1907), Steiner treats the years up to the change of teeth at about 7 as one period, centred on imitation and example. The official divisions are seven-year periods; subdividing 0–7 is the work of later early-childhood educators.",
-        "The walking–speaking–thinking sequence, drawn from Steiner's lectures, is best known from the writings of the physician Karl König and others.",
+        "The walking–speaking–thinking sequence appears in Steiner's 1923 Dornach lectures (The Child's Changing Consciousness, GA 306, Lecture 2) and was later elaborated in the physician Karl König's book The First Three Years of the Child.",
         "In the WHO study, walking alone was reached anywhere from 8.2 to 17.6 months. 'Walk at 1, speak at 2' is a symbolic marker, not a standard for any one child."
       ],
       "watch": [
@@ -1384,7 +1388,7 @@
       "deeper": [
         "Steiner regarded the change of teeth as a sign that forces used for building the body become available for learning. Steiner schools therefore do not begin lessons in reading, writing and arithmetic until school entry at about 7.",
         "That idea is not scientifically established. We found no research linking the change of teeth to readiness for learning.",
-        "A New Zealand study (Suggate 2013), however, found that children who began reading at about 7 had caught up by around 10 with those who began at 5, suggesting that a later start need not be a lasting disadvantage.",
+        "A New Zealand study (Suggate 2013), however, found that children who began reading at about 7 had caught up by age 11 with those who began at 5, suggesting that a later start need not be a lasting disadvantage.",
         "Research does confirm that the ability to plan and carry through (executive function) grows strongly between 3 and 7 (Diamond 2013), which fits the observation that play becomes more planned."
       ],
       "watch": [
