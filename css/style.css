@@ -767,13 +767,14 @@ a:focus-visible {
 /* CHARTS GALLERY GRID */
 .charts-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, …) lets cards shrink below their content's minimum width */
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
 @media (min-width: 900px) {
   .charts-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 }
@@ -831,7 +832,7 @@ a:focus-visible {
 
 .focus-row {
   display: grid;
-  grid-template-columns: minmax(6.5em, 1fr) auto minmax(7.5em, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
@@ -843,6 +844,18 @@ a:focus-visible {
 
 .focus-name {
   font-weight: 700;
+}
+
+/* Narrow phones: put the level text on its own line under the name */
+@media (max-width: 380px) {
+  .focus-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .focus-level {
+    grid-column: 1 / -1;
+  }
 }
 
 .focus-steps {
