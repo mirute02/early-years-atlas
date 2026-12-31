@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v1';
+const CACHE_NAME = 'early-years-atlas-v2';
 const ASSETS = [
   './',
   './index.html',

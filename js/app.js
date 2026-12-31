@@ -390,7 +390,7 @@
       const evLabel = firstSource ? state.dict.evidenceLabels[firstSource.evidenceType] : '';
 
       return `
-        <article class="topic-card" style="border-top-color: var(${lane.colorToken});">
+        <article class="topic-card" style="border-left-color: var(${lane.colorToken});">
           <div>
             <div class="topic-top">
               <div>
@@ -414,7 +414,7 @@
             </div>
 
             ${firstPhrase ? `
-              <div class="phrase-callout" style="margin-top: 10px; border-left-color: var(${lane.colorToken});">
+              <div class="phrase-callout" style="margin-top: 9px; border-left-color: var(${lane.colorToken});">
                 <span class="phrase-label">${escapeHtml(t('quickPhraseLabel'))}</span>
                 <span class="phrase-text">${escapeHtml(firstPhrase)}</span>
               </div>
@@ -499,6 +499,7 @@
     const pct = (m) => ((Math.min(max, Math.max(min, m)) - min) / span) * 100;
     const nowInView = state.months >= min && state.months <= max;
     const nowPct = pct(state.months);
+    const nowPinClass = nowPct < 8 ? 'pin-left' : (nowPct > 92 ? 'pin-right' : '');
     const allItems = getItems();
 
     const tickFmt = (v) => {
@@ -514,9 +515,12 @@
     let html = `
       <div class="tl-row tl-axis-row">
         <div class="tl-label-col">${escapeHtml(t('axisHeader'))}</div>
-        <div class="tl-track-col" style="height: 30px;">
-          ${ticks.map((tk) => `<span class="tl-tick-label" style="left: ${pct(tk)}%;">${escapeHtml(tickFmt(tk))}</span>`).join('')}
-          ${nowInView ? `<div class="tl-now-pill" style="left: ${nowPct}%;">▼ ${escapeHtml(formatAge(state.months).replace(/（.*?）|\(.*?\)/g, '').trim())}</div>` : ''}
+        <div class="tl-track-col" style="height: 44px;">
+          ${nowInView ? `<div class="tl-now-pill ${nowPinClass}" style="left: ${nowPct}%;">▼ ${escapeHtml(formatAge(state.months).replace(/（.*?）|\(.*?\)/g, '').trim())}</div>` : ''}
+          ${ticks.map((tk, idx) => {
+            const cls = idx === 0 ? 'is-first' : (idx === ticks.length - 1 ? 'is-last' : '');
+            return `<span class="tl-tick-label ${cls}" style="left: ${pct(tk)}%;">${escapeHtml(tickFmt(tk))}</span>`;
+          }).join('')}
         </div>
       </div>
     `;
@@ -529,12 +533,12 @@
       const visibleWho = state.shared.whoWindows.filter((w) => w.end >= min && w.start <= max);
       if (visibleWho.length > 0) {
         const whoTracks = packTracks(visibleWho);
-        const h = Math.max(1, whoTracks.length) * 26 + 8;
+        const h = Math.max(1, whoTracks.length) * 25 + 8;
         html += `
           <div class="tl-row tl-who-row">
             <div class="tl-label-col">
-              <strong style="font-size: 0.76rem;">${escapeHtml(t('whoLaneTitle'))}</strong>
-              <span style="font-size: 0.7rem; color: var(--fg-muted);">${escapeHtml(t('whoLaneSub'))}</span>
+              <strong style="font-size: 0.74rem;">${escapeHtml(t('whoLaneTitle'))}</strong>
+              <span class="tl-lane-tag">${escapeHtml(t('whoLaneSub'))}</span>
             </div>
             <div class="tl-track-col" style="height: ${h}px;">
               ${gridLinesHtml}
@@ -544,7 +548,7 @@
                 const label = state.dict.whoLabels[w.id] || w.id;
                 const hit = state.months >= w.start && state.months <= w.end;
                 return `
-                  <div class="who-bar ${hit ? 'is-hit' : ''}" style="left: ${l}%; width: ${Math.max(6, r - l)}%; top: ${ti * 26 + 4}px;" title="${escapeHtml(label)} (${w.start}–${w.end}m)">
+                  <div class="who-bar ${hit ? 'is-hit' : ''}" style="left: ${l}%; width: ${Math.max(6, r - l)}%; top: ${ti * 25 + 4}px;" title="${escapeHtml(label)} (${w.start}–${w.end}m)">
                     ${escapeHtml(label)} (${w.start}–${w.end}m)
                   </div>
                 `;
@@ -561,16 +565,16 @@
       const meta = getLaneMeta(laneBase.id);
       const laneItems = allItems.filter((it) => it.lane === laneBase.id && it.end >= min && it.start <= max);
       const tracks = packTracks(laneItems);
-      const h = Math.max(1, tracks.length) * 40 + 10;
+      const h = Math.max(1, tracks.length) * 38 + 10;
 
       html += `
         <div class="tl-row">
           <div class="tl-label-col">
-            <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:5px;">
               <span class="dot" style="background: var(${meta.colorToken});"></span>
-              <strong style="font-size: 0.78rem; line-height: 1.2;">${escapeHtml(meta.shortName)}</strong>
+              <strong style="font-size: 0.76rem; line-height: 1.2;">${escapeHtml(meta.shortName)}</strong>
             </div>
-            <span style="font-size: 0.7rem; color: var(--fg-muted);">${escapeHtml(meta.tag)}</span>
+            <span class="tl-lane-tag">${escapeHtml(meta.tag)}</span>
           </div>
           <div class="tl-track-col" style="height: ${h}px;">
             ${gridLinesHtml}
@@ -584,14 +588,15 @@
               return `
                 <button
                   type="button"
-                  class="tl-bar ${active ? 'is-active' : ''} ${clipL} ${clipR}"
+                  class="tl-bar ${active ? 'is-active' : 'is-inactive'} ${clipL} ${clipR}"
                   data-open-item="${item.id}"
                   style="
                     left: ${l}%;
                     width: ${Math.max(7, r - l)}%;
-                    top: ${ti * 40 + 5}px;
+                    top: ${ti * 38 + 5}px;
+                    border-color: ${active ? `color-mix(in srgb, var(${meta.colorToken}) 55%, var(--border))` : 'transparent'};
                     border-left-color: var(${meta.colorToken});
-                    background: color-mix(in srgb, var(${meta.colorToken}) ${active ? '24%' : '12%'}, var(--surface));
+                    background: color-mix(in srgb, var(${meta.colorToken}) ${active ? '18%' : '9%'}, var(--surface));
                     color: var(--fg);
                   "
                   title="${escapeHtml(item.title)} (${escapeHtml(formatRange(item.start, item.end))})"
@@ -864,13 +869,20 @@
   }
 
   // --- View Switch & Full Render ---
-  function switchView(viewName) {
+  function switchView(viewName, userTriggered) {
     state.view = viewName;
     ['now', 'timeline', 'compare', 'sources'].forEach((v) => {
       document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
     });
     renderAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (userTriggered) {
+      const mainEl = document.querySelector('main');
+      if (mainEl && window.innerWidth < 768) {
+        mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
   }
 
   function renderAll() {
@@ -899,7 +911,7 @@
     });
 
     document.querySelectorAll('[data-view-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.viewBtn));
+      btn.addEventListener('click', () => switchView(btn.dataset.viewBtn, true));
     });
 
     document.querySelectorAll('[data-zoom]').forEach((btn) => {

@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer" />
   <title>Early Years Atlas (0m–6y) — Evidence-Based Child Development × Montessori, BabyTalk &amp; Pikler Comparator</title>
   <meta name="description" content="Enter a birth date to compare peer-reviewed child development science with Montessori, BabyTalk, Pikler/RIE, and Play-based / Waldorf approaches from 0 months to 6 years. Mobile-first, privacy-first, open-source PWA." />
-  <meta name="theme-color" content="#1f6f5b" />
+  <meta name="theme-color" content="#3b6b5c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
   <link rel="canonical" href="https://mirute02.github.io/early-years-atlas/en/" />
@@ -72,7 +72,7 @@
     </header>
 
     <section class="card age-panel" aria-label="Age control">
-      <p id="heroDesc" style="margin:0; font-size:0.84rem; color:var(--fg-muted);"></p>
+      <p id="heroDesc" class="hero-desc"></p>
       <div class="age-header-row">
         <div class="age-readout">
           <span id="viewingAgeLabel" class="age-label">Viewing stage</span>
@@ -93,7 +93,7 @@
         <input id="monthSlider" class="month-slider" type="range" min="0" max="72" step="0.5" value="0" aria-label="Age in months" />
         <div id="sliderTicks" class="slider-ticks"></div>
       </div>
-      <div id="presetsRow" class="presets-row"></div>
+      <div id="presetsRow" class="presets-row no-scrollbar"></div>
     </section>
 
     <nav class="desktop-nav" aria-label="Primary sections">
@@ -108,7 +108,7 @@
 
     <main>
       <section id="view-now" class="hidden">
-        <div id="nowLaneFilter" class="pills-row" style="margin-bottom: 10px;"></div>
+        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 10px;"></div>
         <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
 
@@ -125,7 +125,7 @@
             <span id="whoToggleLabel">Overlay WHO gross motor normal windows</span>
           </label>
         </div>
-        <div id="timelineLanePills" class="pills-row"></div>
+        <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
         <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
         <p id="timelineHint" style="margin:8px 0 0; font-size:0.76rem; color:var(--fg-muted);"></p>
       </section>
@@ -141,7 +141,7 @@
             </div>
             <input id="sourceSearchInput" type="search" class="search-input" placeholder="Search..." />
           </div>
-          <div id="evidenceFilterRow" class="pills-row"></div>
+          <div id="evidenceFilterRow" class="pills-row no-scrollbar"></div>
         </div>
         <div id="sourcesGrid" class="cards-grid"></div>
       </section>

@@ -8,7 +8,7 @@
   <title>育ちの横断マップ / Early Years Atlas — 0歳0ヶ月〜6歳の発達科学×教育方針比較</title>
   <meta name="description" content="生年月日を入れるだけで、0歳0ヶ月〜6歳の発達科学（査読論文・DOIつき）とモンテッソーリ・語りかけ育児・ピクレ/RIE・遊び中心/シュタイナーを横断比較できる無料・登録不要のスマホ対応マップ。Compare developmental science and parenting approaches from 0m to 6y." />
   <meta name="keywords" content="育児,0歳,発達科学,モンテッソーリ,語りかけ育児,ピクレ,シュタイナー,月齢,公開論文,エビデンス,child development,Montessori,BabyTalk,Pikler,RIE,evidence-based parenting,milestones" />
-  <meta name="theme-color" content="#1f6f5b" />
+  <meta name="theme-color" content="#3b6b5c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
@@ -103,7 +103,7 @@
 
     <!-- Age & Birthdate Control Card -->
     <section class="card age-panel" aria-label="Age control">
-      <p id="heroDesc" style="margin:0; font-size:0.84rem; color:var(--fg-muted);"></p>
+      <p id="heroDesc" class="hero-desc"></p>
 
       <div class="age-header-row">
         <div class="age-readout">
@@ -128,7 +128,7 @@
         <div id="sliderTicks" class="slider-ticks"></div>
       </div>
 
-      <div id="presetsRow" class="presets-row"></div>
+      <div id="presetsRow" class="presets-row no-scrollbar"></div>
     </section>
 
     <!-- Desktop Navigation -->
@@ -146,7 +146,7 @@
     <main>
       <!-- VIEW 1: RIGHT NOW (Mobile default) -->
       <section id="view-now" class="hidden" aria-label="Right now cards">
-        <div id="nowLaneFilter" class="pills-row" style="margin-bottom: 10px;"></div>
+        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 10px;"></div>
         <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
 
@@ -165,7 +165,7 @@
           </label>
         </div>
 
-        <div id="timelineLanePills" class="pills-row"></div>
+        <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
 
         <div class="timeline-scroll">
           <div id="timelineInner" class="timeline-inner"></div>
@@ -189,7 +189,7 @@
             </div>
             <input id="sourceSearchInput" type="search" class="search-input" placeholder="検索..." />
           </div>
-          <div id="evidenceFilterRow" class="pills-row"></div>
+          <div id="evidenceFilterRow" class="pills-row no-scrollbar"></div>
         </div>
         <div id="sourcesGrid" class="cards-grid"></div>
       </section>

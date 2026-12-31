@@ -33,7 +33,7 @@
     "whoLaneSub": "Normal variation",
     "laneFilterLabel": "Lanes",
     "axisHeader": "Approach / Science",
-    "timelineHint": "Tap any bar for phrases, environment tips, and primary citations (outlined = matches current age)",
+    "timelineHint": "Tap any bar for phrases, environment tips, and primary citations (highlighted = matches current age)",
     "outOfRangeMsg": "The selected age is outside the currently zoomed range.",
     "autoZoomBtn": "Zoom to current age",
     "activeCount": "{n} active now",

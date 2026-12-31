@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer" />
   <title>育ちの横断マップ（0歳0ヶ月〜6歳）— 発達科学の公開論文 × モンテッソーリ・語りかけ育児・ピクレ比較</title>
   <meta name="description" content="生年月日を入れるだけで、0歳0ヶ月からの発達科学（査読論文・DOIつき）とモンテッソーリ教育・語りかけ育児・ピクレ/RIE・遊び中心/シュタイナーを横断比較。スマホ片手操作・夜間授乳モード・完全ローカル保存で安心。" />
-  <meta name="theme-color" content="#1f6f5b" />
+  <meta name="theme-color" content="#3b6b5c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
   <link rel="canonical" href="https://mirute02.github.io/early-years-atlas/ja/" />
@@ -72,7 +72,7 @@
     </header>
 
     <section class="card age-panel" aria-label="月齢・生年月日設定">
-      <p id="heroDesc" style="margin:0; font-size:0.84rem; color:var(--fg-muted);"></p>
+      <p id="heroDesc" class="hero-desc"></p>
       <div class="age-header-row">
         <div class="age-readout">
           <span id="viewingAgeLabel" class="age-label">表示中の時期</span>
@@ -93,7 +93,7 @@
         <input id="monthSlider" class="month-slider" type="range" min="0" max="72" step="0.5" value="0" aria-label="月齢スライダー" />
         <div id="sliderTicks" class="slider-ticks"></div>
       </div>
-      <div id="presetsRow" class="presets-row"></div>
+      <div id="presetsRow" class="presets-row no-scrollbar"></div>
     </section>
 
     <nav class="desktop-nav" aria-label="表示切替">
@@ -108,7 +108,7 @@
 
     <main>
       <section id="view-now" class="hidden">
-        <div id="nowLaneFilter" class="pills-row" style="margin-bottom: 10px;"></div>
+        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 10px;"></div>
         <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
 
@@ -125,7 +125,7 @@
             <span id="whoToggleLabel">WHO運動発達の正常幅（個人差ガイド）を表示</span>
           </label>
         </div>
-        <div id="timelineLanePills" class="pills-row"></div>
+        <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
         <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
         <p id="timelineHint" style="margin:8px 0 0; font-size:0.76rem; color:var(--fg-muted);"></p>
       </section>
@@ -141,7 +141,7 @@
             </div>
             <input id="sourceSearchInput" type="search" class="search-input" placeholder="検索..." />
           </div>
-          <div id="evidenceFilterRow" class="pills-row"></div>
+          <div id="evidenceFilterRow" class="pills-row no-scrollbar"></div>
         </div>
         <div id="sourcesGrid" class="cards-grid"></div>
       </section>

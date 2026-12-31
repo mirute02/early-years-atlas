@@ -33,7 +33,7 @@
     "whoLaneSub": "個人差のめやす",
     "laneFilterLabel": "表示レーン",
     "axisHeader": "教育方針 / 発達科学",
-    "timelineHint": "帯をタップすると詳細・声かけ・一次論文が開きます（太枠＝いまの月齢に該当）",
+    "timelineHint": "帯をタップすると詳細・声かけ・一次論文が開きます（濃い色＝いまの月齢に該当）",
     "outOfRangeMsg": "現在選択中の時期は、いまの表示範囲の外にあります。",
     "autoZoomBtn": "該当する範囲へ切替",
     "activeCount": "いま該当 {n}件",
