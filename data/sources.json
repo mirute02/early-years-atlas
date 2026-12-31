@@ -193,21 +193,21 @@
     },
     "montessori_book": {
       "id": "montessori_book",
-      "short": "Montessori (1936/1949) Primary Text",
+      "short": "Montessori (1936/1949) Book Ref",
       "authors": "Maria Montessori",
       "year": 1949,
       "title": "The Absorbent Mind (1949) / The Secret of Childhood (1936)",
-      "journal": "Montessori Pedagogy Primary Text",
+      "journal": "Primary Book Reference (Overview link: Wikipedia)",
       "evidenceType": "practice",
       "url": "https://en.wikipedia.org/wiki/The_Absorbent_Mind"
     },
     "steiner_book": {
       "id": "steiner_book",
-      "short": "Steiner (1907) Primary Text",
+      "short": "Steiner (1907) Book Ref",
       "authors": "Rudolf Steiner",
       "year": 1907,
       "title": "The Education of the Child in the Light of Anthroposophy",
-      "journal": "Waldorf / Steiner Pedagogy Primary Text",
+      "journal": "Primary Book Reference (Overview link: Wikipedia)",
       "evidenceType": "practice",
       "url": "https://en.wikipedia.org/wiki/Waldorf_education"
     }

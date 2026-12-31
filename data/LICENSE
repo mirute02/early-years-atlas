@@ -1,0 +1,24 @@
+Dataset & Original Summaries License
+====================================
+
+The original summaries, comparative text, and structured JSON datasets under
+`data/` are licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution:
+  "Early Years Atlas Contributors (https://github.com/mirute02/early-years-atlas)"
+
+Disclaimer of Warranties & Limitation of Liability (CC BY 4.0 Section 5):
+  This dataset is provided "as-is" and "as-available" for informal educational
+  reference only, with no warranties of accuracy, completeness, currency, or
+  fitness for any particular purpose. Always verify claims directly against
+  the linked primary literature, official public-health guidelines, and a
+  qualified pediatrician.
+
+Third-Party Works Notice:
+  External academic papers, clinical guidelines, and books linked from
+  `data/sources.json` remain the intellectual property of their respective
+  authors and publishers. This repository contains only independent summaries
+  and bibliographic references.

@@ -58,10 +58,11 @@ Every citation is explicitly labeled by evidence type so readers can distinguish
 | **Pikler / RIE** | Respectful caregiving as dialogue, self-initiated free movement | Sagastui et al. (2020 *Front Psychol*), WHO (2006) |
 | **Play-Based / Waldorf** | Daily rhythm, open-ended play, imaginative play, unhurried academics | Yogman et al. (2018/2025 AAP *Pediatrics*), Steiner (1907) |
 
-## Copyright & Disclaimer
+## Copyright & Important Disclaimer
 
-- **Copyright-safe summaries**: All descriptions are written in original wording with links to primary papers and books. No copyrighted abstracts, chapters, or tables are copied verbatim.
-- **Not medical advice**: Healthy child development spans wide normal ranges. This project is for educational reference only and is not a diagnostic or medical tool. Please consult a pediatrician or healthcare provider for any developmental concerns.
+- **Informal personal project / No warranty**: This is an independent, non-commercial personal project provided **"as-is"** for informal educational reference only. It is **not** medically reviewed, **not** affiliated with any Montessori, Pikler, Waldorf, or research organization, and **not** a substitute for professional pediatric advice or developmental screening. The author makes no warranty of accuracy, completeness, or currency and assumes no liability for any damages or outcomes arising from its use.
+- **Safety first**: Caregivers are solely responsible for everyday infant/child safety (including safe back-sleeping / SIDS prevention, choking, and fall prevention) and should always verify guidance against primary literature and official public-health guidelines (WHO, AAP, local health authorities).
+- **Copyright-safe summaries**: All descriptions are written in original wording with links to primary papers and reference pages. No copyrighted abstracts, book chapters, or tables are copied verbatim.
 
 ## Contributing
 
@@ -69,5 +70,5 @@ New peer-reviewed citations, nuanced caveats, and new language translations (`es
 
 ## License
 
-- Source code: **MIT License**
-- Original summaries & structured datasets (`data/`): **CC BY 4.0** (see [LICENSE](./LICENSE))
+- Source code: **MIT License** (see [LICENSE](./LICENSE))
+- Original summaries & structured datasets (`data/`): **CC BY 4.0** (see [data/LICENSE](./data/LICENSE))
