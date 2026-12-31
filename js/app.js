@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Early Years Atlas — Main Application Logic
-   Privacy-first (localStorage only), strict XSS-safe rendering, bilingual JA/EN
+   Early Years Atlas — Main Application Logic (v5)
+   - Compact top-right age/DOB popover (out of the way!)
+   - Visual illustration cards (low text density) + detailed visual sheet
+   - 4 rich charts (Radar, Positioning Map, WHO Range Bar, Swimlane Timeline)
    ========================================================================== */
 
 (function () {
@@ -19,13 +21,12 @@
   const state = {
     lang: 'ja',
     theme: 'light',
-    view: window.innerWidth < 768 ? 'now' : 'timeline',
+    view: 'now',
     months: 0,
     dob: null,
     dobExactMonths: null,
     dobDays: null,
     zoom: '0-12',
-    showWho: true,
     enabledLanes: new Set(),
     nowLaneFilter: 'all',
     evidenceFilter: 'all',
@@ -49,8 +50,7 @@
 
   function isSafeHttpsUrl(url) {
     try {
-      const parsed = new URL(url);
-      return parsed.protocol === 'https:';
+      return new URL(url).protocol === 'https:';
     } catch (_) {
       return false;
     }
@@ -64,6 +64,21 @@
       });
     }
     return text;
+  }
+
+  function formatAgeShort(m) {
+    const r = Math.round(m * 10) / 10;
+    if (state.lang === 'en') {
+      if (r < 12) return `${Number.isInteger(r) ? r : r.toFixed(1)}m`;
+      const y = Math.floor(r / 12);
+      const rem = Math.round((r - y * 12) * 10) / 10;
+      return rem === 0 ? `${y}y` : `${y}y${Number.isInteger(rem) ? rem : rem.toFixed(1)}m`;
+    }
+    if (r === 0) return '0ヶ月';
+    if (r < 12) return `${Number.isInteger(r) ? r : r.toFixed(1)}ヶ月`;
+    const y = Math.floor(r / 12);
+    const rem = Math.round((r - y * 12) * 10) / 10;
+    return rem === 0 ? `${y}歳` : `${y}歳${Number.isInteger(rem) ? rem : rem.toFixed(1)}ヶ月`;
   }
 
   function formatAge(m) {
@@ -113,15 +128,9 @@
   }
 
   // --- Persistence (Local Only) ---
-  function safeGet(key) {
-    try { return localStorage.getItem(key); } catch (_) { return null; }
-  }
-  function safeSet(key, val) {
-    try { localStorage.setItem(key, val); } catch (_) {}
-  }
-  function safeRemove(key) {
-    try { localStorage.removeItem(key); } catch (_) {}
-  }
+  function safeGet(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
+  function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (_) {} }
+  function safeRemove(key) { try { localStorage.removeItem(key); } catch (_) {} }
 
   function detectInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -130,16 +139,13 @@
     if (forcedLang === 'ja' || forcedLang === 'en') return forcedLang;
     const saved = safeGet(STORAGE_KEYS.lang);
     if (saved === 'ja' || saved === 'en') return saved;
-    const navLang = (navigator.language || 'ja').toLowerCase();
-    return navLang.startsWith('ja') ? 'ja' : 'en';
+    return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
   }
 
   function detectInitialTheme() {
     const saved = safeGet(STORAGE_KEYS.theme);
     if (saved === 'light' || saved === 'dark' || saved === 'night') return saved;
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
     return 'light';
   }
 
@@ -212,13 +218,10 @@
   }
 
   function getItems() {
-    return state.shared.itemSchedule.map((sched) => {
-      const text = state.dict.items[sched.id];
-      return {
-        ...sched,
-        ...text
-      };
-    });
+    return state.shared.itemSchedule.map((sched) => ({
+      ...sched,
+      ...state.dict.items[sched.id]
+    }));
   }
 
   function isItemActiveAt(item, m) {
@@ -247,82 +250,76 @@
     }
   }
 
+  function getIllustration(id, colorToken) {
+    if (window.EarlyYearsIllustrations) {
+      return window.EarlyYearsIllustrations.get(id, colorToken);
+    }
+    return '';
+  }
+
   // --- Static UI Text Binding ---
   function renderStaticCopy() {
+    const isEn = state.lang === 'en';
     document.title = `${t('appTitle')} — ${t('appSubtitle')}`;
     document.getElementById('brandTitle').textContent = t('appTitle');
     document.getElementById('brandSub').textContent = t('appSubtitle');
-    document.getElementById('heroDesc').textContent = t('heroDesc');
     document.getElementById('dobLabel').textContent = t('dobLabel');
     document.getElementById('resetToDobBtn').textContent = t('resetToday');
     document.getElementById('clearDobBtn').textContent = t('clearDob');
-    document.getElementById('viewingAgeLabel').textContent = t('viewingAge');
-    document.getElementById('langToggleBtn').textContent = state.lang === 'ja' ? 'English' : '日本語';
+    document.getElementById('popoverTitle').textContent = isEn ? 'Age, Theme & Language' : '月齢・生年月日・表示設定';
+    document.getElementById('closePopoverBtn').textContent = t('close');
+    document.getElementById('langToggleBtn').textContent = isEn ? '日本語へ切替' : 'Switch to English';
     document.getElementById('themeLightBtn').textContent = t('themeLight');
     document.getElementById('themeDarkBtn').textContent = t('themeDark');
     document.getElementById('themeNightBtn').textContent = t('themeNight');
     document.getElementById('bookmarksBtnLabel').textContent = t('bookmarksBtn');
 
-    // Nav labels (desktop + mobile)
-    document.querySelectorAll('[data-nav-label="now"]').forEach((el) => { el.textContent = t('navNow'); });
-    document.querySelectorAll('[data-nav-label="timeline"]').forEach((el) => { el.textContent = t('navTimeline'); });
-    document.querySelectorAll('[data-nav-label="compare"]').forEach((el) => { el.textContent = t('navCompare'); });
-    document.querySelectorAll('[data-nav-label="sources"]').forEach((el) => { el.textContent = t('navSources'); });
+    document.querySelectorAll('[data-nav-label="now"]').forEach((el) => { el.textContent = isEn ? 'Right Now' : 'いまここ'; });
+    document.querySelectorAll('[data-nav-label="charts"]').forEach((el) => { el.textContent = isEn ? 'Charts' : '図表マップ'; });
+    document.querySelectorAll('[data-nav-label="compare"]').forEach((el) => { el.textContent = isEn ? 'Compare' : '方針の違い'; });
+    document.querySelectorAll('[data-nav-label="sources"]').forEach((el) => { el.textContent = isEn ? 'Papers' : '出典・論文'; });
 
-    // Zoom & WHO labels
     document.getElementById('zoomLabel').textContent = t('zoomLabel');
     document.querySelector('[data-zoom="0-12"]').textContent = t('zoom0_12');
     document.querySelector('[data-zoom="0-36"]').textContent = t('zoom0_36');
     document.querySelector('[data-zoom="0-72"]').textContent = t('zoom0_72');
-    document.getElementById('whoToggleLabel').textContent = t('whoToggle');
     document.getElementById('timelineHint').textContent = t('timelineHint');
 
-    // Sources library header
     document.getElementById('sourcesLibTitle').textContent = t('sourcesLibTitle');
     document.getElementById('sourcesLibDesc').textContent = t('sourcesLibDesc');
     document.getElementById('sourceSearchInput').placeholder = t('searchPlaceholder');
 
-    // Footer & disclaimer
     document.getElementById('disclaimerTitle').textContent = t('disclaimerTitle');
     document.getElementById('disclaimerText').textContent = t('disclaimerText');
     document.getElementById('privacyBadge').textContent = t('privacyBadge');
     document.getElementById('wipeDataBtn').textContent = t('wipeDataBtn');
 
-    // Modal buttons
     document.getElementById('closeModalBtn').textContent = t('close');
     document.getElementById('modalCloseBottomBtn').textContent = t('close');
     document.getElementById('bookmarksModalTitle').textContent = t('bookmarksTitle');
     document.getElementById('closeBookmarksBtn').textContent = t('close');
 
-    // Slider ticks
-    const tickLabels = state.lang === 'en'
+    const tickLabels = isEn
       ? ['0m', '6m', '1y', '2y', '3y', '4y', '5y', '6y']
-      : ['0ヶ月', '6ヶ月', '1歳', '2歳', '3歳', '4歳', '5歳', '6歳'];
+      : ['0m', '6m', '1歳', '2歳', '3歳', '4歳', '5歳', '6歳'];
     document.getElementById('sliderTicks').innerHTML = tickLabels.map((l) => `<span>${escapeHtml(l)}</span>`).join('');
   }
 
   function renderHeaderState() {
     document.getElementById('monthSlider').value = String(state.months);
-    document.getElementById('ageDisplay').textContent = formatAge(state.months);
+    document.getElementById('agePillText').textContent = formatAgeShort(state.months);
+    document.getElementById('popoverAgeReadout').textContent = formatAge(state.months);
+    document.getElementById('bookmarkCount').textContent = String(state.bookmarks.size);
 
     const sub = document.getElementById('dobSubtext');
     if (state.dob) {
-      if (state.dobDays < 0) {
-        sub.textContent = t('dobFuture', { dob: state.dob, days: Math.abs(state.dobDays) });
-      } else if (Math.abs(state.months - state.dobExactMonths) < 0.25) {
-        sub.textContent = t('dobToday', { dob: state.dob, days: state.dobDays });
-      } else {
-        sub.textContent = t('dobPreview', { dob: state.dob, days: state.dobDays });
-      }
+      if (state.dobDays < 0) sub.textContent = t('dobFuture', { dob: state.dob, days: Math.abs(state.dobDays) });
+      else if (Math.abs(state.months - state.dobExactMonths) < 0.25) sub.textContent = t('dobToday', { dob: state.dob, days: state.dobDays });
+      else sub.textContent = t('dobPreview', { dob: state.dob, days: state.dobDays });
     } else {
       sub.textContent = t('sliderHint');
     }
 
-    const activeCount = getItems().filter((it) => isItemActiveAt(it, state.months)).length;
-    document.getElementById('activeCountBadge').textContent = t('activeCount', { n: activeCount });
-    document.getElementById('bookmarkCount').textContent = String(state.bookmarks.size);
-
-    // Quick presets
     const presetsRow = document.getElementById('presetsRow');
     presetsRow.innerHTML = state.dict.presets.map((p) => {
       const selected = Math.abs(state.months - p.m) < 0.25;
@@ -337,18 +334,15 @@
       });
     });
 
-    // Zoom pressed state
     document.querySelectorAll('[data-zoom]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.zoom === state.zoom ? 'true' : 'false');
     });
-
-    // Active nav tabs
     document.querySelectorAll('[data-view-btn]').forEach((btn) => {
       btn.setAttribute('aria-selected', btn.dataset.viewBtn === state.view ? 'true' : 'false');
     });
   }
 
-  // --- VIEW 1: RIGHT NOW (Mobile-First 3-Layer Cards) ---
+  // --- VIEW 1: RIGHT NOW (Illustrated, Light-Text Cards) ---
   function renderNowView() {
     const filterRow = document.getElementById('nowLaneFilter');
     const allBtn = `<button type="button" class="pill-btn" data-now-lane="all" aria-pressed="${state.nowLaneFilter === 'all'}">${escapeHtml(t('filterAllLanes'))}</button>`;
@@ -385,13 +379,14 @@
       const lane = getLaneMeta(item.lane);
       const bookmarked = state.bookmarks.has(item.id);
       const firstPhrase = item.phrases && item.phrases[0] ? item.phrases[0] : '';
-      const firstSourceId = item.sources[0];
-      const firstSource = state.shared.sources[firstSourceId];
-      const evLabel = firstSource ? state.dict.evidenceLabels[firstSource.evidenceType] : '';
 
       return `
         <article class="topic-card" style="border-left-color: var(${lane.colorToken});">
-          <div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card-illus" data-open-item="${item.id}" title="${escapeHtml(item.title)}">
+              ${getIllustration(item.id, lane.colorToken)}
+            </div>
+
             <div class="topic-top">
               <div>
                 <div class="topic-meta">
@@ -400,10 +395,8 @@
                     ${escapeHtml(lane.shortName)}
                   </span>
                   <span class="badge">${escapeHtml(formatRange(item.start, item.end))}</span>
-                  ${evLabel ? `<span class="badge">${escapeHtml(evLabel)}</span>` : ''}
                 </div>
                 <h2 class="topic-title">${escapeHtml(item.title)}</h2>
-                <p class="topic-tagline">${escapeHtml(item.tagline)}</p>
               </div>
               <button
                 type="button"
@@ -414,7 +407,7 @@
             </div>
 
             ${firstPhrase ? `
-              <div class="phrase-callout" style="margin-top: 9px; border-left-color: var(${lane.colorToken});">
+              <div class="phrase-callout" style="border-left-color: var(${lane.colorToken});">
                 <span class="phrase-label">${escapeHtml(t('quickPhraseLabel'))}</span>
                 <span class="phrase-text">${escapeHtml(firstPhrase)}</span>
               </div>
@@ -422,13 +415,7 @@
           </div>
 
           <div class="topic-footer">
-            <div class="source-chip-list">
-              ${item.sources.map((sid) => {
-                const s = state.shared.sources[sid];
-                if (!s || !isSafeHttpsUrl(s.url)) return '';
-                return `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">📄 ${escapeHtml(s.short)}</a>`;
-              }).join('')}
-            </div>
+            <span class="badge">📄 ${escapeHtml(t('sourcesCount', { n: item.sources.length }))}</span>
             <button type="button" class="open-detail-btn" data-open-item="${item.id}">
               ${escapeHtml(t('readMore'))}
             </button>
@@ -445,7 +432,7 @@
     });
   }
 
-  // --- VIEW 2: SWIMLANE TIMELINE (Sticky Left Column + WHO Windows) ---
+  // --- VIEW 2: VISUAL CHARTS GALLERY (Radar + Matrix + WHO + Timeline) ---
   function getZoomRange() {
     if (state.zoom === '0-12') return { min: 0, max: 12, ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
     if (state.zoom === '0-36') return { min: 0, max: 36, ticks: [0, 3, 6, 9, 12, 15, 18, 24, 30, 36] };
@@ -469,8 +456,41 @@
     return tracks;
   }
 
-  function renderTimelineView() {
-    // Lane filter pills
+  function renderChartsView() {
+    const isEn = state.lang === 'en';
+    const C = window.EarlyYearsCharts;
+
+    // 1. Radar + 2. Positioning Matrix
+    document.getElementById('radarChartCard').innerHTML = `
+      <div class="chart-card-head">
+        <h2 class="chart-card-title">${isEn ? 'Developmental Focus Balance' : 'いまの時期の「育ちバランス図」'}（${escapeHtml(formatAgeShort(state.months))}）</h2>
+        <p class="chart-card-sub">${isEn ? 'Illustrative visual balance of emerging areas at this age (wide individual variation applies).' : 'この時期にとくに育ちやすい領域のめやす図（個人差があります）。'}</p>
+      </div>
+      ${C ? C.renderRadarChart(state.months, state.lang) : ''}
+    `;
+
+    document.getElementById('matrixChartCard').innerHTML = `
+      <div class="chart-card-head">
+        <h2 class="chart-card-title">${isEn ? 'Parenting Approaches Positioning Map' : '教育方針の「立ち位置マップ」'}</h2>
+        <p class="chart-card-sub">${isEn ? 'How each philosophy balances observation vs. setup, and real-life vs. free play.' : '「見守り ↔ 積極用意」「現実・生活 ↔ 遊び・想像」の2軸で見る違い。'}</p>
+      </div>
+      ${C ? C.renderPositioningMatrix(state.lang) : ''}
+    `;
+
+    // 3. WHO Gross Motor Normal Range Bar Chart
+    document.getElementById('whoChartCard').innerHTML = `
+      <div class="chart-card-head">
+        <h2 class="chart-card-title">${isEn ? 'WHO Gross Motor Normal Windows (Individual Variation)' : 'WHO 粗大運動「個人差の正常幅」チャート'}</h2>
+        <p class="chart-card-sub">${isEn ? 'Healthy children reach milestones across wide spans (e.g., walking alone: 8.2–17.6m). Source: WHO (2006).' : '健康な子でもこんなに広い正常範囲があります（例：ひとり歩きは8.2〜17.6ヶ月）。出典: WHO (2006)'}</p>
+      </div>
+      <div class="timeline-scroll" style="margin-top:0;">
+        <div style="min-width: 440px;">
+          ${C ? C.renderWhoRangeChart(state.shared.whoWindows, state.dict.whoLabels, state.months, state.lang) : ''}
+        </div>
+      </div>
+    `;
+
+    // 4. Swimlane Timeline
     const pillsEl = document.getElementById('timelineLanePills');
     pillsEl.innerHTML = state.shared.lanes.map((l) => {
       const meta = getLaneMeta(l.id);
@@ -490,7 +510,7 @@
         } else {
           state.enabledLanes.add(id);
         }
-        renderTimelineView();
+        renderChartsView();
       });
     });
 
@@ -503,11 +523,7 @@
     const allItems = getItems();
 
     const tickFmt = (v) => {
-      if (state.lang === 'en') {
-        if (v < 12) return `${v}m`;
-        return v % 12 === 0 ? `${v / 12}y` : `${Math.floor(v / 12)}y${v % 12}m`;
-      }
-      if (v === 0) return '0m';
+      if (isEn) return v < 12 ? `${v}m` : (v % 12 === 0 ? `${v / 12}y` : `${Math.floor(v / 12)}y${v % 12}m`);
       if (v < 12) return `${v}m`;
       return v % 12 === 0 ? `${v / 12}歳` : `${Math.floor(v / 12)}歳${v % 12}m`;
     };
@@ -515,8 +531,8 @@
     let html = `
       <div class="tl-row tl-axis-row">
         <div class="tl-label-col">${escapeHtml(t('axisHeader'))}</div>
-        <div class="tl-track-col" style="height: 44px;">
-          ${nowInView ? `<div class="tl-now-pill ${nowPinClass}" style="left: ${nowPct}%;">▼ ${escapeHtml(formatAge(state.months).replace(/（.*?）|\(.*?\)/g, '').trim())}</div>` : ''}
+        <div class="tl-track-col" style="height: 48px;">
+          ${nowInView ? `<div class="tl-now-pill ${nowPinClass}" style="left: ${nowPct}%;">▼ ${escapeHtml(formatAgeShort(state.months))}</div>` : ''}
           ${ticks.map((tk, idx) => {
             const cls = idx === 0 ? 'is-first' : (idx === ticks.length - 1 ? 'is-last' : '');
             return `<span class="tl-tick-label ${cls}" style="left: ${pct(tk)}%;">${escapeHtml(tickFmt(tk))}</span>`;
@@ -528,51 +544,19 @@
     const gridLinesHtml = ticks.map((tk) => `<div class="tl-gridline" style="left: ${pct(tk)}%;"></div>`).join('')
       + (nowInView ? `<div class="tl-now-line" style="left: ${nowPct}%;"></div>` : '');
 
-    // Optional WHO normal ranges lane
-    if (state.showWho) {
-      const visibleWho = state.shared.whoWindows.filter((w) => w.end >= min && w.start <= max);
-      if (visibleWho.length > 0) {
-        const whoTracks = packTracks(visibleWho);
-        const h = Math.max(1, whoTracks.length) * 25 + 8;
-        html += `
-          <div class="tl-row tl-who-row">
-            <div class="tl-label-col">
-              <strong style="font-size: 0.74rem;">${escapeHtml(t('whoLaneTitle'))}</strong>
-              <span class="tl-lane-tag">${escapeHtml(t('whoLaneSub'))}</span>
-            </div>
-            <div class="tl-track-col" style="height: ${h}px;">
-              ${gridLinesHtml}
-              ${whoTracks.map((tr, ti) => tr.map((w) => {
-                const l = pct(w.start);
-                const r = pct(w.end);
-                const label = state.dict.whoLabels[w.id] || w.id;
-                const hit = state.months >= w.start && state.months <= w.end;
-                return `
-                  <div class="who-bar ${hit ? 'is-hit' : ''}" style="left: ${l}%; width: ${Math.max(6, r - l)}%; top: ${ti * 25 + 4}px;" title="${escapeHtml(label)} (${w.start}–${w.end}m)">
-                    ${escapeHtml(label)} (${w.start}–${w.end}m)
-                  </div>
-                `;
-              }).join('')).join('')}
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    // Approach lanes
     state.shared.lanes.forEach((laneBase) => {
       if (!state.enabledLanes.has(laneBase.id)) return;
       const meta = getLaneMeta(laneBase.id);
       const laneItems = allItems.filter((it) => it.lane === laneBase.id && it.end >= min && it.start <= max);
       const tracks = packTracks(laneItems);
-      const h = Math.max(1, tracks.length) * 38 + 10;
+      const h = Math.max(1, tracks.length) * 42 + 10;
 
       html += `
         <div class="tl-row">
           <div class="tl-label-col">
-            <div style="display:flex;align-items:center;gap:5px;">
+            <div style="display:flex;align-items:center;gap:6px;">
               <span class="dot" style="background: var(${meta.colorToken});"></span>
-              <strong style="font-size: 0.76rem; line-height: 1.2;">${escapeHtml(meta.shortName)}</strong>
+              <strong style="font-size: 0.84rem; line-height: 1.25;">${escapeHtml(meta.shortName)}</strong>
             </div>
             <span class="tl-lane-tag">${escapeHtml(meta.tag)}</span>
           </div>
@@ -592,8 +576,8 @@
                   data-open-item="${item.id}"
                   style="
                     left: ${l}%;
-                    width: ${Math.max(7, r - l)}%;
-                    top: ${ti * 38 + 5}px;
+                    width: ${Math.max(8, r - l)}%;
+                    top: ${ti * 42 + 5}px;
                     border-color: ${active ? `color-mix(in srgb, var(${meta.colorToken}) 55%, var(--border))` : 'transparent'};
                     border-left-color: var(${meta.colorToken});
                     background: color-mix(in srgb, var(${meta.colorToken}) ${active ? '18%' : '9%'}, var(--surface));
@@ -614,7 +598,7 @@
     if (!nowInView) {
       html += `
         <div class="card" style="margin-top: 10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <span style="font-size:0.82rem;">${escapeHtml(t('outOfRangeMsg'))}</span>
+          <span style="font-size:0.9rem;">${escapeHtml(t('outOfRangeMsg'))}</span>
           <button type="button" id="autoZoomBtn" class="btn-primary">${escapeHtml(t('autoZoomBtn'))}</button>
         </div>
       `;
@@ -622,7 +606,6 @@
 
     const inner = document.getElementById('timelineInner');
     inner.innerHTML = html;
-
     inner.querySelectorAll('[data-open-item]').forEach((btn) => {
       btn.addEventListener('click', () => openItemModal(btn.dataset.openItem));
     });
@@ -635,7 +618,7 @@
     }
   }
 
-  // --- VIEW 3: COMPARE (Consensus vs Divergence) ---
+  // --- VIEW 3: COMPARE (Consensus vs Divergence + Visual Map) ---
   function renderCompareView() {
     const syn = getStageSynthesis(state.months);
     const box = document.getElementById('compareSynthesisBox');
@@ -643,7 +626,7 @@
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
         <div>
           <span class="badge">${escapeHtml(t('synthesisBadge'))}</span>
-          <h2 style="margin:6px 0 0; font-size:1.05rem;">${escapeHtml(syn.stageLabel)}</h2>
+          <h2 style="margin:6px 0 0; font-size:1.15rem;">${escapeHtml(syn.stageLabel)}</h2>
         </div>
         <button type="button" id="goNowFromCompare" class="open-detail-btn">${escapeHtml(t('seeAllCards'))}</button>
       </div>
@@ -667,7 +650,7 @@
       </div>
     `;
     const btn = document.getElementById('goNowFromCompare');
-    if (btn) btn.addEventListener('click', () => switchView('now'));
+    if (btn) btn.addEventListener('click', () => switchView('now', true));
   }
 
   // --- VIEW 4: SOURCES LIBRARY ---
@@ -714,32 +697,32 @@
 
       return `
         <article class="source-card">
-          <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; flex-direction:column; gap:7px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <span class="badge">
                 <span class="dot" style="background:${getEvidenceColor(s.evidenceType)};"></span>
                 ${escapeHtml(evLabel)}
               </span>
-              <span style="font-size:0.76rem; color:var(--fg-muted); font-variant-numeric:tabular-nums;">${escapeHtml(s.year)}</span>
+              <span style="font-size:0.84rem; font-weight:700; color:var(--fg-muted); font-variant-numeric:tabular-nums;">${escapeHtml(s.year)}</span>
             </div>
-            <h3 style="margin:0; font-size:0.94rem; line-height:1.35;">${escapeHtml(s.title)}</h3>
-            <div style="font-size:0.76rem; color:var(--fg-muted);">${escapeHtml(s.authors)} — <em>${escapeHtml(s.journal)}</em></div>
-            <p style="margin:2px 0 0; font-size:0.84rem;">${escapeHtml(loc.summary)}</p>
+            <h3 style="margin:0; font-size:1rem; font-weight:800; line-height:1.4;">${escapeHtml(s.title)}</h3>
+            <div style="font-size:0.84rem; color:var(--fg-muted);">${escapeHtml(s.authors)} — <em>${escapeHtml(s.journal)}</em></div>
+            <p style="margin:2px 0 0; font-size:0.92rem;">${escapeHtml(loc.summary)}</p>
             <div class="caveat-box"><strong>${escapeHtml(t('caveatLabel'))}:</strong> ${escapeHtml(loc.caveat)}</div>
           </div>
           <div class="topic-footer">
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">${escapeHtml(t('openPrimary'))}</a>
-              ${safeOa ? `<a href="${escapeHtml(safeOa)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('openFullText'))}</a>` : ''}
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:800;">${escapeHtml(t('openPrimary'))}</a>
+              ${safeOa ? `<a href="${escapeHtml(safeOa)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">${escapeHtml(t('openFullText'))}</a>` : ''}
             </div>
-            <span style="color:var(--fg-muted);">${escapeHtml(t('linkedCount', { n: linked }))}</span>
+            <span style="color:var(--fg-muted); font-weight:600;">${escapeHtml(t('linkedCount', { n: linked }))}</span>
           </div>
         </article>
       `;
     }).join('');
   }
 
-  // --- MODALS (Detail Sheet + Bookmarks) ---
+  // --- MODALS (Illustrated Detail Guide + Bookmarks) ---
   function openItemModal(itemId) {
     const item = getItems().find((i) => i.id === itemId);
     if (!item) return;
@@ -764,31 +747,38 @@
         <div class="synth-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
             <span class="badge"><span class="dot" style="background:${getEvidenceColor(s.evidenceType)};"></span>${escapeHtml(evLabel)}</span>
-            <span style="font-size:0.75rem; color:var(--fg-muted);">${escapeHtml(s.year)}</span>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--fg-muted);">${escapeHtml(s.year)}</span>
           </div>
-          <div style="font-weight:700; font-size:0.86rem;">${escapeHtml(s.title)}</div>
-          <div style="font-size:0.76rem; color:var(--fg-muted);">${escapeHtml(s.authors)} (${escapeHtml(s.journal)})</div>
-          <div style="font-size:0.82rem;">${escapeHtml(loc.summary)}</div>
-          <div style="font-size:0.76rem; color:var(--fg-muted);">※ ${escapeHtml(loc.caveat)}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.8rem;">
-            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">${escapeHtml(t('openPrimary'))}</a>
-            ${safeOa ? `<a href="${escapeHtml(safeOa)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('openFullText'))}</a>` : ''}
+          <div style="font-weight:800; font-size:0.94rem;">${escapeHtml(s.title)}</div>
+          <div style="font-size:0.82rem; color:var(--fg-muted);">${escapeHtml(s.authors)} (${escapeHtml(s.journal)})</div>
+          <div style="font-size:0.9rem;">${escapeHtml(loc.summary)}</div>
+          <div style="font-size:0.84rem; color:var(--fg-muted);">※ ${escapeHtml(loc.caveat)}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.88rem;">
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:800;">${escapeHtml(t('openPrimary'))}</a>
+            ${safeOa ? `<a href="${escapeHtml(safeOa)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">${escapeHtml(t('openFullText'))}</a>` : ''}
           </div>
         </div>
       `;
     }).join('');
 
     document.getElementById('modalBody').innerHTML = `
+      <div class="modal-illus">${getIllustration(item.id, lane.colorToken)}</div>
+
       <div class="modal-section">
         <div class="modal-section-title">${escapeHtml(t('whyNowTitle'))}</div>
-        <p style="margin:0; font-size:0.9rem;">${escapeHtml(item.whyNow)}</p>
+        <p style="margin:0; font-size:0.96rem;">${escapeHtml(item.whyNow)}</p>
       </div>
 
-      <div class="modal-actions-box">
+      <div class="modal-section">
         <div class="modal-section-title">${escapeHtml(t('actionsTitle'))}</div>
-        <ul>
-          ${item.actions.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
-        </ul>
+        <ol class="steps-list">
+          ${item.actions.map((a, idx) => `
+            <li class="step-row">
+              <span class="step-num">${idx + 1}</span>
+              <span>${escapeHtml(a)}</span>
+            </li>
+          `).join('')}
+        </ol>
       </div>
 
       ${item.phrases && item.phrases.length ? `
@@ -810,8 +800,7 @@
 
   function updateModalBookmarkBtn() {
     const btn = document.getElementById('modalBookmarkBtn');
-    const saved = state.bookmarks.has(state.modalItemId);
-    btn.textContent = saved ? t('savedBookmark') : t('saveBookmark');
+    btn.textContent = state.bookmarks.has(state.modalItemId) ? t('savedBookmark') : t('saveBookmark');
   }
 
   function closeItemModal() {
@@ -838,14 +827,14 @@
         return `
           <div class="synth-box" style="flex-direction:row; justify-content:space-between; align-items:flex-start;">
             <div>
-              <div style="display:flex; align-items:center; gap:6px; font-size:0.74rem; color:var(--fg-muted);">
+              <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--fg-muted);">
                 <span class="dot" style="background: var(${lane.colorToken});"></span>
                 <span>${escapeHtml(lane.shortName)} · ${escapeHtml(formatRange(it.start, it.end))}</span>
               </div>
-              <button type="button" data-bm-open="${it.id}" class="open-detail-btn" style="text-align:left; font-size:0.9rem; padding-left:0;">
+              <button type="button" data-bm-open="${it.id}" class="open-detail-btn" style="text-align:left; font-size:0.98rem; padding-left:0;">
                 ${escapeHtml(it.title)}
               </button>
-              <div style="font-size:0.78rem; color:var(--fg-muted);">${escapeHtml(it.phrases && it.phrases[0] ? it.phrases[0] : it.tagline)}</div>
+              <div style="font-size:0.86rem; color:var(--fg-muted);">${escapeHtml(it.phrases && it.phrases[0] ? it.phrases[0] : it.tagline)}</div>
             </div>
             <button type="button" data-bm-del="${it.id}" class="btn-subtle">${escapeHtml(t('remove'))}</button>
           </div>
@@ -868,32 +857,48 @@
     document.getElementById('bookmarksModal').classList.remove('hidden');
   }
 
+  function toggleAgePopover(forceOpen) {
+    const pop = document.getElementById('agePopover');
+    const trigger = document.getElementById('agePopoverBtn');
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : pop.classList.contains('hidden');
+    pop.classList.toggle('hidden', !willOpen);
+    trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
+
   // --- View Switch & Full Render ---
   function switchView(viewName, userTriggered) {
     state.view = viewName;
-    ['now', 'timeline', 'compare', 'sources'].forEach((v) => {
+    ['now', 'charts', 'compare', 'sources'].forEach((v) => {
       document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
     });
     renderAll();
     if (userTriggered) {
-      const mainEl = document.querySelector('main');
-      if (mainEl && window.innerWidth < 768) {
-        mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
   function renderAll() {
     renderHeaderState();
     if (state.view === 'now') renderNowView();
-    if (state.view === 'timeline') renderTimelineView();
+    if (state.view === 'charts') renderChartsView();
     if (state.view === 'compare') renderCompareView();
     if (state.view === 'sources') renderSourcesView();
   }
 
   function bindEvents() {
+    document.getElementById('agePopoverBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleAgePopover();
+    });
+    document.getElementById('closePopoverBtn').addEventListener('click', () => toggleAgePopover(false));
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('agePopover');
+      const trig = document.getElementById('agePopoverBtn');
+      if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !trig.contains(e.target)) {
+        toggleAgePopover(false);
+      }
+    });
+
     document.getElementById('dobInput').addEventListener('change', (e) => applyDob(e.target.value, true));
     document.getElementById('clearDobBtn').addEventListener('click', () => applyDob('', true));
     document.getElementById('resetToDobBtn').addEventListener('click', () => {
@@ -919,11 +924,6 @@
         state.zoom = btn.dataset.zoom;
         renderAll();
       });
-    });
-
-    document.getElementById('toggleWhoGuide').addEventListener('change', (e) => {
-      state.showWho = e.target.checked;
-      renderTimelineView();
     });
 
     document.getElementById('sourceSearchInput').addEventListener('input', (e) => {
@@ -971,6 +971,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeItemModal();
+        toggleAgePopover(false);
         document.getElementById('bookmarksModal').classList.add('hidden');
       }
     });
@@ -987,18 +988,13 @@
     const initialLang = detectInitialLang();
     await loadData(initialLang);
 
-    // Reveal main UI & hide static noscript fallback if any
-    const appRoot = document.getElementById('appRoot');
-    if (appRoot) appRoot.classList.remove('hidden');
-
     renderStaticCopy();
     bindEvents();
 
     const savedDob = safeGet(STORAGE_KEYS.dob);
     if (savedDob) applyDob(savedDob, false);
-    else switchView(state.view);
+    else switchView(state.view, false);
 
-    // Register offline-capable PWA Service Worker (same-origin only)
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
       navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => {});
     }

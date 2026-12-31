@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://mirute02.github.io/early-years-atlas/assets/og-image.png" />
 
-  <link rel="stylesheet" href="../css/style.css?v=3" />
+  <link rel="stylesheet" href="../css/style.css?v=5" />
 
   <script type="application/ld+json">
   {
@@ -47,97 +47,121 @@
   <div id="loadError" class="card hidden" style="margin:16px; color:var(--danger);"></div>
 
   <div id="appRoot" class="app-shell">
+    <!-- Compact Top Bar (Age/DOB tucked neatly in the top-right corner) -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">EA</div>
         <div>
           <h1 id="brandTitle" class="brand-title">Early Years Atlas</h1>
-          <p id="brandSub" class="brand-sub">0m–6y Child Development Science × Parenting Approaches Comparator</p>
+          <p id="brandSub" class="brand-sub">0m–6y Child Development Science × Parenting Approaches</p>
         </div>
       </div>
 
-      <div class="topbar-controls">
-        <div class="theme-group" role="group" aria-label="Theme">
-          <button id="themeLightBtn" type="button" class="theme-btn" data-theme-pick="light" aria-pressed="true">Light</button>
-          <button id="themeDarkBtn" type="button" class="theme-btn" data-theme-pick="dark" aria-pressed="false">Dark</button>
-          <button id="themeNightBtn" type="button" class="theme-btn" data-theme-pick="night" aria-pressed="false">Night feed</button>
-        </div>
-        <button id="langToggleBtn" type="button" class="ctrl-btn">日本語</button>
-        <button id="toggleBookmarksBtn" type="button" class="ctrl-btn">
+      <div class="topbar-right">
+        <button id="toggleBookmarksBtn" type="button" class="ctrl-btn" title="Saved notes">
           <span>★</span>
           <span id="bookmarksBtnLabel">Saved</span>
-          <span id="bookmarkCount" class="badge">0</span>
+          <span id="bookmarkCount" class="badge" style="padding:1px 6px;">0</span>
+        </button>
+        <button id="agePopoverBtn" type="button" class="age-pill-trigger" aria-expanded="false" aria-controls="agePopover">
+          <span aria-hidden="true">🎂</span>
+          <span id="agePillText">0m</span>
+          <span aria-hidden="true">▾</span>
         </button>
       </div>
     </header>
 
-    <section class="card age-panel" aria-label="Age control">
-      <p id="heroDesc" class="hero-desc"></p>
-      <div class="age-header-row">
-        <div class="age-readout">
-          <span id="viewingAgeLabel" class="age-label">Viewing stage</span>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="ageDisplay" class="age-value">0 months (Newborn)</span>
-            <span id="activeCountBadge" class="badge">0 active now</span>
-          </div>
-          <span id="dobSubtext" class="age-sub"></span>
-        </div>
-        <div class="dob-box">
-          <label id="dobLabel" for="dobInput">Birth date</label>
-          <input id="dobInput" type="date" class="dob-input" />
-          <button id="resetToDobBtn" type="button" class="btn-subtle hidden">Today</button>
-          <button id="clearDobBtn" type="button" class="btn-subtle hidden">Clear</button>
-        </div>
+    <!-- Slim 1-row Quick Age Presets -->
+    <div id="presetsRow" class="quick-strip no-scrollbar" aria-label="Quick age jump"></div>
+
+    <!-- Top-Right Age / Birthdate / Theme / Language Popover -->
+    <div id="agePopover" class="age-popover hidden" role="dialog" aria-label="Age and display settings">
+      <div class="popover-head">
+        <strong id="popoverTitle" style="font-size:0.95rem;">Age, Theme &amp; Language</strong>
+        <button id="closePopoverBtn" type="button" class="btn-subtle">Close</button>
       </div>
-      <div class="slider-wrap">
+
+      <div>
+        <div id="popoverAgeReadout" style="font-size:1.05rem; font-weight:800; color:var(--primary);">0 months (Newborn)</div>
+        <div id="dobSubtext" style="font-size:0.8rem; color:var(--fg-muted); margin-top:2px;"></div>
+      </div>
+
+      <div class="dob-row">
+        <label id="dobLabel" for="dobInput" style="font-size:0.84rem; font-weight:700; color:var(--fg-muted);">Birth date</label>
+        <input id="dobInput" type="date" class="dob-input" />
+        <button id="resetToDobBtn" type="button" class="btn-subtle hidden">Today</button>
+        <button id="clearDobBtn" type="button" class="btn-subtle hidden">Clear</button>
+      </div>
+
+      <div>
         <input id="monthSlider" class="month-slider" type="range" min="0" max="72" step="0.5" value="0" aria-label="Age in months" />
         <div id="sliderTicks" class="slider-ticks"></div>
       </div>
-      <div id="presetsRow" class="presets-row no-scrollbar"></div>
-    </section>
 
+      <div class="theme-group" role="group" aria-label="Theme">
+        <button id="themeLightBtn" type="button" class="theme-btn" data-theme-pick="light" aria-pressed="true">Light</button>
+        <button id="themeDarkBtn" type="button" class="theme-btn" data-theme-pick="dark" aria-pressed="false">Dark</button>
+        <button id="themeNightBtn" type="button" class="theme-btn" data-theme-pick="night" aria-pressed="false">Night feed</button>
+      </div>
+
+      <button id="langToggleBtn" type="button" class="ctrl-btn" style="width:100%;">日本語へ切替</button>
+    </div>
+
+    <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Primary sections">
       <div class="tab-strip" role="tablist">
-        <button type="button" role="tab" class="nav-tab" data-view-btn="now" aria-selected="false" data-nav-label="now">Right Now</button>
-        <button type="button" role="tab" class="nav-tab" data-view-btn="timeline" aria-selected="true" data-nav-label="timeline">Timeline</button>
+        <button type="button" role="tab" class="nav-tab" data-view-btn="now" aria-selected="true" data-nav-label="now">Right Now</button>
+        <button type="button" role="tab" class="nav-tab" data-view-btn="charts" aria-selected="false" data-nav-label="charts">Charts</button>
         <button type="button" role="tab" class="nav-tab" data-view-btn="compare" aria-selected="false" data-nav-label="compare">Compare</button>
         <button type="button" role="tab" class="nav-tab" data-view-btn="sources" aria-selected="false" data-nav-label="sources">Papers</button>
       </div>
       <span id="privacyBadge" class="badge">Local-only · Zero tracking</span>
     </nav>
 
+    <!-- Main Content -->
     <main>
-      <section id="view-now" class="hidden">
-        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 10px;"></div>
+      <!-- VIEW 1: RIGHT NOW (Illustrated Cards) -->
+      <section id="view-now" aria-label="Right now illustrated cards">
+        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 12px;"></div>
         <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
 
-      <section id="view-timeline" class="card">
-        <div class="timeline-toolbar">
-          <div class="zoom-group">
-            <span id="zoomLabel" style="font-size:0.78rem; color:var(--fg-muted); font-weight:700;">Range</span>
-            <button type="button" class="ctrl-btn" data-zoom="0-12" aria-pressed="true">0–12m detail</button>
-            <button type="button" class="ctrl-btn" data-zoom="0-36" aria-pressed="false">0–3y (0–36m)</button>
-            <button type="button" class="ctrl-btn" data-zoom="0-72" aria-pressed="false">Full 0–6y</button>
-          </div>
-          <label class="who-check">
-            <input id="toggleWhoGuide" type="checkbox" checked />
-            <span id="whoToggleLabel">Overlay WHO gross motor normal windows</span>
-          </label>
+      <!-- VIEW 2: VISUAL CHARTS GALLERY (4 Charts!) -->
+      <section id="view-charts" class="hidden" style="display:flex; flex-direction:column; gap:14px;" aria-label="Visual charts and timeline">
+        <div class="charts-grid">
+          <div id="radarChartCard" class="card"></div>
+          <div id="matrixChartCard" class="card"></div>
         </div>
-        <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
-        <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
-        <p id="timelineHint" style="margin:8px 0 0; font-size:0.76rem; color:var(--fg-muted);"></p>
+
+        <div id="whoChartCard" class="card"></div>
+
+        <div class="card">
+          <div class="timeline-toolbar">
+            <div class="zoom-group">
+              <span id="zoomLabel" style="font-size:0.84rem; color:var(--fg-muted); font-weight:700;">Range</span>
+              <button type="button" class="ctrl-btn" data-zoom="0-12" aria-pressed="true">0–12m detail</button>
+              <button type="button" class="ctrl-btn" data-zoom="0-36" aria-pressed="false">0–3y</button>
+              <button type="button" class="ctrl-btn" data-zoom="0-72" aria-pressed="false">0–6y full</button>
+            </div>
+          </div>
+          <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
+          <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
+          <p id="timelineHint" style="margin:8px 0 0; font-size:0.82rem; color:var(--fg-muted);"></p>
+        </div>
       </section>
 
-      <section id="view-compare" class="hidden"><div id="compareSynthesisBox" class="card"></div></section>
+      <!-- VIEW 3: COMPARE -->
+      <section id="view-compare" class="hidden" aria-label="Consensus and divergence">
+        <div id="compareSynthesisBox" class="card"></div>
+      </section>
 
-      <section id="view-sources" class="hidden">
+      <!-- VIEW 4: SOURCES LIBRARY -->
+      <section id="view-sources" class="hidden" aria-label="Citations and open papers">
         <div class="card" style="margin-bottom: 12px; display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
             <div>
-              <h2 id="sourcesLibTitle" style="margin:0; font-size:1.02rem;">Citations &amp; Open Papers Library</h2>
-              <p id="sourcesLibDesc" style="margin:4px 0 0; font-size:0.8rem; color:var(--fg-muted);"></p>
+              <h2 id="sourcesLibTitle" style="margin:0; font-size:1.1rem;">Citations &amp; Open Papers Library</h2>
+              <p id="sourcesLibDesc" style="margin:4px 0 0; font-size:0.86rem; color:var(--fg-muted);"></p>
             </div>
             <input id="sourceSearchInput" type="search" class="search-input" placeholder="Search..." />
           </div>
@@ -147,13 +171,14 @@
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="app-footer">
       <div>
-        <strong id="disclaimerTitle" style="color:var(--fg);">Individual Variation, Medical Disclaimer &amp; Privacy</strong>
-        <p id="disclaimerText" style="margin:4px 0 0;"></p>
+        <strong id="disclaimerTitle" style="color:var(--fg); font-size:0.9rem;"></strong>
+        <p id="disclaimerText" style="margin:5px 0 0;"></p>
       </div>
       <div class="footer-bottom">
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; gap:14px;">
           <a href="../ja/">日本語ページ</a>
           <a href="https://github.com/mirute02/early-years-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://github.com/mirute02/early-years-atlas/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a>
@@ -163,35 +188,50 @@
     </footer>
   </div>
 
+  <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button type="button" class="mobile-nav-btn" data-view-btn="now" aria-selected="true"><span class="nav-icon" aria-hidden="true">☀</span><span data-nav-label="now">Right Now</span></button>
-    <button type="button" class="mobile-nav-btn" data-view-btn="timeline" aria-selected="false"><span class="nav-icon" aria-hidden="true">▤</span><span data-nav-label="timeline">Timeline</span></button>
-    <button type="button" class="mobile-nav-btn" data-view-btn="compare" aria-selected="false"><span class="nav-icon" aria-hidden="true">⇄</span><span data-nav-label="compare">Compare</span></button>
-    <button type="button" class="mobile-nav-btn" data-view-btn="sources" aria-selected="false"><span class="nav-icon" aria-hidden="true">📄</span><span data-nav-label="sources">Papers</span></button>
+    <button type="button" class="mobile-nav-btn" data-view-btn="now" aria-selected="true">
+      <span class="nav-icon" aria-hidden="true">☀</span>
+      <span data-nav-label="now">Right Now</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view-btn="charts" aria-selected="false">
+      <span class="nav-icon" aria-hidden="true">◔</span>
+      <span data-nav-label="charts">Charts</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view-btn="compare" aria-selected="false">
+      <span class="nav-icon" aria-hidden="true">⇄</span>
+      <span data-nav-label="compare">Compare</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view-btn="sources" aria-selected="false">
+      <span class="nav-icon" aria-hidden="true">📄</span>
+      <span data-nav-label="sources">Papers</span>
+    </button>
   </nav>
 
+  <!-- Illustrated Detail Modal -->
   <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
           <div id="modalBadges" class="topic-meta"></div>
-          <h3 id="modalTitle" style="margin:6px 0 2px; font-size:1.1rem;"></h3>
-          <p id="modalRange" style="margin:0; font-size:0.8rem; color:var(--fg-muted);"></p>
+          <h3 id="modalTitle" style="margin:6px 0 2px; font-size:1.2rem; font-weight:800;"></h3>
+          <p id="modalRange" style="margin:0; font-size:0.86rem; color:var(--fg-muted);"></p>
         </div>
         <button id="closeModalBtn" type="button" class="btn-subtle">Close</button>
       </div>
-      <div id="modalBody" style="display:flex; flex-direction:column; gap:14px;"></div>
+      <div id="modalBody" style="display:flex; flex-direction:column; gap:15px;"></div>
       <div class="modal-foot">
-        <button id="modalBookmarkBtn" type="button" class="ctrl-btn">☆ Save</button>
+        <button id="modalBookmarkBtn" type="button" class="ctrl-btn">☆</button>
         <button id="modalCloseBottomBtn" type="button" class="btn-primary">Close</button>
       </div>
     </div>
   </div>
 
+  <!-- Bookmarks Modal -->
   <div id="bookmarksModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bookmarksModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="bookmarksModalTitle" style="margin:0; font-size:1rem;">★ Saved Notes</h3>
+        <h3 id="bookmarksModalTitle" style="margin:0; font-size:1.05rem;">★</h3>
         <button id="closeBookmarksBtn" type="button" class="btn-subtle">Close</button>
       </div>
       <div id="bookmarksList" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -203,10 +243,12 @@
   <noscript>
     <div style="max-width:760px; margin:24px auto; padding:20px; border:1px solid #ccc; border-radius:12px;">
       <h2>Early Years Atlas (0m–6y)</h2>
-      <p>Compare peer-reviewed child development science with Montessori, BabyTalk, Pikler/RIE, and Play-based / Waldorf guidance from birth to age 6, with primary citations and local-only privacy. Please enable JavaScript to use the interactive map.</p>
+      <p>Compare peer-reviewed child development science with Montessori, BabyTalk, Pikler/RIE, and Play-based / Waldorf guidance from birth to age 6. Please enable JavaScript to view the interactive charts and illustrations.</p>
     </div>
   </noscript>
 
-  <script src="../js/app.js?v=3" defer></script>
+  <script src="../js/illustrations.js?v=5" defer></script>
+  <script src="../js/charts.js?v=5" defer></script>
+  <script src="../js/app.js?v=5" defer></script>
 </body>
 </html>

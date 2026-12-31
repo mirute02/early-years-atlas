@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Compare peer-reviewed developmental science with Montessori, BabyTalk, Pikler/RIE & Play-based approaches from 0 months to 6 years." />
   <meta name="twitter:image" content="https://mirute02.github.io/early-years-atlas/assets/og-image.png" />
 
-  <link rel="stylesheet" href="./css/style.css?v=3" />
+  <link rel="stylesheet" href="./css/style.css?v=5" />
 
   <script type="application/ld+json">
   {
@@ -76,105 +76,110 @@
   <div id="loadError" class="card hidden" style="margin:16px; color:var(--danger);"></div>
 
   <div id="appRoot" class="app-shell">
-    <!-- Top Utility Bar -->
+    <!-- Compact Top Bar (Age/DOB tucked neatly in the top-right corner) -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">育</div>
         <div>
           <h1 id="brandTitle" class="brand-title">育ちの横断マップ</h1>
-          <p id="brandSub" class="brand-sub">0歳0ヶ月〜6歳・発達科学（公開論文）× 教育方針コンパレーター</p>
+          <p id="brandSub" class="brand-sub">0歳0ヶ月〜6歳・発達科学（公開論文）× 教育方針</p>
         </div>
       </div>
 
-      <div class="topbar-controls">
-        <div class="theme-group" role="group" aria-label="Theme">
-          <button id="themeLightBtn" type="button" class="theme-btn" data-theme-pick="light" aria-pressed="true">標準</button>
-          <button id="themeDarkBtn" type="button" class="theme-btn" data-theme-pick="dark" aria-pressed="false">ダーク</button>
-          <button id="themeNightBtn" type="button" class="theme-btn" data-theme-pick="night" aria-pressed="false">夜間授乳</button>
-        </div>
-        <button id="langToggleBtn" type="button" class="ctrl-btn">English</button>
-        <button id="toggleBookmarksBtn" type="button" class="ctrl-btn">
+      <div class="topbar-right">
+        <button id="toggleBookmarksBtn" type="button" class="ctrl-btn" title="気になるメモ">
           <span>★</span>
           <span id="bookmarksBtnLabel">メモ</span>
-          <span id="bookmarkCount" class="badge">0</span>
+          <span id="bookmarkCount" class="badge" style="padding:1px 6px;">0</span>
+        </button>
+        <button id="agePopoverBtn" type="button" class="age-pill-trigger" aria-expanded="false" aria-controls="agePopover">
+          <span aria-hidden="true">🎂</span>
+          <span id="agePillText">0ヶ月</span>
+          <span aria-hidden="true">▾</span>
         </button>
       </div>
     </header>
 
-    <!-- Age & Birthdate Control Card -->
-    <section class="card age-panel" aria-label="Age control">
-      <p id="heroDesc" class="hero-desc"></p>
+    <!-- Slim 1-row Quick Age Presets -->
+    <div id="presetsRow" class="quick-strip no-scrollbar" aria-label="月齢クイック切替"></div>
 
-      <div class="age-header-row">
-        <div class="age-readout">
-          <span id="viewingAgeLabel" class="age-label">表示中の時期</span>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="ageDisplay" class="age-value">生後0ヶ月（新生児期）</span>
-            <span id="activeCountBadge" class="badge">いま該当 0件</span>
-          </div>
-          <span id="dobSubtext" class="age-sub"></span>
-        </div>
-
-        <div class="dob-box">
-          <label id="dobLabel" for="dobInput">生年月日</label>
-          <input id="dobInput" type="date" class="dob-input" />
-          <button id="resetToDobBtn" type="button" class="btn-subtle hidden">今日に戻す</button>
-          <button id="clearDobBtn" type="button" class="btn-subtle hidden">消去</button>
-        </div>
+    <!-- Top-Right Age / Birthdate / Theme / Language Popover -->
+    <div id="agePopover" class="age-popover hidden" role="dialog" aria-label="月齢・表示設定">
+      <div class="popover-head">
+        <strong id="popoverTitle" style="font-size:0.95rem;">月齢・生年月日・表示設定</strong>
+        <button id="closePopoverBtn" type="button" class="btn-subtle">閉じる</button>
       </div>
 
-      <div class="slider-wrap">
-        <input id="monthSlider" class="month-slider" type="range" min="0" max="72" step="0.5" value="0" aria-label="Age in months" />
+      <div>
+        <div id="popoverAgeReadout" style="font-size:1.05rem; font-weight:800; color:var(--primary);">生後0ヶ月（新生児期）</div>
+        <div id="dobSubtext" style="font-size:0.8rem; color:var(--fg-muted); margin-top:2px;"></div>
+      </div>
+
+      <div class="dob-row">
+        <label id="dobLabel" for="dobInput" style="font-size:0.84rem; font-weight:700; color:var(--fg-muted);">生年月日</label>
+        <input id="dobInput" type="date" class="dob-input" />
+        <button id="resetToDobBtn" type="button" class="btn-subtle hidden">今日に戻す</button>
+        <button id="clearDobBtn" type="button" class="btn-subtle hidden">消去</button>
+      </div>
+
+      <div>
+        <input id="monthSlider" class="month-slider" type="range" min="0" max="72" step="0.5" value="0" aria-label="月齢スライダー" />
         <div id="sliderTicks" class="slider-ticks"></div>
       </div>
 
-      <div id="presetsRow" class="presets-row no-scrollbar"></div>
-    </section>
+      <div class="theme-group" role="group" aria-label="Theme">
+        <button id="themeLightBtn" type="button" class="theme-btn" data-theme-pick="light" aria-pressed="true">標準</button>
+        <button id="themeDarkBtn" type="button" class="theme-btn" data-theme-pick="dark" aria-pressed="false">ダーク</button>
+        <button id="themeNightBtn" type="button" class="theme-btn" data-theme-pick="night" aria-pressed="false">夜間授乳</button>
+      </div>
+
+      <button id="langToggleBtn" type="button" class="ctrl-btn" style="width:100%;">Switch to English</button>
+    </div>
 
     <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Primary sections">
       <div class="tab-strip" role="tablist">
-        <button type="button" role="tab" class="nav-tab" data-view-btn="now" aria-selected="false" data-nav-label="now">いまここ</button>
-        <button type="button" role="tab" class="nav-tab" data-view-btn="timeline" aria-selected="true" data-nav-label="timeline">全体図表</button>
+        <button type="button" role="tab" class="nav-tab" data-view-btn="now" aria-selected="true" data-nav-label="now">いまここ</button>
+        <button type="button" role="tab" class="nav-tab" data-view-btn="charts" aria-selected="false" data-nav-label="charts">図表マップ</button>
         <button type="button" role="tab" class="nav-tab" data-view-btn="compare" aria-selected="false" data-nav-label="compare">方針の違い</button>
         <button type="button" role="tab" class="nav-tab" data-view-btn="sources" aria-selected="false" data-nav-label="sources">出典・論文</button>
       </div>
       <span id="privacyBadge" class="badge">端末内のみ保存・送信ゼロ</span>
     </nav>
 
-    <!-- Main Views -->
+    <!-- Main Content -->
     <main>
-      <!-- VIEW 1: RIGHT NOW (Mobile default) -->
-      <section id="view-now" class="hidden" aria-label="Right now cards">
-        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 10px;"></div>
+      <!-- VIEW 1: RIGHT NOW (Illustrated Cards) -->
+      <section id="view-now" aria-label="Right now illustrated cards">
+        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 12px;"></div>
         <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
 
-      <!-- VIEW 2: TIMELINE -->
-      <section id="view-timeline" class="card" aria-label="Cross-approach timeline">
-        <div class="timeline-toolbar">
-          <div class="zoom-group">
-            <span id="zoomLabel" style="font-size:0.78rem; color:var(--fg-muted); font-weight:700;">表示範囲</span>
-            <button type="button" class="ctrl-btn" data-zoom="0-12" aria-pressed="true">0歳詳細 (0〜12m)</button>
-            <button type="button" class="ctrl-btn" data-zoom="0-36" aria-pressed="false">0〜3歳 (0〜36m)</button>
-            <button type="button" class="ctrl-btn" data-zoom="0-72" aria-pressed="false">0〜6歳 全体</button>
+      <!-- VIEW 2: VISUAL CHARTS GALLERY (4 Charts!) -->
+      <section id="view-charts" class="hidden" style="display:flex; flex-direction:column; gap:14px;" aria-label="Visual charts and timeline">
+        <div class="charts-grid">
+          <div id="radarChartCard" class="card"></div>
+          <div id="matrixChartCard" class="card"></div>
+        </div>
+
+        <div id="whoChartCard" class="card"></div>
+
+        <div class="card">
+          <div class="timeline-toolbar">
+            <div class="zoom-group">
+              <span id="zoomLabel" style="font-size:0.84rem; color:var(--fg-muted); font-weight:700;">表示範囲</span>
+              <button type="button" class="ctrl-btn" data-zoom="0-12" aria-pressed="true">0歳詳細 (0〜12m)</button>
+              <button type="button" class="ctrl-btn" data-zoom="0-36" aria-pressed="false">0〜3歳</button>
+              <button type="button" class="ctrl-btn" data-zoom="0-72" aria-pressed="false">0〜6歳 全体</button>
+            </div>
           </div>
-          <label class="who-check">
-            <input id="toggleWhoGuide" type="checkbox" checked />
-            <span id="whoToggleLabel">WHO運動発達の正常幅（個人差ガイド）を表示</span>
-          </label>
+          <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
+          <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
+          <p id="timelineHint" style="margin:8px 0 0; font-size:0.82rem; color:var(--fg-muted);"></p>
         </div>
-
-        <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
-
-        <div class="timeline-scroll">
-          <div id="timelineInner" class="timeline-inner"></div>
-        </div>
-
-        <p id="timelineHint" style="margin:8px 0 0; font-size:0.76rem; color:var(--fg-muted);"></p>
       </section>
 
-      <!-- VIEW 3: COMPARE (Consensus vs Divergence) -->
+      <!-- VIEW 3: COMPARE -->
       <section id="view-compare" class="hidden" aria-label="Consensus and divergence">
         <div id="compareSynthesisBox" class="card"></div>
       </section>
@@ -184,8 +189,8 @@
         <div class="card" style="margin-bottom: 12px; display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
             <div>
-              <h2 id="sourcesLibTitle" style="margin:0; font-size:1.02rem;">出典・公開論文ライブラリ</h2>
-              <p id="sourcesLibDesc" style="margin:4px 0 0; font-size:0.8rem; color:var(--fg-muted);"></p>
+              <h2 id="sourcesLibTitle" style="margin:0; font-size:1.1rem;">出典・公開論文ライブラリ</h2>
+              <p id="sourcesLibDesc" style="margin:4px 0 0; font-size:0.86rem; color:var(--fg-muted);"></p>
             </div>
             <input id="sourceSearchInput" type="search" class="search-input" placeholder="検索..." />
           </div>
@@ -195,18 +200,17 @@
       </section>
     </main>
 
-    <!-- Footer: Individual variation, medical disclaimer, privacy & erase -->
+    <!-- Footer -->
     <footer class="app-footer">
       <div>
-        <strong id="disclaimerTitle" style="color:var(--fg);">個人差と医療免責・プライバシーについて</strong>
-        <p id="disclaimerText" style="margin:4px 0 0;"></p>
+        <strong id="disclaimerTitle" style="color:var(--fg); font-size:0.9rem;"></strong>
+        <p id="disclaimerText" style="margin:5px 0 0;"></p>
       </div>
       <div class="footer-bottom">
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <a href="./ja/">日本語ページ</a>
-          <a href="./en/">English Page</a>
-          <a href="https://github.com/mirute02/early-years-atlas" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-          <a href="https://github.com/mirute02/early-years-atlas/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a>
+        <div style="display:flex; flex-wrap:wrap; gap:14px;">
+          <a href="./ja/">日本語ページ</a><a href="./en/">English Page</a>
+          <a href="https://github.com/mirute02/early-years-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://github.com/mirute02/early-years-atlas/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">プライバシー ↗</a>
         </div>
         <button id="wipeDataBtn" type="button" class="btn-danger-outline">端末データを全消去</button>
       </div>
@@ -219,9 +223,9 @@
       <span class="nav-icon" aria-hidden="true">☀</span>
       <span data-nav-label="now">いまここ</span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-view-btn="timeline" aria-selected="false">
-      <span class="nav-icon" aria-hidden="true">▤</span>
-      <span data-nav-label="timeline">全体図表</span>
+    <button type="button" class="mobile-nav-btn" data-view-btn="charts" aria-selected="false">
+      <span class="nav-icon" aria-hidden="true">◔</span>
+      <span data-nav-label="charts">図表マップ</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view-btn="compare" aria-selected="false">
       <span class="nav-icon" aria-hidden="true">⇄</span>
@@ -233,20 +237,20 @@
     </button>
   </nav>
 
-  <!-- Detail Modal / Sheet -->
+  <!-- Illustrated Detail Modal -->
   <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
           <div id="modalBadges" class="topic-meta"></div>
-          <h3 id="modalTitle" style="margin:6px 0 2px; font-size:1.1rem;"></h3>
-          <p id="modalRange" style="margin:0; font-size:0.8rem; color:var(--fg-muted);"></p>
+          <h3 id="modalTitle" style="margin:6px 0 2px; font-size:1.2rem; font-weight:800;"></h3>
+          <p id="modalRange" style="margin:0; font-size:0.86rem; color:var(--fg-muted);"></p>
         </div>
         <button id="closeModalBtn" type="button" class="btn-subtle">閉じる</button>
       </div>
-      <div id="modalBody" style="display:flex; flex-direction:column; gap:14px;"></div>
+      <div id="modalBody" style="display:flex; flex-direction:column; gap:15px;"></div>
       <div class="modal-foot">
-        <button id="modalBookmarkBtn" type="button" class="ctrl-btn">☆ 保存</button>
+        <button id="modalBookmarkBtn" type="button" class="ctrl-btn">☆</button>
         <button id="modalCloseBottomBtn" type="button" class="btn-primary">閉じる</button>
       </div>
     </div>
@@ -256,7 +260,7 @@
   <div id="bookmarksModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bookmarksModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="bookmarksModalTitle" style="margin:0; font-size:1rem;">★ 気になるメモ</h3>
+        <h3 id="bookmarksModalTitle" style="margin:0; font-size:1.05rem;">★</h3>
         <button id="closeBookmarksBtn" type="button" class="btn-subtle">閉じる</button>
       </div>
       <div id="bookmarksList" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -267,11 +271,13 @@
 
   <noscript>
     <div style="max-width:760px; margin:24px auto; padding:20px; border:1px solid #ccc; border-radius:12px;">
-      <h2>育ちの横断マップ / Early Years Atlas (0歳0ヶ月〜6歳)</h2>
-      <p>生年月日をもとに、発達科学（WHO運動発達研究、ハーバード大 Serve &amp; Return、米国小児科学会 AAP、対話的読み聞かせ等の査読論文）と、モンテッソーリ教育・語りかけ育児・ピクレ/RIE・遊び中心/シュタイナー教育の視点を比較できるオープンソースWebアプリです。ご利用にはJavaScriptを有効にしてください。</p>
+      <h2>育ちの横断マップ（0歳0ヶ月〜6歳）</h2>
+      <p>発達科学（査読論文）とモンテッソーリ教育・語りかけ育児・ピクレ/RIE・遊び中心/シュタイナー教育の視点を図表とイラストで比較できる無料ツールです。JavaScriptを有効にしてご覧ください。</p>
     </div>
   </noscript>
 
-  <script src="./js/app.js?v=3" defer></script>
+  <script src="./js/illustrations.js?v=5" defer></script>
+  <script src="./js/charts.js?v=5" defer></script>
+  <script src="./js/app.js?v=5" defer></script>
 </body>
 </html>

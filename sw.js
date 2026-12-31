@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v3';
+const CACHE_NAME = 'early-years-atlas-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -6,8 +6,10 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=3',
-  './js/app.js?v=3',
+  './css/style.css?v=5',
+  './js/illustrations.js?v=5',
+  './js/charts.js?v=5',
+  './js/app.js?v=5',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',
@@ -37,7 +39,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first for same-origin GET so updates appear immediately; offline fallback to cache
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
