@@ -92,30 +92,30 @@
       : { top: '自由な遊び・想像力', bottom: '現実の生活・具体物', left: '見守り・自発性重視', right: '環境・言葉を積極用意' };
 
     const nodes = [
-      { id: 'play_steiner', x: 108, y: 74,  color: '--lane-play',       label: isEn ? 'Play / Waldorf' : '遊び・シュタイナー' },
-      { id: 'pikler',       x: 92,  y: 162, color: '--lane-pikler',     label: isEn ? 'Pikler / RIE' : 'ピクレ / RIE' },
-      { id: 'science',      x: 206, y: 112, color: '--lane-science',    label: isEn ? 'Dev Science' : '発達科学' },
-      { id: 'babytalk',     x: 282, y: 88,  color: '--lane-babytalk',   label: isEn ? 'BabyTalk' : '語りかけ育児' },
-      { id: 'montessori',   x: 274, y: 176, color: '--lane-montessori', label: isEn ? 'Montessori' : 'モンテッソーリ' }
+      { id: 'play_steiner', x: 108, y: 66,  color: '--lane-play',       label: isEn ? 'Play / Waldorf' : '遊び・シュタイナー' },
+      { id: 'babytalk',     x: 312, y: 66,  color: '--lane-babytalk',   label: isEn ? 'BabyTalk' : '語りかけ育児' },
+      { id: 'science',      x: 210, y: 128, color: '--lane-science',    label: isEn ? 'Dev Science' : '発達科学' },
+      { id: 'pikler',       x: 108, y: 186, color: '--lane-pikler',     label: isEn ? 'Pikler / RIE' : 'ピクレ / RIE' },
+      { id: 'montessori',   x: 312, y: 186, color: '--lane-montessori', label: isEn ? 'Montessori' : 'モンテッソーリ' }
     ];
 
     return `
-      <svg viewBox="0 0 380 248" width="100%" style="max-width:420px; display:block; margin:0 auto;" role="img" aria-label="${isEn ? 'Parenting approaches positioning map' : '教育方針の立ち位置マップ'}">
-        <rect x="24" y="34" width="332" height="176" rx="14" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
-        <line x1="190" y1="34" x2="190" y2="210" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 4"/>
-        <line x1="24" y1="122" x2="356" y2="122" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <svg viewBox="0 0 420 282" width="100%" style="max-width:460px; display:block; margin:0 auto;" role="img" aria-label="${isEn ? 'Parenting approaches positioning map' : '教育方針の立ち位置マップ'}">
+        <rect x="20" y="34" width="380" height="202" rx="14" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
+        <line x1="210" y1="34" x2="210" y2="236" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <line x1="20" y1="135" x2="400" y2="135" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="4 4"/>
 
-        <text x="190" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg-muted)">▲ ${esc(axes.top)}</text>
-        <text x="190" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg-muted)">▼ ${esc(axes.bottom)}</text>
-        <text x="32" y="116" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--fg-muted)">◀ ${esc(axes.left)}</text>
-        <text x="348" y="116" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--fg-muted)">${esc(axes.right)} ▶</text>
+        <text x="210" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg-muted)">▲ ${esc(axes.top)}</text>
+        <text x="210" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg-muted)">▼ ${esc(axes.bottom)}</text>
+        <text x="24" y="274" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--fg-muted)">◀ ${esc(axes.left)}</text>
+        <text x="396" y="274" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--fg-muted)">${esc(axes.right)} ▶</text>
 
         ${nodes.map((n) => `
           <g>
-            <circle cx="${n.x}" cy="${n.y}" r="18" fill="color-mix(in srgb, var(${n.color}) 24%, var(--surface))" stroke="var(${n.color})" stroke-width="2.2"/>
-            <circle cx="${n.x}" cy="${n.y}" r="5" fill="var(${n.color})"/>
-            <rect x="${n.x - 56}" y="${n.y + 22}" width="112" height="20" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="${n.x}" y="${n.y + 36}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">${esc(n.label)}</text>
+            <circle cx="${n.x}" cy="${n.y}" r="14" fill="color-mix(in srgb, var(${n.color}) 24%, var(--surface))" stroke="var(${n.color})" stroke-width="2.2"/>
+            <circle cx="${n.x}" cy="${n.y}" r="4.5" fill="var(${n.color})"/>
+            <rect x="${n.x - 62}" y="${n.y + 18}" width="124" height="22" rx="11" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+            <text x="${n.x}" y="${n.y + 33}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">${esc(n.label)}</text>
           </g>
         `).join('')}
       </svg>
@@ -124,22 +124,22 @@
 
   function renderWhoRangeChart(whoWindows, whoLabels, months, lang) {
     const maxM = 20;
-    const leftPad = 148;
-    const rightPad = 20;
-    const width = 460;
+    const leftPad = 196;
+    const rightPad = 24;
+    const width = 620;
     const chartW = width - leftPad - rightPad;
     const rowH = 34;
-    const topPad = 30;
-    const height = topPad + whoWindows.length * rowH + 26;
+    const topPad = 32;
+    const height = topPad + whoWindows.length * rowH + 28;
     const xOf = (m) => leftPad + (Math.min(maxM, Math.max(0, m)) / maxM) * chartW;
     const ticks = [0, 4, 8, 12, 16, 20];
     const nowIn = months >= 0 && months <= maxM;
 
     return `
-      <svg viewBox="0 0 ${width} ${height}" width="100%" style="display:block;" role="img" aria-label="${lang === 'en' ? 'WHO gross motor normal achievement windows' : 'WHO粗大運動発達の正常達成幅'}">
+      <svg viewBox="0 0 ${width} ${height}" width="100%" style="max-width:720px; display:block; margin:0 auto;" role="img" aria-label="${lang === 'en' ? 'WHO gross motor normal achievement windows' : 'WHO粗大運動発達の正常達成幅'}">
         ${ticks.map((tk) => `
-          <line x1="${xOf(tk).toFixed(1)}" y1="${topPad - 6}" x2="${xOf(tk).toFixed(1)}" y2="${height - 20}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-          <text x="${xOf(tk).toFixed(1)}" y="${height - 5}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg-muted)">${tk}m</text>
+          <line x1="${xOf(tk).toFixed(1)}" y1="${topPad - 6}" x2="${xOf(tk).toFixed(1)}" y2="${height - 22}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="${xOf(tk).toFixed(1)}" y="${height - 6}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg-muted)">${tk}m</text>
         `).join('')}
 
         ${whoWindows.map((w, idx) => {
@@ -149,18 +149,18 @@
           const hit = months >= w.start && months <= w.end;
           const label = whoLabels[w.id] || w.id;
           return `
-            <text x="${leftPad - 10}" y="${y + 17}" text-anchor="end" font-size="12.5" font-weight="${hit ? '800' : '600'}" fill="${hit ? 'var(--fg)' : 'var(--fg-muted)'}">${esc(label)}</text>
-            <rect x="${x0.toFixed(1)}" y="${y + 3}" width="${Math.max(12, x1 - x0).toFixed(1)}" height="20" rx="10"
+            <text x="${leftPad - 12}" y="${y + 17}" text-anchor="end" font-size="13" font-weight="${hit ? '800' : '600'}" fill="${hit ? 'var(--fg)' : 'var(--fg-muted)'}">${esc(label)}</text>
+            <rect x="${x0.toFixed(1)}" y="${y + 3}" width="${Math.max(16, x1 - x0).toFixed(1)}" height="21" rx="10.5"
               fill="${hit ? 'color-mix(in srgb, var(--primary) 26%, var(--surface))' : 'var(--surface-alt)'}"
               stroke="${hit ? 'var(--primary)' : 'var(--border-strong)'}" stroke-width="${hit ? '2' : '1.2'}"/>
-            <text x="${((x0 + x1) / 2).toFixed(1)}" y="${y + 17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">${w.start}–${w.end}m</text>
+            <text x="${((x0 + x1) / 2).toFixed(1)}" y="${y + 17.5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">${w.start}–${w.end}m</text>
           `;
         }).join('')}
 
         ${nowIn ? `
-          <line x1="${xOf(months).toFixed(1)}" y1="${topPad - 12}" x2="${xOf(months).toFixed(1)}" y2="${height - 20}" stroke="var(--danger)" stroke-width="2.2"/>
+          <line x1="${xOf(months).toFixed(1)}" y1="${topPad - 12}" x2="${xOf(months).toFixed(1)}" y2="${height - 22}" stroke="var(--danger)" stroke-width="2.2"/>
           <rect x="${Math.min(width - 68, Math.max(leftPad - 10, xOf(months) - 30)).toFixed(1)}" y="4" width="60" height="20" rx="7" fill="var(--danger)"/>
-          <text x="${Math.min(width - 38, Math.max(leftPad + 20, xOf(months))).toFixed(1)}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">${months}m</text>
+          <text x="${Math.min(width - 38, Math.max(leftPad + 20, xOf(months))).toFixed(1)}" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">${months}m</text>
         ` : ''}
       </svg>
     `;
