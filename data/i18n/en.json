@@ -45,6 +45,11 @@
     "phrasesTitle": "Everyday phrases you can use",
     "deeperTitle": "Going deeper: what the research and sources say",
     "watchTitle": "Things to watch and common misreadings",
+    "detailLabel": "Content",
+    "detailSimple": "Simple",
+    "detailFull": "Detailed",
+    "detailMore": "See the detailed version (all {n} things to try, research notes, cautions)",
+    "detailSimpleNote": "Simple version: showing the main topics and key points only.",
     "sourcesTitle": "Primary citations & papers",
     "caveatLabel": "Nuance / Limitations",
     "openPrimary": "Open PubMed / DOI / Source ↗",
@@ -308,7 +313,7 @@
       "caveat": "Most included studies are non-randomised comparisons and the evidence quality is low to moderate depending on the outcome; implementation varies between schools."
     },
     "suggate2013": {
-      "summary": "In New Zealand, children taught to read from age 5 were compared with Steiner-school children who began at about 7 (287 children plus an older sample). By around age 10 the later starters had caught up, with no long-term disadvantage in decoding or fluency and slightly better comprehension.",
+      "summary": "In New Zealand, children taught to read from age 5 were compared with Steiner-school children who began at about 7 (287 children plus an older sample). By age 11 the later starters had caught up, with no long-term disadvantage in decoding or fluency and slightly better comprehension.",
       "caveat": "Not randomised: families and schools differ in more than reading start age. One English-speaking country, and it says nothing about children with reading difficulties, for whom early help matters."
     },
     "who2019": {
@@ -346,6 +351,22 @@
     "mindell2009": {
       "summary": "A randomised trial with 405 mothers and their children aged 7–36 months. Two weeks of the same nightly routine (for infants: bath, massage, then quiet activities such as cuddling or singing, with lights out within 30 minutes of the bath) improved time to fall asleep and night wakings, and mothers' mood.",
       "caveat": "Funded by a maker of bath and lotion products. Outcomes were reported by mothers, with no long-term follow-up."
+    },
+    "who_cf2023": {
+      "summary": "The global guideline on complementary feeding at 6–23 months: start foods at 6 months while continuing to breastfeed; meat, fish or eggs daily; fruit and vegetables daily; pulses, nuts and seeds (in a non-choking form) frequently, particularly when animal-source foods and vegetables are limited (conditional recommendation); avoid foods high in sugar, salt and trans fats and sweetened drinks; and feed responsively, following the child's cues.",
+      "caveat": "A worldwide guideline in which many recommendations rest on low-certainty (and conditional ones very low-certainty) evidence. Japan's national guide (2019) puts the start at around 5–6 months, and several paediatric societies have published objections to parts of it."
+    },
+    "dutoit2015": {
+      "summary": "The LEAP trial. 640 infants aged 4 to <11 months with severe eczema, egg allergy or both were randomised to eat or avoid peanut until age 5. Among the 530 with a negative initial skin test, peanut allergy at age 5 was 13.7% with avoidance vs 1.9% with consumption (and among the 98 with a positive initial test, 35.3% vs 10.6%).",
+      "caveat": "A trial in high-risk infants under medical supervision. It is not a basis for trying this unsupervised: children with severe eczema or an existing food allergy need medical advice first. It tested peanut only."
+    },
+    "warneken2006": {
+      "summary": "A behavioural lab experiment (within-subjects experimental vs control trials) in which 18-month-olds watched an unfamiliar adult drop something or fail to open a cupboard with full hands. Without being asked or rewarded, the children helped spontaneously in many of the situations.",
+      "caveat": "A small laboratory behavioural study (not a randomised intervention trial). It shows that the wish to help appears early; it did not test the effects of involving children in chores at home."
+    },
+    "cfa_sids": {
+      "summary": "Official safe-sleep guidance from Japan's Children and Families Agency on reducing SIDS and sleep-related suffocation: back sleeping until age 1, breastfeeding where feasible, avoiding tobacco smoke and overheating, and keeping a firm sleep space clear of loose bedding or toys.",
+      "caveat": "Japan's national public-health guidance; follow your doctor's individual advice if there is a medical condition."
     }
   },
   "items": {
@@ -966,7 +987,7 @@
       "deeper": [
         "The AAP (Yogman 2018) holds that learning through play supports executive function, language and social-emotional development, and recommends protecting playtime in the early years.",
         "A review of pretend play specifically (Lillard 2013), however, concluded that the evidence for strong causal claims that it is crucial for development is still weak. That does not mean it is useless; it may be one of several routes.",
-        "In a New Zealand study (Suggate 2013), children who began learning to read at about 7 had caught up by around 10 with those who began at 5, with no long-term disadvantage (not a randomised comparison).",
+        "In a New Zealand study (Suggate 2013), children who began learning to read at about 7 had caught up by age 11 with those who began at 5, with no long-term disadvantage (not a randomised comparison).",
         "In a survey of 6–7-year-olds (Barker 2014), children with more time not organised by adults tended to be better at self-directed goal setting (a single-time correlation).",
         "WHO (2019) recommends at least 180 minutes of physical activity a day at ages 3–4, at least 60 of them energetic."
       ],
@@ -974,6 +995,406 @@
         "This does not mean 'never teach letters or numbers'. If the child wants to know, respond. Montessori's position is to introduce them through concrete materials when interest appears.",
         "For children who have difficulty learning to read, early recognition and support matter. The 'later starters catch up' finding does not apply to them.",
         "The 'play is the strongest training' wording in this section's tagline is the approach's claim, not a settled research conclusion."
+      ]
+    },
+    "sci-0-12-safesleep": {
+      "title": "A Safe Sleep Space (On the Back, Firm and Flat)",
+      "tagline": "Until the first birthday, how and where a baby is laid down reduces preventable risk",
+      "whyNow": "According to the AAP (2022), SIDS peaks at 1–4 months with 90% of cases occurring before 6 months (Japan's Children and Families Agency notes it is most common at 2–6 months), and safe sleep practices are advised throughout the first year. Both recommend laying babies on their backs for every sleep. Because sleep happens every day, it is worth setting up early.",
+      "actions": [
+        "Lay the baby on their back for every sleep, naps and nights",
+        "Use a firm, flat, non-inclined surface (never a sofa or cushion)",
+        "Keep pillows, soft toys, loose covers and bumpers out of the sleep space",
+        "For at least the first 6 months, have the baby sleep in your room on their own sleep surface",
+        "Avoid overdressing and overheating, and keep the face and head uncovered",
+        "Keep the baby away from tobacco smoke, in pregnancy and after birth"
+      ],
+      "phrases": ["\"Time to sleep. Down on your back.\"", "\"Good night. I'm right next to you.\""],
+      "deeper": [
+        "The AAP (2022) centres on back sleeping, a firm, flat, non-inclined surface, room-sharing on a separate surface, and no soft bedding. It also lists breastfeeding and avoiding smoke exposure as factors that lower risk.",
+        "The same policy advises against using sitting devices such as car seats and bouncers for routine sleep, and stopping swaddling once the baby shows signs of trying to roll.",
+        "Supervised tummy time while awake is recommended in the same policy, alongside back sleeping."
+      ],
+      "watch": [
+        "Once a baby can roll both ways unaided, guidance does not ask you to keep turning them back at night. Keep starting each sleep on the back, with nothing loose in the sleep space.",
+        "Advice on bed-sharing differs between countries and organisations. At the least, never sleep with a baby on a sofa or chair, or after alcohol or sedating medicine, or when very tired.",
+        "This is general guidance. For babies born preterm or with a medical condition, follow your doctor's advice."
+      ]
+    },
+    "sci-5-12-solids": {
+      "title": "Starting Solids & Responsive Feeding",
+      "tagline": "Less about how much is eaten, more about reading each other's signals at the table",
+      "whyNow": "From around 6 months, milk alone no longer supplies enough iron and other nutrients. WHO (2023) recommends starting at 6 months; Japan's national guide (2019) says around 5–6 months. Signs of readiness include steady head control, sitting with support, interest in food, and no longer pushing a spoon out with the tongue.",
+      "actions": [
+        "Begin with smooth purée, once a day, a spoonful at a time",
+        "Read an open mouth or leaning forward as 'more', and a turned head or closed mouth as 'enough'; don't push food in",
+        "Bring in iron-containing foods (fish, meat, egg yolk, tofu) step by step as the stage allows",
+        "Try one new food at a time, in a small amount, on a weekday morning",
+        "Turn off the TV, sit facing each other, and let the baby see you eat",
+        "When the baby wants to self-feed, offer pieces that are easy to grasp and soft enough to mash with the gums"
+      ],
+      "phrases": ["\"Ready for a bite? … All done? Okay.\"", "\"Carrot. It's sweet. Munch, munch.\""],
+      "deeper": [
+        "The WHO guideline (2023) recommends starting foods at 6 months while continuing to breastfeed; meat, fish or eggs daily; fruit and vegetables daily; avoiding sweet drinks and foods high in sugar and salt; and responsive feeding.",
+        "On allergy, advice used to be to delay common allergens. In the LEAP trial (Du Toit 2015), high-risk infants who ate peanut regularly from early on had peanut allergy at age 5 in 1.9% of cases, against 13.7% with avoidance.",
+        "As a result, delaying particular foods without a reason is no longer recommended. Japan's guide also has egg yolk tried from the first stage."
+      ],
+      "watch": [
+        "No honey before the first birthday (risk of infant botulism).",
+        "Whole nuts and hard beans can block the airway; Japan's Consumer Affairs Agency advises not giving them to children aged 5 and under. Quarter grapes and cherry tomatoes. Stay with the child while they eat.",
+        "For a child with severe eczema or an existing food allergy, see a doctor before starting egg, peanut and similar foods. LEAP was run under medical supervision."
+      ]
+    },
+    "sci-18-48-emotion": {
+      "title": "Tantrums & Learning to Regulate Feelings",
+      "tagline": "A tantrum is not wilfulness; it shows a regulating ability that is still under construction",
+      "whyNow": "Between about 18 months and 3 years the wish to 'do it myself' surges, while the ability to put feelings into words and to hold back impulses (executive function) has only begun to grow. Tantrums fill that gap. Executive function develops strongly from 3 to 5, so at this age the adult supplies the regulation from outside.",
+      "actions": [
+        "Spot the usual triggers — hunger, tiredness, sudden transitions — and act first (\"One more slide, then home\")",
+        "During a tantrum, keep the child safe, stay near, and say very little",
+        "Once calm, name the feeling (\"You wanted to keep playing\")",
+        "Hold the limit you set even through tears: accept the feeling, keep the line",
+        "Say specifically when a switch went well (\"You put your shoes on and came out by yourself\")",
+        "Let the child see how you calm down yourself: a deep breath, a step back"
+      ],
+      "phrases": ["\"That was frustrating. I'm here.\"", "\"No hitting. You can say 'my turn, please'.\""],
+      "deeper": [
+        "A review (Diamond 2013) describes how executive functions — holding back, switching, keeping in mind — develop slowly through early childhood. Expecting adult self-control from a two-year-old does not fit the stage.",
+        "A review finds that children whose parents talk over past events, feelings included, understand emotions better (Salmon & Reese 2016). Looking back afterwards — \"you were sad just now\" — is worthwhile.",
+        "Harvard's Center on the Developing Child describes responsive relationships with adults as the base that buffers stress."
+      ],
+      "watch": [
+        "Long explanations in mid-tantrum don't get through. Talk afterwards.",
+        "Accepting a feeling is not granting the demand. If you decided not to buy the sweets, you still don't.",
+        "Raise it at a check-up if the child often hurts themselves or others, if tantrums are no less frequent or intense after 4, or if you are also worried about language."
+      ]
+    },
+    "sci-12-60-daily": {
+      "title": "Moving, Sleeping and Screen-Time Benchmarks",
+      "tagline": "Balance the day between moving, sleeping and sitting",
+      "whyNow": "In 2019 WHO issued its first guidelines on how under-fives spend the day. They treat activity, sleep and sedentary time together, as shares of the same 24 hours. From the first birthday, once a child walks, time spent moving rises sharply.",
+      "actions": [
+        "Ages 1–4: at least 180 minutes of movement across the day, in any-sized pieces (outdoor play, chasing indoors, stairs)",
+        "Ages 3–4: at least 60 of those minutes energetic enough to get out of breath",
+        "No more than 1 hour at a time strapped into a pushchair or seat",
+        "Screens: from age 2, no more than 1 hour a day, watched together and talked about",
+        "Keep the same sequence before bed every night, and roughly regular sleep and wake times",
+        "Fill sitting time with books, drawing, puzzles and talk"
+      ],
+      "phrases": ["\"Shall we walk to the park?\"", "\"After this one we stop. Bath is next.\""],
+      "deeper": [
+        "WHO (2019) sleep ranges are 11–14 hours at ages 1–2 and 10–13 hours at ages 3–4, naps included. Screen time is not recommended at age 1 and is capped at 1 hour for ages 2–4, with less being better.",
+        "The AAP (2016) advises avoiding screens other than video chat under 18 months, and for ages 2–5 up to 1 hour a day of high-quality programming, watched with an adult.",
+        "A consistent bedtime routine improved falling asleep and night wakings in a randomised trial (Mindell 2009)."
+      ],
+      "watch": [
+        "WHO itself grades the evidence behind these recommendations as very low quality. The numbers are targets, not thresholds below which harm follows.",
+        "With screens, content and context matter as well as minutes. Cutting background TV at meals and before bed is an easy place to start.",
+        "From age 5 a separate guideline applies (at least 60 minutes of energetic activity a day)."
+      ]
+    },
+    "mon-12-36-effort": {
+      "title": "Walking, Carrying, Climbing (Movement & 'Maximum Effort')",
+      "tagline": "A child who has just learned to walk wants the walking, not the destination",
+      "whyNow": "Montessori observed new walkers choosing to carry heavy things and to climb stairs again and again, and called this drive to use all their strength 'maximum effort'. For adults walking is a means of getting somewhere; for a child of this age it is the goal itself.",
+      "actions": [
+        "On unhurried days, take walks at the child's pace, detours included",
+        "Hand over slightly heavy carrying jobs: a shopping bag, a filled watering can, the laundry basket",
+        "On stairs, slopes and low steps, stay close and watch without pulling by the hand",
+        "Shorten pushchair time bit by bit and lengthen the walking",
+        "Offer whole-body household jobs: carrying a chair, wiping a table, sweeping"
+      ],
+      "phrases": ["\"That's heavy. You carried it with both hands.\"", "\"No hurry. Let's walk slowly.\""],
+      "deeper": [
+        "In The Absorbent Mind, The Secret of Childhood, and her 1946 London lectures, Montessori described 'maximum effort' and treated movement as inseparable from the development of intelligence, putting purposeful movement — carrying, pouring, wiping — at the heart of practical life.",
+        "Watching new walkers (Adolph 2012), 12–19-month-olds averaged 2,368 steps per hour of free play. Walking a great deal is simply what this age does.",
+        "WHO (2019) recommends at least 180 minutes of movement a day at ages 1–2, and no more than 1 hour at a time restrained in a pushchair."
+      ],
+      "watch": [
+        "'Maximum effort' and sensitive periods are Montessori's observational concepts, not scientifically validated stages.",
+        "Always hold hands near roads and car parks. Choose loads that won't hurt a foot if dropped.",
+        "Days of not wanting to walk, or of asking to be carried, are normal too."
+      ]
+    },
+    "mon-36-72-grace": {
+      "title": "Grace and Courtesy & Mixed-Age Life",
+      "tagline": "Greetings and asking nicely are shown and practised, not corrected by scolding",
+      "whyNow": "After 3, children's interest widens from things to people, and life with friends grows. Montessori education calls social conduct — greeting, waiting without interrupting, offering help — 'grace and courtesy', and teaches it through brief demonstrations and practice. The mixed-age 3–6 class is its setting.",
+      "actions": [
+        "Not after a problem but at a calm moment, act out how it's done (\"When I want to speak, I put a hand on your shoulder and wait\")",
+        "Practise usable words together: \"May I have a turn?\" \"Yes.\" \"Later.\" \"Stop.\"",
+        "Say \"thank you\", \"sorry\" and \"may I come in?\" to the child yourself",
+        "Make chances to teach and help younger children, and to copy older ones",
+        "Hand over jobs done for other people: serving a guest, laying the table"
+      ],
+      "phrases": ["\"When you want to talk to me, put your hand on my shoulder and wait.\"", "\"Would you like to say, 'Can I play too?'\""],
+      "deeper": [
+        "Montessori preferred showing a precise movement the child could repeat to correcting behaviour in words. Grace and courtesy is part of practical life.",
+        "In a lottery-based study of public Montessori preschools in the US (Lillard 2017), enrolled children gained more in academic achievement and also in social understanding — grasping others' feelings and thoughts.",
+        "That study looked at Montessori education as a whole; it did not isolate the effect of grace-and-courtesy lessons or of mixed ages."
+      ],
+      "watch": [
+        "Forcing a \"say sorry\" does not grow the feeling. Look together at how the other child is, and think what to do.",
+        "Avoid correcting in front of others; practise later, when it's just the two of you.",
+        "If you can't arrange mixed ages at home, don't worry. Relatives and neighbourhood gatherings are enough."
+      ]
+    },
+    "bt-12-36-comment": {
+      "title": "Fewer Questions and Tests, More Comments",
+      "tagline": "Say \"It's a doggy\" instead of asking \"What's this?\"",
+      "whyNow": "Once words appear, adults are tempted to check: \"What's this?\" \"What colour?\" Ward held that questions whose answer you already know are tests, not conversation, and discourage a child from talking. For the one-to-one time at this age, BabyTalk recommends fewer questions and instructions and more comments on what the child is looking at.",
+      "actions": [
+        "When you want to ask \"What's this?\", say the answer instead (\"It's an apple. A red apple.\")",
+        "During one-to-one time, avoid instructions like \"try this\" or \"look here\" as far as you can",
+        "When the child is silent, wait too. Don't fill the silence with questions",
+        "Keep questions to things you really want to know (\"Which one?\" \"Where does it hurt?\")",
+        "Hand the child's words back as they are, or with a little added"
+      ],
+      "phrases": ["\"It's a train. A long train is coming.\"", "\"Oh, it fell. Rolling… and it stopped.\""],
+      "deeper": [
+        "Ward's BabyTalk recommends following the child's focus of attention during the daily half hour, and not moving that attention with questions or directions.",
+        "In Tomasello & Farrar (1986), talk about what the child was already attending to correlated positively with later vocabulary; talk that redirected attention correlated negatively.",
+        "Ward's clinical study (Ward 1999) tested the programme as a whole, not the 'fewer questions' element on its own."
+      ],
+      "watch": [
+        "This is not a ban on questions. Open questions that extend conversation are recommended after 3, in dialogic reading and in talk about past events.",
+        "The advice is for the half hour of one-to-one time. You don't have to monitor yourself all day."
+      ]
+    },
+    "pik-3-12-objects": {
+      "title": "First Play Objects (Cloth, Baskets, Simple Things)",
+      "tagline": "The more passive the object, the more active the baby",
+      "whyNow": "From about 3 months babies gaze at their own hands, and before long reach for things. Pikler recommended a cotton cloth as the first play object: light, graspable anywhere, breathable over the face, and changeable in shape. Gerber explained that the simpler and more inert the object, the more the baby invents with it.",
+      "actions": [
+        "Stand a cotton handkerchief or muslin in a peak within reach of the baby lying on their back",
+        "Don't put objects into the hand; place them nearby and wait for the reach",
+        "Add, little by little, things that make no sound or light: a wooden ring, a steel cup, a basket, a cloth ball",
+        "Keep to three or four objects at a time and swap them when interest fades",
+        "Choose sizes and materials safe for the mouth, and wash them after use"
+      ],
+      "phrases": ["\"You got hold of the cloth… You're pulling it.\"", "\"The cup rolled away.\""],
+      "deeper": [
+        "Practice at the Pikler Institute avoids hanging moving toys over an infant or shaking a rattle to catch attention, so that the baby can explore objects at their own pace.",
+        "Gerber (RIE) put it as 'passive toys make active children', preferring simple objects to toys that perform at the press of a button.",
+        "In an experiment with 18–30-month-olds (Dauch 2018), children with fewer toys played longer and in more varied ways with each one. The age differs, but the direction — keep the number small — is the same."
+      ],
+      "watch": [
+        "Montessori, which recommends mobiles, takes a different view of this age. No study has compared the two.",
+        "Avoid small parts, cords, plastic bags and flaking paint. Use a cloth small and thin enough not to stay over the face, and never leave it in the sleep space."
+      ]
+    },
+    "pik-12-48-limits": {
+      "title": "Calm Limits, and Room for Feelings",
+      "tagline": "Arrange things so 'no' is rarely needed; make the limits that remain short, quiet and reliable",
+      "whyNow": "Walking widens a child's range, and hitting, throwing and biting appear. Gerber (RIE) held that children feel safer with clear, consistent limits. Instead of shouting or long persuasion, the adult says it briefly, physically stops the action if needed, and accepts the feelings that follow.",
+      "actions": [
+        "Start with the room: move what you don't want touched out of reach, so you say 'no' less often",
+        "To stop something, go close, get down to eye level and say it briefly (\"I won't let you hit\")",
+        "If words don't stop it, stop it quietly with your body: hold the hand gently, take the object away",
+        "Don't try to stop the crying or anger that follows a limit; accept it (\"You didn't like that\")",
+        "Show what is allowed (\"You can throw the ball. Not the blocks\")",
+        "Hold the same limit the same way every time"
+      ],
+      "phrases": ["\"I won't let you hit. It hurts.\"", "\"You wanted to stay. We're going home all the same.\""],
+      "deeper": [
+        "Gerber framed limits as a form of respect, not punishment or threat. When the adult holds the line calmly, the child can hand over an impulse they cannot yet control.",
+        "Keep \"Would you…?\" for times when 'no' is an acceptable answer. Where there is no choice, state it; don't ask it.",
+        "This approach comes from Gerber's observational Educaring practice (Dear Parent) rather than controlled trials testing RIE limit-setting directly."
+      ],
+      "watch": [
+        "Stopping with your body means a steadying hand that blocks the action — never gripping hard, hitting or shutting a child away.",
+        "This is practice-based; there are almost no randomised trials of it at home.",
+        "One- and two-year-olds test the same limit many times. They haven't forgotten; checking is normal."
+      ]
+    },
+    "ps-12-72-outdoor": {
+      "title": "Daily Outdoor Play & Contact with Nature",
+      "tagline": "Time every day to feel weather and season with the whole body",
+      "whyNow": "Steiner early-childhood settings make time outdoors, in all weathers, a pillar of the daily rhythm. Once children walk, they can seek out for themselves the variety that indoors lacks: soil, water, sand, slopes, uneven ground. The AAP also lists outdoor play among the kinds of play that support development.",
+      "actions": [
+        "Go out at the same time each day, even briefly",
+        "Beyond playground equipment, make time for soil, sand, puddles, fallen leaves, stones and slopes",
+        "Keep clothes and boots that can get dirty, so you never have to say \"don't get messy\"",
+        "Bring home leaves and seeds, and keep one place at home for things of the season",
+        "Watch over small challenges: climbing a root or low rock, walking along a log"
+      ],
+      "phrases": ["\"The wind is cold. Look, the leaves are flying.\"", "\"The mud goes squish.\""],
+      "deeper": [
+        "The AAP clinical report (Yogman 2018) lists outdoor play as a type of play, noting that beyond physical activity it offers sensory integration experiences and is linked with sustained attention.",
+        "WHO (2019) recommends at least 180 minutes of movement a day at ages 1–4. More time outdoors makes that easier to reach.",
+        "'Every day, whatever the weather' comes from Steiner and Nordic practice; it is not based on research into how often is needed."
+      ],
+      "watch": [
+        "Near water, however shallow, stay within arm's reach. In summer, mind heat, sun and hot equipment surfaces.",
+        "While the child still mouths things, keep an eye on small seeds and stones. No touching fungi or unknown berries.",
+        "A day indoors is not a problem. Looking at the sky from a balcony or window still brings the season in."
+      ]
+    },
+    "ps-18-72-helping": {
+      "title": "Imitation & Helping (Real Work, Together)",
+      "tagline": "Before being taught, children copy what they see done beside them",
+      "whyNow": "Steiner held that until 7 children learn through imitation, and placed adults doing meaningful handwork at the centre of early education. From about 18 months children want to join in what adults are doing, and try to help without being asked.",
+      "actions": [
+        "Cook, wash, clean and garden where the child is, slowly, so the steps can be seen",
+        "Hand over small steps that are truly useful: washing vegetables, passing the laundry, wiping the table",
+        "Provide real tools that fit small hands: a small broom, a watering can, a cloth",
+        "Don't correct in words; show it again, slowly",
+        "For help given, offer a word of thanks, not a reward"
+      ],
+      "phrases": ["\"Thank you for helping. That made it easier.\"", "\"Shall we wash the rice together?\""],
+      "deeper": [
+        "In The Education of the Child (1907), Steiner put imitation and example at the centre of early learning. This is an educational philosophy; its developmental stages are not scientifically established.",
+        "In an experiment (Warneken & Tomasello 2006), 18-month-olds helped an unfamiliar adult — for instance one who had dropped something — without being asked or rewarded. The wish to help appears early.",
+        "There is much overlap with Montessori's practical life. The difference is that Montessori presents activities prepared for the child, while Steiner favours joining in the adult's own work."
+      ],
+      "watch": [
+        "It takes twice as long and the result is imperfect. Skip it on rushed days and invite the child on days with slack.",
+        "Set age-appropriate limits around knives, heat, hot water and detergents, and always stay close.",
+        "Don't insist on a day the child doesn't want to. Helping should not become a duty or a punishment."
+      ]
+    },
+    "ps-36-72-story": {
+      "title": "Told Stories, Rhymes & Seasonal Repetition",
+      "tagline": "Hearing the same tale many times grows words and inner pictures",
+      "whyNow": "In Steiner early education the adult tells a folk tale from memory instead of showing a picture book, and repeats the same tale for days or weeks. With no pictures given, the child forms their own. After 3, children can follow a story with a plot to the end, and replay what they heard in pretend play.",
+      "actions": [
+        "Learn one short folk tale and tell it without a book, in the same words, several days running",
+        "Mark points of the day with a set song or verse: morning, before a meal, bedtime",
+        "Change finger plays and rhymes little by little with the season",
+        "Prepare seasonal festivals together from the start",
+        "Put on a small table-top puppet play with dolls, cloths and seeds"
+      ],
+      "phrases": ["\"Once upon a time, there was…\"", "\"Shall we have the same story again today?\""],
+      "deeper": [
+        "Steiner early education holds that repetition and rhythm give children security, and sets a fixed flow for the day, the week and the year. This is practice grounded in an educational philosophy.",
+        "That rich shared talk about events and stories helps memory, language and understanding of feelings is supported by review evidence (Salmon & Reese 2016).",
+        "The AAP (Yogman 2018) recommends play with adults that includes songs and stories. Few studies compare told stories with picture-book reading."
+      ],
+      "watch": [
+        "There is no need to give up picture books: dialogic reading has research behind it for vocabulary. Telling is another form, not a replacement.",
+        "Folk tales have frightening moments. Watch the child and choose accordingly.",
+        "You don't need to tell it well. Stumbles and all, the same person repeating the same story is what counts."
+      ]
+    },
+    "mon-36-66-writing": {
+      "title": "From Writing to Reading (Sandpaper Letters, Movable Alphabet)",
+      "tagline": "In Montessori, writing comes before reading",
+      "whyNow": "Montessori observed a strong interest in letters appearing at around 3½–4½. In the Children's House, children first play at breaking words into sounds, then trace rough sandpaper letters to tie sound to shape, then build words with cut-out letters (the movable alphabet). They can 'write' before holding a pencil, and reading is said to follow naturally.",
+      "actions": [
+        "Play games that split words into sounds: \"I spy something beginning with 'mmm'\"",
+        "Draw lines and letters with a finger in a tray of sand or salt",
+        "Give letters by their sound, not their name (in Japanese, one hiragana as one sound)",
+        "Lay out letter cards or magnets to make the child's name and names of favourite things",
+        "Prepare the hand for a pencil: colouring, tracing, tweezers, scissors",
+        "Show print being useful: labels on things at home, writing the shopping list together"
+      ],
+      "phrases": ["\"'A-pple'. What's the first sound?\"", "\"This says 'a'. Want to trace it with your finger?\""],
+      "deeper": [
+        "Montessori held that writing — splitting a word you know into sounds and setting them out — is easier than reading, which means taking in someone else's thought. Sandpaper letters use sight, hearing and touch together.",
+        "Sources differ on the ages of the sensitive periods: some give writing as 3½–4½ and reading as 4½–5½, others a single span of 3–5½. They are rough guides, not fixed windows.",
+        "In a lottery-based study (Lillard 2017), Montessori preschoolers gained more in academic achievement overall; the study did not isolate individual materials such as sandpaper letters.",
+        "By contrast, one study found that children who began reading at about 7 had caught up by age 11 (Suggate 2013), and Steiner education holds back letter teaching at this age. The approaches part ways here."
+      ],
+      "watch": [
+        "This is not a way of drilling an uninterested child. Respond, as play, when interest shows.",
+        "Don't correct stroke order or shape on the spot. Just show the right form again.",
+        "The materials were designed for alphabetic languages. How they are adapted to hiragana varies between schools and teachers."
+      ]
+    },
+    "mon-48-72-math": {
+      "title": "The Sensitive Period for Number (Quantity in the Hands)",
+      "tagline": "Before learning numerals, hold quantities and compare them",
+      "whyNow": "Montessori observed interest in number and quantity rising at around 4–6. In the Children's House, rods of graded length (number rods) let children feel the quantities 1 to 10 with the body, then link them to numerals; golden beads let them hold and compare 1, 10, 100 and 1000. The symbol comes after the sense of quantity.",
+      "actions": [
+        "Count things one by one, touching each: stairs as you climb, snacks as you hand them out",
+        "Play at comparing: \"Which has more?\" \"How could we make them the same?\"",
+        "Measure with cups and scales when cooking",
+        "Play at making tens (sorting counters ten to a dish)",
+        "Play number games together: board games with dice, cards",
+        "Set out numeral cards to match with that many objects"
+      ],
+      "phrases": ["\"One, two, three. There were three altogether.\"", "\"When we have ten, they go into one bag.\""],
+      "deeper": [
+        "Montessori held that people have an inborn tendency to grasp order and quantity, which she called the 'mathematical mind'. Arithmetic follows on from sensorial work with graded size and length.",
+        "In a lottery-based US study (Lillard & Else-Quest 2006), Montessori children at age 5 scored higher on measures including applied maths problems.",
+        "A systematic review (Randolph 2023) found small-to-moderate positive effects of Montessori education on academic and some non-academic outcomes, while noting that high-quality studies are still few."
+      ],
+      "watch": [
+        "Reciting to 100 is not the same as understanding quantity. Don't race the counting.",
+        "This is not an early start on worksheets and sums. Handling concrete things is the core.",
+        "No special materials are needed: beans, buttons and blocks give the same experience. Mind small objects with younger children."
+      ]
+    },
+    "ps-0-36-walkspeak": {
+      "title": "Walking, Speaking, Thinking (Three Steps of the First Three Years)",
+      "tagline": "Standing, speaking and thinking are not taught; they are won through imitation",
+      "whyNow": "Steiner and the early-childhood tradition that follows him name three achievements of the first three years: standing and walking (around 1), speaking (around 2) and beginning to think (around 3). They hold that adults do not instil these; children win them for themselves by imitating the people around them.",
+      "actions": [
+        "No walkers and no walking the child by the hands; wait for them to stand by themselves",
+        "Speak in the clear, well-formed language you normally use, without switching to baby talk",
+        "Repeat songs, rhymes and short verses at the same moments each day",
+        "Answer \"why?\" briefly, with a picture or a little story, not a long explanation",
+        "Let the child see you doing household work calmly, with purposeful movements"
+      ],
+      "phrases": ["\"You stood up all by yourself.\"", "\"The sun has gone to bed, so it's dark.\""],
+      "deeper": [
+        "In The Education of the Child (1907), Steiner treats the years up to the change of teeth at about 7 as one period, centred on imitation and example. The official divisions are seven-year periods; subdividing 0–7 is the work of later early-childhood educators.",
+        "The walking–speaking–thinking sequence appears in Steiner's 1923 Dornach lectures (The Child's Changing Consciousness, GA 306, Lecture 2) and was later elaborated in the physician Karl König's book The First Three Years of the Child.",
+        "In the WHO study, walking alone was reached anywhere from 8.2 to 17.6 months. 'Walk at 1, speak at 2' is a symbolic marker, not a standard for any one child."
+      ],
+      "watch": [
+        "This is a view from an educational philosophy, not a scientifically validated set of stages.",
+        "'Not teaching' is not the same as not responding. Responsive interaction — answering sounds, meeting the eyes — is strongly supported by research.",
+        "Whatever your approach, raise concerns about delayed speech or movement at a check-up."
+      ]
+    },
+    "ps-36-72-arts": {
+      "title": "Handwork & Art (Wet-on-Wet Painting, Beeswax, Baking) & the Weekly Rhythm",
+      "tagline": "Not to produce a result, but to experience colour and material themselves",
+      "whyNow": "A Steiner kindergarten repeats a set activity on each day of the week — painting on Monday, beeswax modelling on Tuesday, baking on Wednesday, for example — giving the week a rhythm. After 3, hands grow more skilful and children can look forward to the same activity each week. The point is to experience colours meeting and materials in the hand, not to make something well.",
+      "actions": [
+        "Paint wet-on-wet: spread watery red, blue and yellow on dampened paper",
+        "Warm beeswax or flour dough in the hands and shape it",
+        "Knead bread dough, shape it, and wait for it to bake",
+        "Share simple handwork: finger knitting with thick yarn, rolling wool, sewing cloth",
+        "Tie an activity to a weekday and repeat it every week (\"Monday is painting day\")",
+        "Attend to the making, without judging what is made"
+      ],
+      "phrases": ["\"Blue met yellow and turned into green.\"", "\"It's Thursday today. Soup day.\""],
+      "deeper": [
+        "Steiner early education sets three rhythms: the day (alternating active and quiet), the week (an activity for each day) and the year (seasonal festivals). The idea is that predictable repetition gives children security.",
+        "Which activity falls on which day differs between kindergartens. Painting, beeswax modelling, baking, soup making and cleaning are typical.",
+        "The AAP (Yogman 2018) holds that object play and shared activity with adults support development. We found no studies testing specific activities such as wet-on-wet painting or beeswax modelling."
+      ],
+      "watch": [
+        "Having the child copy a model, or commenting on skill, goes against the purpose of these activities.",
+        "Stay close when needles, scissors or the oven are in use. Substitute materials if there is an allergy to wheat or beeswax.",
+        "You needn't plan a different activity for every day. One activity, on the same weekday each week, is enough."
+      ]
+    },
+    "ps-60-72-readiness": {
+      "title": "Ages 5–7: The Pre-School Shift (Purposeful Play, Jobs for the Oldest)",
+      "tagline": "\"I'm bored\" is a sign that play is changing",
+      "whyNow": "Steiner early education sees play change after about 5. Where children used to play from whatever was in front of them, they now start with an idea, look for the materials, and plan with friends. Together with bodily changes — milk teeth loosening, limbs lengthening, hopping and skipping with a rope — this is taken as a sign of growing readiness for school.",
+      "actions": [
+        "Hand over work that takes several days to finish: knitting, woodwork, clothes for a doll, tending a vegetable patch",
+        "Give responsible roles: looking after younger children, laying the table, caring for an animal",
+        "Make chances for whole-body coordination: skipping rope, tree climbing, stilts, hopping games",
+        "When you hear \"I'm bored\", don't supply an activity at once; wait for the child to find one",
+        "Play games with rules together: tag, board games, card games",
+        "If the child shows interest in letters or numbers, respond within play: writing letters, playing shop"
+      ],
+      "phrases": ["\"Do you want to decide how to make it before you start?\"", "\"This is a job for the big children. I'm counting on you.\""],
+      "deeper": [
+        "Steiner regarded the change of teeth as a sign that forces used for building the body become available for learning. Steiner schools therefore do not begin lessons in reading, writing and arithmetic until school entry at about 7.",
+        "That idea is not scientifically established. We found no research linking the change of teeth to readiness for learning.",
+        "A New Zealand study (Suggate 2013), however, found that children who began reading at about 7 had caught up by age 11 with those who began at 5, suggesting that a later start need not be a lasting disadvantage.",
+        "Research does confirm that the ability to plan and carry through (executive function) grows strongly between 3 and 7 (Diamond 2013), which fits the observation that play becomes more planned."
+      ],
+      "watch": [
+        "In Japan children start school at 6 and begin hiragana then. There is no need to keep a child away from letters before that.",
+        "For children who have difficulty learning to read, early recognition and support matter. The 'later starters catch up' finding does not apply to them.",
+        "The timing of tooth change varies widely and cannot be used as a developmental marker."
       ]
     }
   },
