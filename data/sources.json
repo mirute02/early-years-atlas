@@ -2,16 +2,16 @@
   "schemaVersion": "1.0.0",
   "lastVerified": "2026-12-31",
   "sources": {
-    "moore2016": {
-      "id": "moore2016",
-      "short": "Moore et al. (2016) Cochrane Review",
-      "authors": "Moore ER, Bergman N, Anderson GC, Medley N",
-      "year": 2016,
-      "title": "Early skin-to-skin contact for mothers and their healthy newborn infants",
-      "journal": "Cochrane Database of Systematic Reviews",
+    "moore2025": {
+      "id": "moore2025",
+      "short": "Moore et al. (2025) Cochrane Review",
+      "authors": "Moore ER, Brimdyr K, Blair A, Jonas W, Lilliesköld S, et al.",
+      "year": 2025,
+      "title": "Immediate or early skin-to-skin contact for mothers and their healthy newborn infants",
+      "journal": "Cochrane Database of Systematic Reviews, 2025(10):CD003519",
       "evidenceType": "meta",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/27885658/",
-      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6464366/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41120189/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12540017/"
     },
     "harvard_sr": {
       "id": "harvard_sr",
@@ -105,7 +105,7 @@
       "title": "The relation between pointing and language development: A meta-analysis",
       "journal": "Developmental Review, 30(4), 352-366",
       "evidenceType": "meta",
-      "url": "https://www.semanticscholar.org/paper/The-relation-between-pointing-and-language-A-Colonnesi-Stams/24e35bf2416fac586e86012e38cd987a787d995b"
+      "url": "https://doi.org/10.1016/j.dr.2010.10.001"
     },
     "ward1999": {
       "id": "ward1999",
@@ -187,9 +187,40 @@
       "authors": "Sagastui J, Herran E, Anguera MT",
       "year": 2020,
       "title": "A Systematic Observation of Early Childhood Educators Accompanying Young Children's Free Play at Emmi Pikler Nursery School",
-      "journal": "Frontiers in Psychology (PMC7394217)",
+      "journal": "Frontiers in Psychology, 11:1731",
       "evidenceType": "longitudinal",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394217/"
+      "url": "https://doi.org/10.3389/fpsyg.2020.01731",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394217/"
+    },
+    "ward_book": {
+      "id": "ward_book",
+      "short": "Ward (2000) BabyTalk Book",
+      "authors": "Sally Ward",
+      "year": 2000,
+      "title": "BabyTalk: Strengthen Your Child's Ability to Listen, Understand, and Communicate (0–4 years)",
+      "journal": "Century / Random House (ISBN 978-0712680981; Open Library ref)",
+      "evidenceType": "practice",
+      "url": "https://openlibrary.org/books/OL7317048M/BabyTalk"
+    },
+    "pikler_book": {
+      "id": "pikler_book",
+      "short": "Pikler (1940/1976) Book Ref",
+      "authors": "Emmi Pikler",
+      "year": 1940,
+      "title": "Peaceful Babies – Contented Mothers (Mit tud már a baba?)",
+      "journal": "Primary Book Reference (Excerpts: The Pikler Collection)",
+      "evidenceType": "practice",
+      "url": "https://thepiklercollection.weebly.com/development.html"
+    },
+    "gerber_book": {
+      "id": "gerber_book",
+      "short": "Gerber (1998/2003) RIE Book",
+      "authors": "Magda Gerber",
+      "year": 1998,
+      "title": "Dear Parent: Caring for Infants with Respect (1st ed. 1998 / 2nd ed. 2003)",
+      "journal": "Resources for Infant Educarers (RIE; ISBN 978-1892560063)",
+      "evidenceType": "practice",
+      "url": "https://rie.org/products/dear-parent/"
     },
     "montessori_book": {
       "id": "montessori_book",
@@ -228,7 +259,7 @@
     { "id": "play_steiner", "colorToken": "--lane-play" }
   ],
   "itemSchedule": [
-    { "id": "sci-0-3-ssc", "lane": "science", "start": 0, "end": 3, "sources": ["moore2016", "harvard_sr"] },
+    { "id": "sci-0-3-ssc", "lane": "science", "start": 0, "end": 3, "sources": ["moore2025", "harvard_sr"] },
     { "id": "sci-1-6-tummy", "lane": "science", "start": 0.5, "end": 6, "sources": ["hewitt2020"] },
     { "id": "sci-2-6-stillface", "lane": "science", "start": 2, "end": 6.5, "sources": ["harvard_sr", "mesman2009"] },
     { "id": "sci-6-12-speech", "lane": "science", "start": 6, "end": 12, "sources": ["kuhl2004", "ferjan2020"] },
@@ -243,16 +274,16 @@
     { "id": "mon-18-36-small", "lane": "montessori", "start": 18, "end": 36, "sources": ["montessori_book"] },
     { "id": "mon-36-72-sensory", "lane": "montessori", "start": 36, "end": 72, "sources": ["lillard2017", "lillard2025", "montessori_book"] },
 
-    { "id": "bt-0-4-quiet", "lane": "babytalk", "start": 0, "end": 4, "sources": ["ward1999", "ferjan2020"] },
-    { "id": "bt-4-9-focus", "lane": "babytalk", "start": 4, "end": 9, "sources": ["ward1999", "ferjan2020"] },
-    { "id": "bt-9-18-label", "lane": "babytalk", "start": 9, "end": 18, "sources": ["ward1999", "colonnesi2010"] },
-    { "id": "bt-18-36-expand", "lane": "babytalk", "start": 18, "end": 36, "sources": ["ward1999", "whitehurst1988"] },
+    { "id": "bt-0-4-quiet", "lane": "babytalk", "start": 0, "end": 4, "sources": ["ward_book"] },
+    { "id": "bt-4-9-focus", "lane": "babytalk", "start": 4, "end": 9, "sources": ["ward_book", "ferjan2020"] },
+    { "id": "bt-9-18-label", "lane": "babytalk", "start": 9, "end": 18, "sources": ["ward1999", "ward_book", "colonnesi2010"] },
+    { "id": "bt-18-36-expand", "lane": "babytalk", "start": 18, "end": 36, "sources": ["ward1999", "ward_book", "whitehurst1988"] },
     { "id": "bt-36-72-narrative", "lane": "babytalk", "start": 36, "end": 72, "sources": ["romeo2018", "whitehurst1988"] },
 
-    { "id": "pik-0-4-care", "lane": "pikler", "start": 0, "end": 4.5, "sources": ["sagastui2020"] },
-    { "id": "pik-4-15-freemove", "lane": "pikler", "start": 4, "end": 15, "sources": ["sagastui2020", "who2006"] },
-    { "id": "pik-12-36-uninterrupted", "lane": "pikler", "start": 12, "end": 36, "sources": ["sagastui2020"] },
-    { "id": "pik-36-72-autonomy", "lane": "pikler", "start": 36, "end": 72, "sources": ["sagastui2020", "yogman2018"] },
+    { "id": "pik-0-4-care", "lane": "pikler", "start": 0, "end": 4.5, "sources": ["pikler_book", "gerber_book"] },
+    { "id": "pik-4-15-freemove", "lane": "pikler", "start": 4, "end": 15, "sources": ["pikler_book", "who2006"] },
+    { "id": "pik-12-36-uninterrupted", "lane": "pikler", "start": 12, "end": 36, "sources": ["sagastui2020", "gerber_book"] },
+    { "id": "pik-36-72-autonomy", "lane": "pikler", "start": 36, "end": 72, "sources": ["gerber_book", "yogman2018"] },
 
     { "id": "ps-0-12-rhythm", "lane": "play_steiner", "start": 0, "end": 12, "sources": ["steiner_book", "yogman2018"] },
     { "id": "ps-12-36-openplay", "lane": "play_steiner", "start": 12, "end": 36, "sources": ["yogman2018", "steiner_book"] },

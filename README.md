@@ -52,10 +52,10 @@ Every citation is explicitly labeled by evidence type so readers can distinguish
 
 | Lane | Focus | Example Primary Sources |
 | :--- | :--- | :--- |
-| **Developmental Science** | Brain architecture, language, attachment, motor windows, executive function | Harvard CDC (Serve & Return), WHO (2006), Moore et al. (2016 Cochrane), Hewitt et al. (2020 *Pediatrics*), Kuhl (2004 *Nat Rev Neurosci*), Ferjan Ramírez et al. (2020 *PNAS*), Colonnesi et al. (2010), Whitehurst et al. (1988), Romeo et al. (2018), Diamond (2013) |
+| **Developmental Science** | Brain architecture, language, attachment, motor windows, executive function | Harvard CDC (Serve & Return), WHO (2006), Moore et al. (2025 Cochrane), Hewitt et al. (2020 *Pediatrics*), Kuhl (2004 *Nat Rev Neurosci*), Ferjan Ramírez et al. (2020 *PNAS*), Colonnesi et al. (2010), Whitehurst et al. (1988), Romeo et al. (2018), Diamond (2013) |
 | **Montessori** | Absorbent mind, sensitive periods, prepared environment, practical life | Montessori (*The Absorbent Mind*), Lillard et al. (2017 *Front Psychol*; 2025 *Front Dev Psychol*) |
-| **BabyTalk** | Quiet 1-on-1 time, following child's focus, responsive expansion | Ward (1999 *Int J Lang Commun Disord*), Ferjan Ramírez et al. (2020) |
-| **Pikler / RIE** | Respectful caregiving as dialogue, self-initiated free movement | Sagastui et al. (2020 *Front Psychol*), WHO (2006) |
+| **BabyTalk** | Quiet 1-on-1 time, following child's focus, responsive expansion (0–4y + preschool dialogue extension) | Ward (*BabyTalk*, 2000; 1999 *Int J Lang Commun Disord*), Ferjan Ramírez et al. (2020), Romeo et al. (2018) |
+| **Pikler / RIE** | Respectful caregiving as dialogue, self-initiated free movement (0–3y + preschool autonomy extension) | Pikler (*Peaceful Babies – Contented Mothers*), Gerber (*Dear Parent*), Sagastui et al. (2020 *Front Psychol*), WHO (2006) |
 | **Play-Based / Waldorf** | Daily rhythm, open-ended play, imaginative play, unhurried academics | Yogman et al. (2018/2025 AAP *Pediatrics*), Steiner (1907) |
 
 ## Copyright & Important Disclaimer
