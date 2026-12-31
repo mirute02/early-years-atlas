@@ -1,0 +1,581 @@
+{
+  "lang": "en",
+  "langName": "English",
+  "ui": {
+    "appTitle": "Early Years Atlas",
+    "appSubtitle": "0m–6y Child Development Science × Parenting Approaches Comparator",
+    "heroDesc": "Enter a birth date to compare Developmental Science (peer-reviewed papers), Montessori, BabyTalk, Pikler/RIE, and Play-based / Waldorf perspectives side-by-side — with daily phrases and primary citations.",
+    "dobLabel": "Birth date",
+    "dobPlaceholder": "Select birth date",
+    "resetToday": "Today",
+    "clearDob": "Clear",
+    "viewingAge": "Viewing stage",
+    "sliderHint": "Drag the slider or tap a preset to explore 0m to 6y anytime",
+    "quickJump": "Quick jump",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeNight": "Night feed",
+    "navNow": "Right Now",
+    "navTimeline": "Timeline",
+    "navCompare": "Compare",
+    "navSources": "Papers",
+    "bookmarksBtn": "Saved",
+    "privacyBadge": "Local-only · Zero tracking",
+    "wipeDataBtn": "Erase local data",
+    "wipeConfirm": "Erase the saved birth date and all bookmarks stored on this device?",
+    "wipedToast": "All local data on this device has been erased.",
+    "zoomLabel": "Range",
+    "zoom0_12": "0–12m detail",
+    "zoom0_36": "0–3y (0–36m)",
+    "zoom0_72": "Full 0–6y",
+    "whoToggle": "Overlay WHO gross motor normal windows (variation guide)",
+    "whoLaneTitle": "WHO Motor Ranges",
+    "whoLaneSub": "Normal variation",
+    "laneFilterLabel": "Lanes",
+    "axisHeader": "Approach / Science",
+    "timelineHint": "Tap any bar for phrases, environment tips, and primary citations (outlined = matches current age)",
+    "outOfRangeMsg": "The selected age is outside the currently zoomed range.",
+    "autoZoomBtn": "Zoom to current age",
+    "activeCount": "{n} active now",
+    "sourcesCount": "{n} ref",
+    "readMore": "Why now, ideas & papers →",
+    "quickPhraseLabel": "Try saying today",
+    "whyNowTitle": "Why this matters now",
+    "actionsTitle": "Practical ideas & environment",
+    "phrasesTitle": "Everyday phrases you can use",
+    "sourcesTitle": "Primary citations & papers",
+    "caveatLabel": "Nuance / Limitations",
+    "openPrimary": "Open PubMed / DOI / Source ↗",
+    "openFullText": "Open Free Full Text (PMC/PDF) ↗",
+    "close": "Close",
+    "saveBookmark": "☆ Save to notes",
+    "savedBookmark": "★ Remove from notes",
+    "bookmarksTitle": "★ Saved Notes (Stored only on this device)",
+    "bookmarksEmpty": "No saved items yet. Tap ☆ on any card or detail sheet to bookmark ideas you want to try.",
+    "remove": "Remove",
+    "synthesisBadge": "Cross-Approach View",
+    "consensusTitle": "Where approaches agree (Consensus)",
+    "divergenceTitle": "Where approaches differ (You get to choose)",
+    "seeAllCards": "View all active cards →",
+    "seeTimeline": "View full timeline chart →",
+    "sourcesLibTitle": "Citations & Open Papers Library",
+    "sourcesLibDesc": "All peer-reviewed papers and primary pedagogy texts referenced in this app. Summaries are written in our own words with direct links to primary sources.",
+    "searchPlaceholder": "Search title, author, topic...",
+    "linkedCount": "Cited in {n} items",
+    "noMatch": "No matching entries found.",
+    "badgeActiveNow": "Active at this age",
+    "badgeReference": "Adjacent stage reference",
+    "disclaimerTitle": "Individual Variation, Medical Disclaimer & Privacy",
+    "disclaimerText": "Healthy development spans wide normal ranges (e.g., WHO found independent walking occurs anywhere from 8 to 18 months). This tool is for educational reference—not medical diagnosis or developmental screening. For premature infants, use corrected age and consult your pediatrician with any concerns. Your birth date and bookmarks stay strictly in your browser (localStorage) and are never sent to any server.",
+    "dobFuture": "Due date ({dob}) in {days} days — previewing from 0 months",
+    "dobToday": "Calculated from {dob} (Day {days})",
+    "dobPreview": "Birth date {dob} (Day {days}) — previewing another age",
+    "filterAllLanes": "All approaches"
+  },
+  "evidenceLabels": {
+    "all": "All",
+    "meta": "Meta-analysis / Systematic Review",
+    "rct": "RCT / Controlled Intervention",
+    "longitudinal": "Longitudinal / Neuroimaging / Obs.",
+    "review": "Academic Review",
+    "guideline": "Clinical Guideline / Synthesis",
+    "practice": "Pedagogy Primary Text"
+  },
+  "whoLabels": {
+    "sit": "Sitting without support",
+    "stand_assist": "Standing with assistance",
+    "crawl": "Hands-and-knees crawling (~4% skip)",
+    "walk_assist": "Walking with assistance",
+    "stand_alone": "Standing alone",
+    "walk_alone": "Walking alone"
+  },
+  "lanes": {
+    "science": {
+      "name": "Developmental Science",
+      "shortName": "Science",
+      "tag": "Peer-reviewed"
+    },
+    "montessori": {
+      "name": "Montessori",
+      "shortName": "Montessori",
+      "tag": "Sensitive periods"
+    },
+    "babytalk": {
+      "name": "BabyTalk (Responsive Talk)",
+      "shortName": "BabyTalk",
+      "tag": "Quiet 1-on-1 talk"
+    },
+    "pikler": {
+      "name": "Pikler / RIE",
+      "shortName": "Pikler / RIE",
+      "tag": "Free movement"
+    },
+    "play_steiner": {
+      "name": "Play-Based / Waldorf",
+      "shortName": "Play / Waldorf",
+      "tag": "Rhythm & play"
+    }
+  },
+  "presets": [
+    { "m": 0, "label": "0m" },
+    { "m": 2, "label": "2m" },
+    { "m": 4, "label": "4m" },
+    { "m": 7, "label": "7m" },
+    { "m": 10, "label": "10m" },
+    { "m": 15, "label": "15m" },
+    { "m": 21, "label": "21m" },
+    { "m": 30, "label": "2.5y" },
+    { "m": 42, "label": "3.5y" },
+    { "m": 60, "label": "5y" }
+  ],
+  "sources": {
+    "moore2016": {
+      "summary": "Cochrane review of 38 trials showing early skin-to-skin contact supports breastfeeding initiation, infant temperature and cardiorespiratory stability, and reduced crying.",
+      "caveat": "Most trials tested immediate post-birth contact; ongoing daily contact later in infancy relies mostly on observational studies."
+    },
+    "harvard_sr": {
+      "summary": "Synthesizes developmental neuroscience showing that responsive 'serve and return' exchanges between infant cues and warm adult responses build foundational brain architecture.",
+      "caveat": "Perfection is neither possible nor required—consistent, good-enough responsive interaction over time matters most."
+    },
+    "mesman2009": {
+      "summary": "Meta-analysis of the Still-Face Paradigm demonstrating that even 2–6-month-olds show clear gaze aversion and distress when a caregiver suddenly becomes unresponsive, confirming early drive for emotional reciprocity.",
+      "caveat": "Primarily short lab observations; repair (re-engaging warmly afterward) is also a normal and healthy part of interaction."
+    },
+    "kuhl2004": {
+      "summary": "Reviews how infants transition from universal phonetic perception to native-language specialization around 6–12 months, emphasizing that live human interaction—not passive video/audio—drives phonetic learning.",
+      "caveat": "Highlights the role of social interaction in early speech processing rather than promoting rigid early drills."
+    },
+    "hewitt2020": {
+      "summary": "Systematic review of 16 studies (4,237 infants across 8 countries) finding awake, supervised tummy time positively associated with gross motor skills, rolling/crawling, and lower brachycephaly risk.",
+      "caveat": "Mostly observational designs with limited RCTs. Always place infants on their backs to sleep (safe sleep guidelines)."
+    },
+    "dewolff1997": {
+      "summary": "Meta-analysis of 66 studies showing caregiver sensitivity (noticing and responding appropriately to infant signals) significantly predicts secure attachment at age 1 (r = .24).",
+      "caveat": "Sensitivity is an important contributor but not the sole determinant—temperament and family support context also matter."
+    },
+    "who2006": {
+      "summary": "Multi-country longitudinal study (816 healthy children across 5 nations) establishing wide normal achievement windows for six gross motor milestones; ~4.3% of healthy children skipped hands-and-knees crawling.",
+      "caveat": "Normal windows are broad (walking alone spans 8.2 to 17.6 months); being later than average is frequently completely typical."
+    },
+    "ferjan2020": {
+      "summary": "Randomized controlled trial showing parent coaching at 6, 10, and 14 months increased 'parentese' (higher-pitched, slower, clear speech) and conversational turns, significantly boosting 18-month vocabulary.",
+      "caveat": "Parentese uses real words and grammar with warm intonation—not nonsense baby talk."
+    },
+    "mundy2007": {
+      "summary": "Longitudinal study of 95 infants (9–18m) showing 12-month gaze/point following (RJA) and 18-month spontaneous sharing of attention (IJA) significantly predict 24-month language outcomes.",
+      "caveat": "Joint attention grows naturally out of shared enjoyment, not forced eye-contact drills."
+    },
+    "colonnesi2010": {
+      "summary": "Meta-analysis confirming a robust association between infant pointing (especially declarative 'look at that!' pointing) and later vocabulary and two-word combinations.",
+      "caveat": "Onset of pointing varies widely across typical development (roughly 9–14 months)."
+    },
+    "ward1999": {
+      "summary": "Clinical intervention study (n=122, mean age 10.6m) behind the BabyTalk approach: 30 minutes/day of quiet, child-led responsive talk was linked to markedly lower language delay rates at age 3 compared to controls.",
+      "caveat": "A single trial that drew methodological commentary (PMID:10884911); however, its core principles (quiet space, child-led responsive talk) align closely with modern language research."
+    },
+    "whitehurst1988": {
+      "summary": "Landmark RCT showing 'Dialogic Reading'—asking open-ended questions and expanding on a toddler's remarks during picture-book reading—substantially accelerated expressive language.",
+      "caveat": "Keep reading playful and conversational; avoid turning storytime into a quiz."
+    },
+    "romeo2018": {
+      "summary": "Home audio + fMRI study (ages 4–6) demonstrating that back-and-forth conversational turns—above sheer word count or SES—predicted stronger Broca's area activation and verbal skills.",
+      "caveat": "Relatively small fMRI sample (n=36), though subsequent studies reinforce the importance of conversational turns."
+    },
+    "diamond2013": {
+      "summary": "Comprehensive review of Executive Functions (inhibitory control, working memory, cognitive flexibility), detailing rapid growth from ages 3–5 and the supportive roles of play, movement, and warm relationships.",
+      "caveat": "Chronic stress, poor sleep, and social isolation impair executive functioning."
+    },
+    "yogman2018": {
+      "summary": "American Academy of Pediatrics clinical report (reaffirmed 2025) showing play builds brain architecture, executive function, and stress resilience—and noting that over-instructing how a toy works reduces children's independent discovery.",
+      "caveat": "Advocates balanced 'playful learning' and responsive scaffolding rather than unengaged neglect."
+    },
+    "lillard2017": {
+      "summary": "Lottery-based 3-year longitudinal study of public Montessori preschools (ages 3–6) finding gains in academics, theory of mind, executive function, and mastery orientation, while narrowing income-based gaps.",
+      "caveat": "Evaluated high-fidelity Montessori preschool classrooms; standalone home Montessori for ages 0–3 has less RCT evidence."
+    },
+    "lillard2025": {
+      "summary": "Survey of 1,907 adults finding that Montessori attendance during ages 3–6 (especially completing the 3-year cycle) showed the strongest association with adult wellbeing and engagement.",
+      "caveat": "Retrospective correlational design; demonstrates association rather than definitive causation."
+    },
+    "sagastui2020": {
+      "summary": "Systematic behavioral observation at the Emmi Pikler Nursery School in Budapest mapping how educators use three calibrated, autonomy-supportive levels of minimal intervention during free play.",
+      "caveat": "Pikler pedagogy rests mainly on long-term institutional observations rather than family-setting RCTs."
+    },
+    "montessori_book": {
+      "summary": "Primary Montessori texts describing the 'Absorbent Mind' (0–6y), sensitive periods (movement, order, language, sensory refinement, letters/numbers), and the 'prepared environment'.",
+      "caveat": "Age windows for 'sensitive periods' are observational pedagogy models rather than strict neurobiological cutoffs."
+    },
+    "steiner_book": {
+      "summary": "Foundational Waldorf/Steiner text emphasizing predictable daily rhythms, natural materials, protecting young senses from overstimulation, and delaying abstract academics until around age 7.",
+      "caveat": "A philosophical and practical educational tradition; empirical testing covers individual elements (like play and rhythm) rather than the entire philosophy."
+    }
+  },
+  "items": {
+    "sci-0-3-ssc": {
+      "title": "Skin-to-Skin Contact & Physiological Co-Regulation",
+      "tagline": "Warm holding, scent, and heartbeat help stabilize newborn body and stress systems",
+      "whyNow": "Newborn brains rely on physical co-regulation from caregivers to stabilize heart rate, temperature, and stress responses. Vision is sharpest at 20–30 cm—roughly the distance to a caregiver's face during feeding.",
+      "actions": [
+        "Respond promptly to crying—you cannot 'spoil' a young infant; responsiveness builds security",
+        "Make unhurried eye contact at 20–30 cm during feeds and diaper changes",
+        "Enjoy brief daytime skin-to-skin holding when calm and comfortable"
+      ],
+      "phrases": ["\"You're warm and safe right here.\"", "\"You're hungry—milk is coming right now.\""]
+    },
+    "sci-1-6-tummy": {
+      "title": "Supervised Awake Tummy Time",
+      "tagline": "Short awake tummy sessions build neck/core strength and rolling readiness",
+      "whyNow": "While back-sleeping is essential for sleep safety, systematic review evidence links supervised awake tummy time to gross motor progress (head control, rolling, crawling) and lower risk of flat head spots.",
+      "actions": [
+        "Start with 1–2 minutes on a parent's chest in the newborn weeks and gradually build up",
+        "Get down to eye level or place a high-contrast cloth nearby to make it engaging",
+        "Always place baby on their back on a firm, clear surface for sleep"
+      ],
+      "phrases": ["\"Look at you lifting your head—you can see me over here!\""]
+    },
+    "sci-2-6-stillface": {
+      "title": "Serve & Return & Social Smiling",
+      "tagline": "Back-and-forth smiles and coos wire early social brain circuits",
+      "whyNow": "Around 2 months, social smiles and cooing emerge. Still-Face Paradigm meta-analyses show infants already expect warm emotional reciprocity—every smile and echoed coo strengthens neural connections.",
+      "actions": [
+        "Echo baby's 'ooo' and 'aaa' sounds, then pause 3–5 seconds to invite a turn",
+        "Put the phone down during brief check-ins so your face responds when eyes meet",
+        "When baby looks away, treat it as a healthy 'I need a breather' signal"
+      ],
+      "phrases": ["\"Ooo-aaa! Are you telling me a story?\"", "\"Hi there—what a big smile!\""]
+    },
+    "sci-6-12-speech": {
+      "title": "Phonetic Tuning & Parentese",
+      "tagline": "Live human interaction with warm, clear intonation unlocks language learning",
+      "whyNow": "Between 6 and 12 months, infants tune into their native language's sound patterns (Kuhl, 2004). Passive screens do not trigger this learning well—live 'parentese' (warm pitch, slower pace, real words) boosts conversational turns and later vocabulary.",
+      "actions": [
+        "Use real words in a warm, melodic, slightly slower voice rather than clipped adult speed",
+        "Respond to babbling ('ba-ba', 'ma-ma') as if taking turns in a real chat",
+        "Prioritize 5 minutes of face-to-face banter over background audio or videos"
+      ],
+      "phrases": ["\"Whoa, the red ball rolled all the way over there!\"", "\"Ba-ba-ba? Yes, you have lots to say!\""]
+    },
+    "sci-6-18-attachment": {
+      "title": "Secure Base & Stranger Caution",
+      "tagline": "Knowing they can return to you fuels brave exploration",
+      "whyNow": "Around 7–9 months, clear attachment to key caregivers forms alongside stranger wariness and separation protests. Meta-analyses show warm sensitivity to signals supports secure attachment—a safe base from which curiosity flourishes.",
+      "actions": [
+        "See clinginess and stranger wariness as healthy signs that baby knows who matters",
+        "Say a brief goodbye instead of sneaking away ('I'm going to the kitchen and coming right back')",
+        "Offer a quick cuddle 'recharge' whenever needed, then let them explore again"
+      ],
+      "phrases": ["\"That startled you—I'm right here, you're safe.\"", "\"Go explore! I'll stay right here watching.\""]
+    },
+    "sci-9-18-joint": {
+      "title": "Joint Attention & Pointing",
+      "tagline": "Sharing focus on the same object strongly predicts 2-year vocabulary",
+      "whyNow": "From 9 to 18 months, following a gaze and pointing to share interest ('look!') surge. Meta-analysis (Colonnesi et al., 2010) and longitudinal research (Mundy et al., 2007) show joint attention and pointing robustly predict later language.",
+      "actions": [
+        "Always look where your child points and immediately name what they noticed",
+        "Point out interesting sights yourself ('Look, a dog!') to practice shared attention",
+        "Celebrate declarative 'Look at that!' moments, not just 'Give me that' requests"
+      ],
+      "phrases": ["\"Yes! That's a big yellow bus driving by!\"", "\"You spotted a little bird up in the tree!\""]
+    },
+    "sci-18-36-dialogic": {
+      "title": "Dialogic Book Reading & Vocabulary Burst",
+      "tagline": "Shift picture books from 'reading at' to 'chatting together'",
+      "whyNow": "Vocabulary explodes from 18 to 36 months. Whitehurst et al. (1988) showed in an RCT that Dialogic Reading—asking open prompts and expanding on a toddler's response—markedly accelerates expressive language.",
+      "actions": [
+        "You don't have to read every printed word—talk about the pictures your child points to",
+        "Expand 1-word comments by adding 1–2 words ('Truck!' → 'Yes, a big blue truck!')",
+        "Welcome rereading the same favorite book—repetition cements words and story structure"
+      ],
+      "phrases": ["\"What do you think the bear is going to do next?\"", "\"Yes, the blue truck is going super fast!\""]
+    },
+    "sci-36-72-ef": {
+      "title": "Executive Functions & Conversational Turns",
+      "tagline": "Self-regulation grows rapidly; back-and-forth chats light up language brain regions",
+      "whyNow": "Ages 3–6 bring rapid growth in executive functions: waiting, holding rules in mind, and flexible thinking (Diamond, 2013). Meanwhile, fMRI research (Romeo et al., 2018) found conversational turn-taking predicts language-area brain activation more strongly than raw word count.",
+      "actions": [
+        "Ask 'Why?' and 'What do you think?' to keep multi-turn conversations flowing",
+        "Play freeze dance, Simon Says, simple card games, and pretend play to build self-control",
+        "Treat mistakes as problem-solving puzzles ('What could we try differently next time?')"
+      ],
+      "phrases": ["\"That's an interesting idea—what made you think of that?\"", "\"Five minutes until cleanup: blocks or books first?\""]
+    },
+    "mon-0-5-visual": {
+      "title": "Visual Exploration & Movement Mat",
+      "tagline": "Protect early focus with simple mobiles and an uncluttered floor mat",
+      "whyNow": "Montessori describes 0–3 years as the 'Unconscious Absorbent Mind.' Starting with high-contrast black-and-white mobiles and progressing to colors, paired with a firm floor mat and low mirror, invites unhurried visual tracking and reaching.",
+      "actions": [
+        "Hang a slow, air-moving mobile 25–30 cm above chest height (black/white, then colors)",
+        "Use a firm floor mat with a shatterproof low mirror so baby observes their own movement",
+        "Pause before interrupting when baby is deeply absorbed looking at something"
+      ],
+      "phrases": ["(Once eye contact returns) \"You were watching that so closely.\""]
+    },
+    "mon-5-12-grasp": {
+      "title": "Hand-Eye Coordination (Grasp, Transfer, Drop)",
+      "tagline": "'The hand is the instrument of intelligence' — offer a few purposeful objects",
+      "whyNow": "As sitting and scooting free both hands, infants rapidly refine grasping, transferring, dropping, and pincer grip. Montessori recommends rotating just 3–4 simple items on a low shelf so the child can choose independently.",
+      "actions": [
+        "Display 3–4 objects spaced neatly on a low shelf rather than a crowded toy bin",
+        "Offer single-skill materials like an object permanence box or chunky ring stacker",
+        "Include safe natural textures (wood, fabric, silicone) to explore with hands and mouth"
+      ],
+      "phrases": ["\"Plop—it fell right in! Want to try again?\""]
+    },
+    "mon-12-30-order": {
+      "title": "Sensitive Period for Order & Practical Life",
+      "tagline": "Predictable places calm toddlers and unlock 'I do it myself!'",
+      "whyNow": "Between 1 and 2.5 years, toddlers often crave consistent routines and spots for belongings (Sensitive Period for Order). At the same time, they eagerly want to pour, wipe, dress, and participate in real daily life.",
+      "actions": [
+        "Create low, consistent spots for shoes, cup, and a small towel within child reach",
+        "Demonstrate tasks slowly with minimal talking so your hands are easy to imitate",
+        "Keep a tiny cloth handy—spills become a calm wiping activity rather than a scolding"
+      ],
+      "phrases": ["\"You want to do it yourself. Watch my hands first... now your turn.\"", "\"Oops, it spilled. Here's our cloth—let's wipe it together.\""]
+    },
+    "mon-18-36-small": {
+      "title": "Sensitive Period for Tiny Objects & Rich Vocabulary",
+      "tagline": "Fascination with ants and pebbles pairs with naming real-world things accurately",
+      "whyNow": "Toddlers become captivated by tiny details—crumbs, leaves, pebbles, ants. Montessori encourages slowing down for this keen observation and offering precise, real vocabulary ('dandelion', 'ladybug') rather than only generic labels.",
+      "actions": [
+        "Build 5 extra minutes into walks so stopping to inspect pebbles or ants isn't rushed",
+        "Use realistic photo books or cards to share accurate names of animals and objects",
+        "Offer safe fine-motor tasks like peeling stickers, clothespins, or large bead stringing"
+      ],
+      "phrases": ["\"You found a tiny ant! Look how fast its little legs move.\""]
+    },
+    "mon-36-72-sensory": {
+      "title": "Sensory Refinement & Tactile Letters/Numbers (3–6y Cycle)",
+      "tagline": "Hands-on discovery aligns with executive function and long-term wellbeing",
+      "whyNow": "In ages 3–6, children refine sensory comparisons and often show natural curiosity for letters and quantities through touch (sandpaper letters, counting beads). Lillard et al. (2017, 2025) link high-fidelity 3–6 Montessori attendance with academic, executive function, and wellbeing gains.",
+      "actions": [
+        "Follow curiosity with concrete materials (counters, kitchen measuring, letter tracing) instead of forced drills",
+        "Invite children into real cooking (measuring, slicing soft foods, setting the table)",
+        "Notice effort and concentration rather than praising only finished results"
+      ],
+      "phrases": ["\"You stayed with that all the way through. Which part was your favorite?\""]
+    },
+    "bt-0-4-quiet": {
+      "title": "Quiet Space & Warm Vocal Connection",
+      "tagline": "Short screen-free, noise-free moments help newborns tune into human speech",
+      "whyNow": "Sally Ward's BabyTalk approach emphasizes turning off background TV/audio for a brief quiet window each day from birth, narrating sensations and facial expressions gently so infants distinguish human voice from background noise.",
+      "actions": [
+        "Carve out 15–30 minutes a day with TV/videos off for calm 1-on-1 interaction",
+        "Narrate what baby feels or looks at right now in short, gentle phrases",
+        "Smile and reply warmly whenever baby makes a sound—no pressure to 'perform'"
+      ],
+      "phrases": ["\"Fresh dry diaper—that feels so much better!\"", "\"Look at the bright sunlight by the window.\""]
+    },
+    "bt-4-9-focus": {
+      "title": "Follow Baby's Focus (Narrate What They See)",
+      "tagline": "Join what baby is already looking at instead of redirecting attention",
+      "whyNow": "As curiosity expands to toys and surroundings at 4–9 months, labeling the exact object baby is already holding or watching makes mapping words to meaning far easier than trying to pull their gaze elsewhere.",
+      "actions": [
+        "If baby shakes a rattle, narrate that moment ('Shake, shake—it's noisy!')",
+        "Keep a brief daily quiet 'talk time' led entirely by your baby's gaze",
+        "Use short sentences, clear intonation, and unhurried pauses"
+      ],
+      "phrases": ["\"That spoon is smooth and shiny. Tap, tap—hear that sound?\""]
+    },
+    "bt-9-18-label": {
+      "title": "Label Cues & Model Naturally (Don't Correct)",
+      "tagline": "Treat every gesture and sound as meaningful communication",
+      "whyNow": "Central to Ward's (1999) intervention (starting around 10m): treating babbling, pointing, and gestures as real messages—and responding with natural, clear target words—supports both comprehension and expressive confidence.",
+      "actions": [
+        "Respond to early approximations ('ba!' for ball) with natural modeling ('Yes, ball!'), never criticism",
+        "Avoid rapid-fire quizzing ('What's this? Say dog!'); comment and share instead",
+        "Pause before the punchline of familiar songs to invite a look or sound"
+      ],
+      "phrases": ["\"Shoes! You want to put your shoes on and go outside.\""]
+    },
+    "bt-18-36-expand": {
+      "title": "Add-One-Word Expansion & Simple Choices",
+      "tagline": "Echo your toddler's message and gently add 1–2 words",
+      "whyNow": "As toddlers move from single words to phrases, acknowledging their meaning and modeling a slightly fuller sentence ('recasting/expansion') builds grammar and vocabulary organically.",
+      "actions": [
+        "Child: 'Doggy sleep!' → Parent: 'Yes, the brown doggy is sleeping on the rug.'",
+        "Offer simple two-option choices ('Apple or banana?') to invite confident answers",
+        "Wait a full 5 seconds after speaking so your child has time to formulate words"
+      ],
+      "phrases": ["\"Yes, the kitty is taking a cozy nap on the pillow.\""]
+    },
+    "bt-36-72-narrative": {
+      "title": "Storytelling the Day & Naming Emotions",
+      "tagline": "Building narratives about past, future, and feelings strengthens thought",
+      "whyNow": "Ages 3–6 bring rapid growth in 'decontextualized language'—talking about things beyond the here-and-now. Recounting the day in sequence and putting feelings into words supports reasoning and emotional regulation.",
+      "actions": [
+        "Chat at dinner or bedtime about one funny or surprising moment from the day",
+        "Once calm after tears, help name the feeling ('You felt frustrated when the tower fell')",
+        "Listen all the way through without finishing their sentences too quickly"
+      ],
+      "phrases": ["\"First we went to the park—what happened right after that?\"", "\"It's frustrating when it topples over. Want to try again?\""]
+    },
+    "pik-0-4-care": {
+      "title": "Caregiving as Dialogue & Freedom on the Back",
+      "tagline": "Tell baby before lifting or changing—turn routine care into respectful partnership",
+      "whyNow": "Pediatrician Emmi Pikler and Magda Gerber (RIE) emphasize announcing care steps ('I'm going to pick you up') and moving unhurriedly from day one, fostering body trust. On a firm floor mat, babies move freely on their backs without restrictive containers.",
+      "actions": [
+        "Make eye contact and announce 'I'm going to pick you up now' a beat before lifting",
+        "Slow down diaper changes and dressing to invite baby's tiny participations",
+        "Limit extended time in bouncers/seats so arms and legs move freely on a flat mat"
+      ],
+      "phrases": ["\"I'm going to take your pants off now—let's slide out your right foot.\"", "\"Wait just a moment, I'll wash my hands and come right back.\""]
+    },
+    "pik-4-15-freemove": {
+      "title": "Self-Initiated Motor Development (No Propping)",
+      "tagline": "Trusting baby to reach sitting and standing independently builds fluid balance",
+      "whyNow": "Pikler's signature principle is not placing infants into postures they cannot yet enter themselves (such as propped sitting or walking by the hands), allowing rolling → crawling → sitting → standing to unfold organically. (Always follow medical advice if motor therapy is indicated.)",
+      "actions": [
+        "Avoid propping baby upright with pillows or walkers before they sit independently",
+        "Create a safe, open floor zone where baby can roll, pivot, and problem-solve freely",
+        "Note: This differs from active Tummy Time guidelines—choose what feels right with your pediatrician"
+      ],
+      "phrases": ["\"You rolled all the way over and reached it yourself!\"", "\"You're working hard on that—I'm right here watching.\""]
+    },
+    "pik-12-36-uninterrupted": {
+      "title": "Uninterrupted Free Play & Calibrated Support",
+      "tagline": "Observe calmly before stepping in—trust the child's own concentration",
+      "whyNow": "Systematic observation at Budapest's Emmi Pikler Nursery (Sagastui et al., 2020) shows educators support autonomy by calibrating minimal, three-level interventions rather than constantly directing or entertaining play.",
+      "actions": [
+        "Sit nearby quietly instead of constantly shaking toys to entertain",
+        "Pause a few seconds during mild frustration so your child can try solving it first",
+        "Set calm, clear safety limits without shaming ('Blocks stay low; balls are for throwing')"
+      ],
+      "phrases": ["\"You're really focused on lining up those cups.\"", "\"That's tricky to reach. I wonder how you could get it.\""]
+    },
+    "pik-36-72-autonomy": {
+      "title": "Autonomy & Sportscasting Over Praise",
+      "tagline": "Describe what you notice rather than relying on constant 'Good job!'",
+      "whyNow": "In ages 3–6, RIE/Pikler approaches nurture intrinsic motivation by reflecting specific observations ('You alternated red and blue beads!') rather than steering children with adult approval.",
+      "actions": [
+        "Replace automatic 'Good job!' with specific observations of effort or choices",
+        "During minor peer conflicts, narrate both sides calmly and give space to negotiate"
+      ],
+      "phrases": ["\"You rebuilt that tall tower three times until it balanced. You look proud!\""]
+    },
+    "ps-0-12-rhythm": {
+      "title": "Protected Senses, Gentle Rhythm & Natural Materials",
+      "tagline": "Calm daily rhythms and peek-a-boo beat flashing battery-powered toys",
+      "whyNow": "Waldorf/Steiner pedagogy protects early senses from harsh screens and loud electronics, favoring predictable daily rhythms and natural textures. AAP's Power of Play report (Yogman et al., 2018) similarly emphasizes simple relational play over high-tech toys.",
+      "actions": [
+        "Favor silk/cotton cloths, wooden rattles, lullabies, and peek-a-boo over loud flashing toys",
+        "Keep a gentle, predictable daily flow (morning light, walk, nap, bath, story)",
+        "Protect screen-free space around infants"
+      ],
+      "phrases": ["\"Peek-a... BOO! There's that giggle!\"", "\"Feel the warm sunshine and cool breeze outside.\""]
+    },
+    "ps-12-36-openplay": {
+      "title": "Open-Ended Play Materials",
+      "tagline": "Less adult instruction leaves more room for child-led scientific discovery",
+      "whyNow": "AAP's clinical report (Yogman et al., 2018) notes that when adults explicitly teach 'how a toy works,' young children explore fewer alternative possibilities. Open-ended materials (blocks, scarves, cups, sand, water) turn toddlers into creative experimenters.",
+      "actions": [
+        "Offer open-ended items—blocks, scarves, nesting bowls, water, cardboard boxes",
+        "Celebrate unconventional uses rather than correcting ('A pot as a hat—creative!')",
+        "Make room for messy outdoor sensory play with leaves, dirt, and puddles"
+      ],
+      "phrases": ["\"Whoa, that scarf turned into a cozy tent (or superhero cape)!\""]
+    },
+    "ps-36-72-pretend": {
+      "title": "Imaginative Play & Unhurried Academics",
+      "tagline": "Pretend play is a powerhouse for executive function, empathy, and creativity",
+      "whyNow": "Ages 3–6 are the golden era of symbolic/pretend play. AAP (Yogman et al., 2018) stresses that playful learning—not didactic worksheets—builds executive function and resilience. Waldorf pedagogy likewise protects rhythm, movement, and imagination before formal academics around age 7.",
+      "actions": [
+        "Join pretend play occasionally in a supporting role (customer, patient, passenger)",
+        "Protect generous daily free-play and outdoor time without rushing early worksheets",
+        "Enjoy both picture books and oral storytelling to spark mental imagery"
+      ],
+      "phrases": ["\"Welcome! What's on the menu at your café today?\"", "\"What do you think the dragon did next?\""]
+    }
+  },
+  "stageSynthesis": [
+    {
+      "start": 0, "end": 4,
+      "stageLabel": "0–3 Months (Newborn to Early Head Control)",
+      "consensus": [
+        "Warm, prompt responsiveness to cries and gaze—building trust and physiological calm—is universally endorsed across every approach.",
+        "Minimizing harsh screens/noise and centering human voice, touch, and eye contact."
+      ],
+      "divergences": [
+        {
+          "topic": "Should caregivers initiate awake Tummy Time?",
+          "left": "Developmental Science / WHO & AAP: Recommends short, supervised awake tummy time early on to support gross motor development and head shape.",
+          "right": "Pikler / RIE: Keeps babies on their backs on a firm mat until they roll over independently, avoiding adult-placed prone positioning."
+        },
+        {
+          "topic": "Visual environment vs. quiet vocal focus",
+          "left": "Montessori: Curates high-contrast mobiles and low mirrors to support early visual focus.",
+          "right": "BabyTalk: Prioritizes simple, noise-free 1-on-1 vocal moments over specialized gear."
+        }
+      ]
+    },
+    {
+      "start": 4, "end": 12,
+      "stageLabel": "4–11 Months (Rolling, Sitting, Babbling & Joint Attention)",
+      "consensus": [
+        "Live, back-and-forth interaction (Serve & Return) tuned to what the baby is attending to right now.",
+        "Real human faces and voices—not passive screen exposure—drive early communication and attachment."
+      ],
+      "divergences": [
+        {
+          "topic": "Supporting vs. waiting on motor postures",
+          "left": "Montessori / General Pediatrics: Uses encouraging floor setups and Tummy Time to invite reaching and mobility.",
+          "right": "Pikler / RIE: Avoids propping babies into sitting or standing until they get into those positions completely on their own."
+        },
+        {
+          "topic": "When should adults narrate?",
+          "left": "BabyTalk: Actively narrates what baby is looking at to build conversational turns.",
+          "right": "Montessori / Pikler: Stays quiet during moments of deep solo concentration so adults don't break focus."
+        }
+      ]
+    },
+    {
+      "start": 12, "end": 24,
+      "stageLabel": "1 Year (12–23 Months: Walking, Pointing, First Words & Order)",
+      "consensus": [
+        "Warmly answering pointing and joint attention, paired with safe spaces for independent exploration.",
+        "Modeling natural words instead of correcting or shaming early pronunciation."
+      ],
+      "divergences": [
+        {
+          "topic": "Demonstrating 'how it works' vs. open discovery",
+          "left": "Montessori: Slowly demonstrates practical life skills and purposeful materials so toddlers can master them.",
+          "right": "Play-Based (AAP) / Pikler: Limits direct demonstration so children invent multiple uses and explore freely."
+        }
+      ]
+    },
+    {
+      "start": 24, "end": 36,
+      "stageLabel": "2 Years (24–35 Months: Language Explosion & Autonomy)",
+      "consensus": [
+        "Viewing strong preferences and 'No!' phases as healthy autonomy—validating feelings while offering manageable choices.",
+        "Dialogic book reading and conversational expansion build vocabulary and comprehension."
+      ],
+      "divergences": [
+        {
+          "topic": "Real-world grounding vs. early fantasy",
+          "left": "Montessori: Emphasizes concrete reality (real kitchen tasks, realistic picture books) as a foundation before age 3–4.",
+          "right": "Waldorf / Play-Based: Warmly encourages imaginative pretend play and storytelling right away."
+        }
+      ]
+    },
+    {
+      "start": 36, "end": 73,
+      "stageLabel": "3–6 Years (Preschool: Executive Function, Play, Letters & Numbers)",
+      "consensus": [
+        "Active engagement, rich conversation, and child-driven exploration—not passive rote drills—build executive function.",
+        "Supporting effort, curiosity, and warm relationships over perfection or pressure."
+      ],
+      "divergences": [
+        {
+          "topic": "When to introduce letters and numbers",
+          "left": "Montessori: Introduces tactile letters and concrete math materials around ages 3–5 as sensitive periods arise.",
+          "right": "Waldorf / Steiner: Protects play, rhythm, and movement—deliberately waiting on formal reading/math until around age 7."
+        },
+        {
+          "topic": "Structured 'work' vs. free pretend play",
+          "left": "Montessori: Centers deep focus with self-chosen, purposefully sequenced materials.",
+          "right": "Play-Based (AAP): Places social pretend play, rule games, and open creative exploration at the heart of learning."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mirute02.github.io/early-years-atlas/sitemap.xml

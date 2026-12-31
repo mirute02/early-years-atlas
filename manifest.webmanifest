@@ -1,0 +1,31 @@
+{
+  "name": "Early Years Atlas / 育ちの横断マップ (0m–6y)",
+  "short_name": "育ちマップ",
+  "description": "0歳0ヶ月〜6歳の発達科学（公開論文）× モンテッソーリ・語りかけ育児・ピクレ/RIE・遊び中心を横断比較できるプライバシー重視の無料ガイド。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7f4",
+  "theme_color": "#1f6f5b",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

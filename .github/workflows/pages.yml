@@ -1,0 +1,66 @@
+name: Validate & Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JSON schema, citations & JS syntax
+        run: |
+          node -e "
+            const fs = require('fs');
+            const s = JSON.parse(fs.readFileSync('data/sources.json', 'utf8'));
+            for (const [sid, src] of Object.entries(s.sources)) {
+              if (!src.url || !src.url.startsWith('https://')) {
+                throw new Error('Non-HTTPS source URL: ' + sid);
+              }
+            }
+            for (const lang of ['ja', 'en']) {
+              const d = JSON.parse(fs.readFileSync('data/i18n/' + lang + '.json', 'utf8'));
+              for (const item of s.itemSchedule) {
+                if (!d.items[item.id]) throw new Error('Missing item ' + item.id + ' in ' + lang);
+                for (const sid of item.sources) {
+                  if (!s.sources[sid]) throw new Error('Unknown source ' + sid + ' in item ' + item.id);
+                }
+              }
+              for (const sid of Object.keys(s.sources)) {
+                if (!d.sources[sid]) throw new Error('Missing source summary ' + sid + ' in ' + lang);
+              }
+              for (const w of s.whoWindows) {
+                if (!d.whoLabels[w.id]) throw new Error('Missing WHO label ' + w.id + ' in ' + lang);
+              }
+            }
+            new Function(fs.readFileSync('js/app.js', 'utf8'));
+            console.log('VALIDATION_PASSED');
+          "
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

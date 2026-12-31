@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-31",
+  "sources": {
+    "moore2016": {
+      "id": "moore2016",
+      "short": "Moore et al. (2016) Cochrane Review",
+      "authors": "Moore ER, Bergman N, Anderson GC, Medley N",
+      "year": 2016,
+      "title": "Early skin-to-skin contact for mothers and their healthy newborn infants",
+      "journal": "Cochrane Database of Systematic Reviews",
+      "evidenceType": "meta",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27885658/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6464366/"
+    },
+    "harvard_sr": {
+      "id": "harvard_sr",
+      "short": "Harvard Center on the Developing Child (WP1)",
+      "authors": "National Scientific Council on the Developing Child (Harvard University)",
+      "year": 2004,
+      "title": "Young Children Develop in an Environment of Relationships (Working Paper 1) & Serve and Return",
+      "journal": "Center on the Developing Child at Harvard University",
+      "evidenceType": "guideline",
+      "url": "https://developingchild.harvard.edu/key-concept/serve-and-return/",
+      "openAccessUrl": "https://developingchild.harvard.edu/resources/working-paper/wp1/"
+    },
+    "mesman2009": {
+      "id": "mesman2009",
+      "short": "Mesman et al. (2009) Dev Rev",
+      "authors": "Mesman J, van IJzendoorn MH, Bakermans-Kranenburg MJ",
+      "year": 2009,
+      "title": "The many faces of the Still-Face Paradigm: A review and meta-analysis",
+      "journal": "Developmental Review, 29(2), 120-162",
+      "evidenceType": "meta",
+      "url": "https://doi.org/10.1016/j.dr.2009.02.001"
+    },
+    "kuhl2004": {
+      "id": "kuhl2004",
+      "short": "Kuhl (2004) Nat Rev Neurosci",
+      "authors": "Kuhl PK",
+      "year": 2004,
+      "title": "Early language acquisition: cracking the speech code",
+      "journal": "Nature Reviews Neuroscience, 5(11), 831-843",
+      "evidenceType": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15496861/"
+    },
+    "hewitt2020": {
+      "id": "hewitt2020",
+      "short": "Hewitt et al. (2020) Pediatrics",
+      "authors": "Hewitt L, Kerr E, Stanley RM, Okely AD",
+      "year": 2020,
+      "title": "Tummy Time and Infant Health Outcomes: A Systematic Review",
+      "journal": "Pediatrics, 145(6), e20192168",
+      "evidenceType": "meta",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32371428/"
+    },
+    "dewolff1997": {
+      "id": "dewolff1997",
+      "short": "De Wolff & van IJzendoorn (1997) Child Dev",
+      "authors": "De Wolff MS, van IJzendoorn MH",
+      "year": 1997,
+      "title": "Sensitivity and Attachment: A Meta-Analysis on Parental Antecedents of Infant Attachment",
+      "journal": "Child Development, 68(4), 571-591",
+      "evidenceType": "meta",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9306636/"
+    },
+    "who2006": {
+      "id": "who2006",
+      "short": "WHO Motor Development Study (2006)",
+      "authors": "WHO Multicentre Growth Reference Study Group",
+      "year": 2006,
+      "title": "WHO Motor Development Study: windows of achievement for six gross motor development milestones",
+      "journal": "Acta Paediatrica Suppl, 450, 86-95",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16817682/",
+      "openAccessUrl": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/motor-development-milestones/who-motor-development-study-windows-of-achievement-for-six-gross-motor-development-milestones.pdf"
+    },
+    "ferjan2020": {
+      "id": "ferjan2020",
+      "short": "Ferjan Ramirez et al. (2020) PNAS",
+      "authors": "Ferjan Ramirez N, Lytle SR, Kuhl PK",
+      "year": 2020,
+      "title": "Parent coaching increases conversational turns and advances infant language development",
+      "journal": "PNAS, 117(7), 3484-3491",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32015127/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035517/"
+    },
+    "mundy2007": {
+      "id": "mundy2007",
+      "short": "Mundy et al. (2007) Child Dev",
+      "authors": "Mundy P, Block J, Delgado C, Pomares Y, Van Hecke AV, Parlade MV",
+      "year": 2007,
+      "title": "Individual differences and the development of joint attention in infancy",
+      "journal": "Child Development, 78(3), 938-954",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17517014/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2654237/"
+    },
+    "colonnesi2010": {
+      "id": "colonnesi2010",
+      "short": "Colonnesi et al. (2010) Dev Rev",
+      "authors": "Colonnesi C, Stams GJJM, Koster I, Noom MJ",
+      "year": 2010,
+      "title": "The relation between pointing and language development: A meta-analysis",
+      "journal": "Developmental Review, 30(4), 352-366",
+      "evidenceType": "meta",
+      "url": "https://www.semanticscholar.org/paper/The-relation-between-pointing-and-language-A-Colonnesi-Stams/24e35bf2416fac586e86012e38cd987a787d995b"
+    },
+    "ward1999": {
+      "id": "ward1999",
+      "short": "Ward (1999) Int J Lang Commun Disord",
+      "authors": "Ward S",
+      "year": 1999,
+      "title": "An investigation into the effectiveness of an early intervention method for delayed language development in young children",
+      "journal": "International Journal of Language & Communication Disorders, 34(3), 243-264",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10884901/"
+    },
+    "whitehurst1988": {
+      "id": "whitehurst1988",
+      "short": "Whitehurst et al. (1988) Dev Psychol",
+      "authors": "Whitehurst GJ, Falco FL, Lonigan CJ, Fischel JE, DeBaryshe BD, Valdez-Menchaca MC, Caulfield M",
+      "year": 1988,
+      "title": "Accelerating language development through picture book reading",
+      "journal": "Developmental Psychology, 24(4), 552-559",
+      "evidenceType": "rct",
+      "url": "https://doi.org/10.1037/0012-1649.24.4.552",
+      "openAccessUrl": "https://eric.ed.gov/?id=EJ375345"
+    },
+    "romeo2018": {
+      "id": "romeo2018",
+      "short": "Romeo et al. (2018) Psychol Sci",
+      "authors": "Romeo RR, Leonard JA, Robinson ST, West MR, Mackey AP, Rowe ML, Gabrieli JDE",
+      "year": 2018,
+      "title": "Beyond the 30-Million-Word Gap: Children's Conversational Exposure Is Associated With Language-Related Brain Function",
+      "journal": "Psychological Science, 29(5), 700-710",
+      "evidenceType": "longitudinal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29442613/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324/"
+    },
+    "diamond2013": {
+      "id": "diamond2013",
+      "short": "Diamond (2013) Annu Rev Psychol",
+      "authors": "Diamond A",
+      "year": 2013,
+      "title": "Executive Functions",
+      "journal": "Annual Review of Psychology, 64, 135-168",
+      "evidenceType": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23020641/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084861/"
+    },
+    "yogman2018": {
+      "id": "yogman2018",
+      "short": "Yogman et al. (2018/2025) AAP Pediatrics",
+      "authors": "Yogman M, Garner A, Hutchinson J, Hirsh-Pasek K, Golinkoff RM (American Academy of Pediatrics)",
+      "year": 2018,
+      "title": "The Power of Play: A Pediatric Role in Enhancing Development in Young Children",
+      "journal": "Pediatrics, 142(3), e20182058 (Reaffirmed Jan 2025)",
+      "evidenceType": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30126932/"
+    },
+    "lillard2017": {
+      "id": "lillard2017",
+      "short": "Lillard et al. (2017) Front Psychol",
+      "authors": "Lillard AS, Heise MJ, Richey EM, Tong X, Hart A, Bray PM",
+      "year": 2017,
+      "title": "Montessori Preschool Elevates and Equalizes Child Outcomes: A Longitudinal Study",
+      "journal": "Frontiers in Psychology, 8:1783",
+      "evidenceType": "rct",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29163248/",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5670361/"
+    },
+    "lillard2025": {
+      "id": "lillard2025",
+      "short": "Lillard et al. (2025) Front Dev Psychol",
+      "authors": "Lillard AS et al.",
+      "year": 2025,
+      "title": "Perfect timing: sensitive periods for Montessori education and long-term wellbeing",
+      "journal": "Frontiers in Developmental Psychology, 3:1546451",
+      "evidenceType": "longitudinal",
+      "url": "https://www.frontiersin.org/journals/developmental-psychology/articles/10.3389/fdpys.2025.1546451/full"
+    },
+    "sagastui2020": {
+      "id": "sagastui2020",
+      "short": "Sagastui et al. (2020) Front Psychol",
+      "authors": "Sagastui J, Herran E, Anguera MT",
+      "year": 2020,
+      "title": "A Systematic Observation of Early Childhood Educators Accompanying Young Children's Free Play at Emmi Pikler Nursery School",
+      "journal": "Frontiers in Psychology (PMC7394217)",
+      "evidenceType": "longitudinal",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7394217/"
+    },
+    "montessori_book": {
+      "id": "montessori_book",
+      "short": "Montessori (1936/1949) Primary Text",
+      "authors": "Maria Montessori",
+      "year": 1949,
+      "title": "The Absorbent Mind (1949) / The Secret of Childhood (1936)",
+      "journal": "Montessori Pedagogy Primary Text",
+      "evidenceType": "practice",
+      "url": "https://en.wikipedia.org/wiki/The_Absorbent_Mind"
+    },
+    "steiner_book": {
+      "id": "steiner_book",
+      "short": "Steiner (1907) Primary Text",
+      "authors": "Rudolf Steiner",
+      "year": 1907,
+      "title": "The Education of the Child in the Light of Anthroposophy",
+      "journal": "Waldorf / Steiner Pedagogy Primary Text",
+      "evidenceType": "practice",
+      "url": "https://en.wikipedia.org/wiki/Waldorf_education"
+    }
+  },
+  "whoWindows": [
+    { "id": "sit", "start": 3.8, "end": 9.2 },
+    { "id": "stand_assist", "start": 4.8, "end": 11.4 },
+    { "id": "crawl", "start": 5.2, "end": 13.5 },
+    { "id": "walk_assist", "start": 5.9, "end": 13.7 },
+    { "id": "stand_alone", "start": 6.9, "end": 16.9 },
+    { "id": "walk_alone", "start": 8.2, "end": 17.6 }
+  ],
+  "lanes": [
+    { "id": "science", "colorToken": "--lane-science" },
+    { "id": "montessori", "colorToken": "--lane-montessori" },
+    { "id": "babytalk", "colorToken": "--lane-babytalk" },
+    { "id": "pikler", "colorToken": "--lane-pikler" },
+    { "id": "play_steiner", "colorToken": "--lane-play" }
+  ],
+  "itemSchedule": [
+    { "id": "sci-0-3-ssc", "lane": "science", "start": 0, "end": 3, "sources": ["moore2016", "harvard_sr"] },
+    { "id": "sci-1-6-tummy", "lane": "science", "start": 0.5, "end": 6, "sources": ["hewitt2020"] },
+    { "id": "sci-2-6-stillface", "lane": "science", "start": 2, "end": 6.5, "sources": ["harvard_sr", "mesman2009"] },
+    { "id": "sci-6-12-speech", "lane": "science", "start": 6, "end": 12, "sources": ["kuhl2004", "ferjan2020"] },
+    { "id": "sci-6-18-attachment", "lane": "science", "start": 6, "end": 18, "sources": ["dewolff1997", "harvard_sr"] },
+    { "id": "sci-9-18-joint", "lane": "science", "start": 9, "end": 18, "sources": ["mundy2007", "colonnesi2010"] },
+    { "id": "sci-18-36-dialogic", "lane": "science", "start": 18, "end": 36, "sources": ["whitehurst1988", "ferjan2020"] },
+    { "id": "sci-36-72-ef", "lane": "science", "start": 36, "end": 72, "sources": ["diamond2013", "romeo2018"] },
+
+    { "id": "mon-0-5-visual", "lane": "montessori", "start": 0, "end": 5, "sources": ["montessori_book"] },
+    { "id": "mon-5-12-grasp", "lane": "montessori", "start": 5, "end": 12, "sources": ["montessori_book"] },
+    { "id": "mon-12-30-order", "lane": "montessori", "start": 12, "end": 30, "sources": ["montessori_book"] },
+    { "id": "mon-18-36-small", "lane": "montessori", "start": 18, "end": 36, "sources": ["montessori_book"] },
+    { "id": "mon-36-72-sensory", "lane": "montessori", "start": 36, "end": 72, "sources": ["lillard2017", "lillard2025", "montessori_book"] },
+
+    { "id": "bt-0-4-quiet", "lane": "babytalk", "start": 0, "end": 4, "sources": ["ward1999", "ferjan2020"] },
+    { "id": "bt-4-9-focus", "lane": "babytalk", "start": 4, "end": 9, "sources": ["ward1999", "ferjan2020"] },
+    { "id": "bt-9-18-label", "lane": "babytalk", "start": 9, "end": 18, "sources": ["ward1999", "colonnesi2010"] },
+    { "id": "bt-18-36-expand", "lane": "babytalk", "start": 18, "end": 36, "sources": ["ward1999", "whitehurst1988"] },
+    { "id": "bt-36-72-narrative", "lane": "babytalk", "start": 36, "end": 72, "sources": ["romeo2018", "whitehurst1988"] },
+
+    { "id": "pik-0-4-care", "lane": "pikler", "start": 0, "end": 4.5, "sources": ["sagastui2020"] },
+    { "id": "pik-4-15-freemove", "lane": "pikler", "start": 4, "end": 15, "sources": ["sagastui2020", "who2006"] },
+    { "id": "pik-12-36-uninterrupted", "lane": "pikler", "start": 12, "end": 36, "sources": ["sagastui2020"] },
+    { "id": "pik-36-72-autonomy", "lane": "pikler", "start": 36, "end": 72, "sources": ["sagastui2020", "yogman2018"] },
+
+    { "id": "ps-0-12-rhythm", "lane": "play_steiner", "start": 0, "end": 12, "sources": ["steiner_book", "yogman2018"] },
+    { "id": "ps-12-36-openplay", "lane": "play_steiner", "start": 12, "end": 36, "sources": ["yogman2018", "steiner_book"] },
+    { "id": "ps-36-72-pretend", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["yogman2018", "diamond2013", "steiner_book"] }
+  ]
+}
