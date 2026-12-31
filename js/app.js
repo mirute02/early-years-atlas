@@ -12,7 +12,8 @@
     dob: 'eya_dob_v1',
     bookmarks: 'eya_bookmarks_v1',
     theme: 'eya_theme_v1',
-    lang: 'eya_lang_v1'
+    lang: 'eya_lang_v1',
+    detail: 'eya_detail_v1'
   };
 
   const basePath = (document.documentElement.dataset.basePath || '.').replace(/\/$/, '');
@@ -27,6 +28,7 @@
     dobExactMonths: null,
     dobDays: null,
     zoom: '0-12',
+    detail: 'full', // 'simple' hides detail-only topics and the long sections
     enabledLanes: new Set(),
     nowLaneFilter: 'all',
     evidenceFilter: 'all',
@@ -217,11 +219,21 @@
     safeSet(STORAGE_KEYS.lang, lang);
   }
 
-  function getItems() {
-    return state.shared.itemSchedule.map((sched) => ({
-      ...sched,
-      ...state.dict.items[sched.id]
-    }));
+  // In the simple version, topics flagged detailOnly are left out unless
+  // includeAll is set (bookmarks and direct opens still need to find them).
+  function getItems(includeAll) {
+    return state.shared.itemSchedule
+      .filter((sched) => includeAll || state.detail === 'full' || !sched.detailOnly)
+      .map((sched) => ({
+        ...sched,
+        ...state.dict.items[sched.id]
+      }));
+  }
+
+  function setDetail(mode) {
+    state.detail = mode === 'simple' ? 'simple' : 'full';
+    safeSet(STORAGE_KEYS.detail, state.detail);
+    renderAll();
   }
 
   function isItemActiveAt(item, m) {
@@ -282,10 +294,15 @@
     document.querySelectorAll('[data-nav-label="sources"]').forEach((el) => { el.textContent = isEn ? 'Papers' : '出典・論文'; });
 
     document.getElementById('zoomLabel').textContent = t('zoomLabel');
+    document.querySelectorAll('[data-detail-label]').forEach((el) => { el.textContent = t('detailLabel'); });
+    document.querySelectorAll('[data-detail-group]').forEach((el) => { el.setAttribute('aria-label', t('detailLabel')); });
+    document.querySelectorAll('[data-detail-pick]').forEach((btn) => {
+      btn.textContent = t(btn.dataset.detailPick === 'simple' ? 'detailSimple' : 'detailFull');
+    });
     document.querySelector('[data-zoom="0-12"]').textContent = t('zoom0_12');
     document.querySelector('[data-zoom="0-36"]').textContent = t('zoom0_36');
     document.querySelector('[data-zoom="0-72"]').textContent = t('zoom0_72');
-    document.getElementById('timelineHint').textContent = t('timelineHint');
+    document.getElementById('timelineHint').textContent = (state.detail === 'simple' ? t('detailSimpleNote') + ' ' : '') + t('timelineHint');
 
     document.getElementById('sourcesLibTitle').textContent = t('sourcesLibTitle');
     document.getElementById('sourcesLibDesc').textContent = t('sourcesLibDesc');
@@ -338,6 +355,9 @@
 
     document.querySelectorAll('[data-zoom]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.zoom === state.zoom ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-detail-pick]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.detailPick === state.detail ? 'true' : 'false');
     });
     document.querySelectorAll('[data-view-btn]').forEach((btn) => {
       btn.setAttribute('aria-selected', btn.dataset.viewBtn === state.view ? 'true' : 'false');
@@ -437,22 +457,39 @@
   // --- VIEW 2: VISUAL CHARTS GALLERY (Radar + Matrix + WHO + Timeline) ---
   function getZoomRange() {
     if (state.zoom === '0-12') return { min: 0, max: 12, ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
-    if (state.zoom === '0-36') return { min: 0, max: 36, ticks: [0, 3, 6, 9, 12, 15, 18, 24, 30, 36] };
-    return { min: 0, max: 72, ticks: [0, 6, 12, 18, 24, 36, 48, 60, 72] };
+    // The wider views stretch the first year, where topics are densest:
+    // `stops` maps an age in months to a fraction of the axis width.
+    if (state.zoom === '0-36') {
+      return { min: 0, max: 36, ticks: [0, 2, 4, 6, 8, 10, 12, 18, 24, 30, 36], stops: [[0, 0], [12, 0.5], [36, 1]] };
+    }
+    return { min: 0, max: 72, ticks: [0, 3, 6, 9, 12, 18, 24, 36, 48, 60, 72], stops: [[0, 0], [12, 0.36], [36, 0.66], [72, 1]] };
   }
 
-  // Bars are drawn at least 8% of the visible range wide and clipped to it,
+  // Position of an age on the axis, in percent (piecewise linear over stops).
+  function makeAxisScale(min, max, stops) {
+    const pts = stops || [[min, 0], [max, 1]];
+    return (m) => {
+      const v = Math.min(max, Math.max(min, m));
+      for (let i = 1; i < pts.length; i += 1) {
+        const [m0, f0] = pts[i - 1];
+        const [m1, f1] = pts[i];
+        if (v <= m1) return (f0 + ((v - m0) / (m1 - m0)) * (f1 - f0)) * 100;
+      }
+      return 100;
+    };
+  }
+
+  // Bars are drawn at least 8% of the axis wide and clipped to the view,
   // so pack by the drawn extent, not the raw age range, to avoid overlaps.
-  function packTracks(list, min, max) {
-    const minSpan = (max - min) * 0.08;
-    const drawnStart = (it) => Math.max(it.start, min);
-    const drawnEnd = (it) => Math.max(Math.min(it.end, max), drawnStart(it) + minSpan);
+  function packTracks(list, pct) {
+    const drawnStart = (it) => pct(it.start);
+    const drawnEnd = (it) => Math.max(pct(it.end), pct(it.start) + 8);
     const sorted = [...list].sort((a, b) => a.start - b.start || b.end - a.end);
     const tracks = [];
     sorted.forEach((item) => {
       let placed = false;
       for (const tr of tracks) {
-        if (drawnEnd(tr[tr.length - 1]) <= drawnStart(item) + 0.1) {
+        if (drawnEnd(tr[tr.length - 1]) <= drawnStart(item) + 0.05) {
           tr.push(item);
           placed = true;
           break;
@@ -541,9 +578,8 @@
       });
     });
 
-    const { min, max, ticks } = getZoomRange();
-    const span = max - min;
-    const pct = (m) => ((Math.min(max, Math.max(min, m)) - min) / span) * 100;
+    const { min, max, ticks, stops } = getZoomRange();
+    const pct = makeAxisScale(min, max, stops);
     const nowInView = state.months >= min && state.months <= max;
     const nowPct = pct(state.months);
     const nowPinClass = nowPct < 8 ? 'pin-left' : (nowPct > 92 ? 'pin-right' : '');
@@ -575,7 +611,7 @@
       if (!state.enabledLanes.has(laneBase.id)) return;
       const meta = getLaneMeta(laneBase.id);
       const laneItems = allItems.filter((it) => it.lane === laneBase.id && it.end >= min && it.start <= max);
-      const tracks = packTracks(laneItems, min, max);
+      const tracks = packTracks(laneItems, pct);
       const h = Math.max(1, tracks.length) * 42 + 10;
 
       html += `
@@ -751,7 +787,7 @@
 
   // --- MODALS (Illustrated Detail Guide + Bookmarks) ---
   function openItemModal(itemId) {
-    const item = getItems().find((i) => i.id === itemId);
+    const item = getItems(true).find((i) => i.id === itemId);
     if (!item) return;
     state.modalItemId = itemId;
     const lane = getLaneMeta(item.lane);
@@ -788,6 +824,15 @@
       `;
     }).join('');
 
+    // Simple version: the first three things to try plus any safety notes
+    // (lines starting with ※), and no long sections.
+    const simple = state.detail === 'simple';
+    const safetyNotes = item.actions.filter((a) => a.startsWith('※') || /^(Safety|Note)\b/.test(a));
+    const shownActions = simple
+      ? [...item.actions.filter((a) => !safetyNotes.includes(a)).slice(0, 3), ...safetyNotes]
+      : item.actions;
+    const shownPhrases = simple ? (item.phrases || []).slice(0, 2) : (item.phrases || []);
+
     document.getElementById('modalBody').innerHTML = `
       <div class="modal-illus">${getIllustration(item.id, lane.colorToken)}</div>
 
@@ -799,7 +844,7 @@
       <div class="modal-section">
         <div class="modal-section-title">${escapeHtml(t('actionsTitle'))}</div>
         <ol class="steps-list">
-          ${item.actions.map((a, idx) => `
+          ${shownActions.map((a, idx) => `
             <li class="step-row">
               <span class="step-num">${idx + 1}</span>
               <span>${escapeHtml(a)}</span>
@@ -808,14 +853,18 @@
         </ol>
       </div>
 
-      ${item.phrases && item.phrases.length ? `
+      ${shownPhrases.length ? `
         <div class="phrase-callout" style="border-left-color: var(${lane.colorToken});">
           <span class="phrase-label">${escapeHtml(t('phrasesTitle'))}</span>
-          ${item.phrases.map((p) => `<span class="phrase-text">${escapeHtml(p)}</span>`).join('')}
+          ${shownPhrases.map((p) => `<span class="phrase-text">${escapeHtml(p)}</span>`).join('')}
         </div>
       ` : ''}
 
-      ${item.deeper && item.deeper.length ? `
+      ${simple ? `
+        <button type="button" class="ctrl-btn detail-more-btn" data-detail-more>${escapeHtml(t('detailMore', { n: item.actions.length }))}</button>
+      ` : ''}
+
+      ${!simple && item.deeper && item.deeper.length ? `
         <div class="modal-section">
           <div class="modal-section-title">${escapeHtml(t('deeperTitle'))}</div>
           <ul class="detail-list">
@@ -824,7 +873,7 @@
         </div>
       ` : ''}
 
-      ${item.watch && item.watch.length ? `
+      ${!simple && item.watch && item.watch.length ? `
         <div class="modal-section">
           <div class="modal-section-title">${escapeHtml(t('watchTitle'))}</div>
           <ul class="detail-list detail-list--watch">
@@ -838,6 +887,14 @@
         ${sourcesHtml}
       </div>
     `;
+
+    const moreBtn = document.querySelector('#modalBody [data-detail-more]');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        setDetail('full');
+        openItemModal(itemId);
+      });
+    }
 
     updateModalBookmarkBtn();
     document.getElementById('detailModal').classList.remove('hidden');
@@ -863,7 +920,7 @@
 
   function openBookmarksModal() {
     const listEl = document.getElementById('bookmarksList');
-    const items = getItems().filter((it) => state.bookmarks.has(it.id));
+    const items = getItems(true).filter((it) => state.bookmarks.has(it.id));
     if (items.length === 0) {
       listEl.innerHTML = `<p style="color:var(--fg-muted); text-align:center; padding:16px 0;">${escapeHtml(t('bookmarksEmpty'))}</p>`;
     } else {
@@ -971,6 +1028,10 @@
       });
     });
 
+    document.querySelectorAll('[data-detail-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => setDetail(btn.dataset.detailPick));
+    });
+
     document.getElementById('sourceSearchInput').addEventListener('input', (e) => {
       state.sourceQuery = e.target.value;
       renderSourcesView();
@@ -1023,6 +1084,7 @@
   }
 
   async function init() {
+    if (safeGet(STORAGE_KEYS.detail) === 'simple') state.detail = 'simple';
     applyTheme(detectInitialTheme(), false);
 
     try {

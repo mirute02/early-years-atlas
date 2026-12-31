@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://mirute02.github.io/early-years-atlas/assets/og-image.png" />
 
-  <link rel="stylesheet" href="../css/style.css?v=15" />
+  <link rel="stylesheet" href="../css/style.css?v=16" />
 
   <script type="application/ld+json">
   {
@@ -104,6 +104,11 @@
         <button id="themeNightBtn" type="button" class="theme-btn" data-theme-pick="night" aria-pressed="false">夜間授乳</button>
       </div>
 
+      <div class="theme-group" role="group" data-detail-group>
+        <button type="button" class="theme-btn" data-detail-pick="simple" aria-pressed="false">簡易版</button>
+        <button type="button" class="theme-btn" data-detail-pick="full" aria-pressed="true">詳細版</button>
+      </div>
+
       <button id="langToggleBtn" type="button" class="ctrl-btn" style="width:100%;">Switch to English</button>
     </div>
 
@@ -130,6 +135,11 @@
               <button type="button" class="ctrl-btn" data-zoom="0-12" aria-pressed="true">0歳詳細 (0〜12m)</button>
               <button type="button" class="ctrl-btn" data-zoom="0-36" aria-pressed="false">0〜3歳</button>
               <button type="button" class="ctrl-btn" data-zoom="0-72" aria-pressed="false">0〜6歳 全体</button>
+            </div>
+            <div class="zoom-group">
+              <span data-detail-label style="font-size:0.84rem; color:var(--fg-muted); font-weight:700;">内容</span>
+              <button type="button" class="ctrl-btn" data-detail-pick="simple" aria-pressed="false">簡易版</button>
+              <button type="button" class="ctrl-btn" data-detail-pick="full" aria-pressed="true">詳細版</button>
             </div>
           </div>
           <div id="timelineLanePills" class="pills-row no-scrollbar"></div>
@@ -253,8 +263,8 @@
     </div>
   </noscript>
 
-  <script src="../js/illustrations.js?v=15" defer></script>
-  <script src="../js/charts.js?v=15" defer></script>
-  <script src="../js/app.js?v=15" defer></script>
+  <script src="../js/illustrations.js?v=16" defer></script>
+  <script src="../js/charts.js?v=16" defer></script>
+  <script src="../js/app.js?v=16" defer></script>
 </body>
 </html>
