@@ -441,13 +441,18 @@
     return { min: 0, max: 72, ticks: [0, 6, 12, 18, 24, 36, 48, 60, 72] };
   }
 
-  function packTracks(list) {
+  // Bars are drawn at least 8% of the visible range wide and clipped to it,
+  // so pack by the drawn extent, not the raw age range, to avoid overlaps.
+  function packTracks(list, min, max) {
+    const minSpan = (max - min) * 0.08;
+    const drawnStart = (it) => Math.max(it.start, min);
+    const drawnEnd = (it) => Math.max(Math.min(it.end, max), drawnStart(it) + minSpan);
     const sorted = [...list].sort((a, b) => a.start - b.start || b.end - a.end);
     const tracks = [];
     sorted.forEach((item) => {
       let placed = false;
       for (const tr of tracks) {
-        if (tr[tr.length - 1].end <= item.start + 0.1) {
+        if (drawnEnd(tr[tr.length - 1]) <= drawnStart(item) + 0.1) {
           tr.push(item);
           placed = true;
           break;
@@ -570,7 +575,7 @@
       if (!state.enabledLanes.has(laneBase.id)) return;
       const meta = getLaneMeta(laneBase.id);
       const laneItems = allItems.filter((it) => it.lane === laneBase.id && it.end >= min && it.start <= max);
-      const tracks = packTracks(laneItems);
+      const tracks = packTracks(laneItems, min, max);
       const h = Math.max(1, tracks.length) * 42 + 10;
 
       html += `

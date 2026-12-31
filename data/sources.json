@@ -563,6 +563,38 @@
       "evidenceType": "rct",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19480226/",
       "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2675894"
+    },
+    "who_cf2023": {
+      "id": "who_cf2023",
+      "short": "WHO (2023) Complementary Feeding Guideline",
+      "authors": "World Health Organization",
+      "year": 2023,
+      "title": "WHO Guideline for complementary feeding of infants and young children 6–23 months of age",
+      "journal": "Geneva: World Health Organization (ISBN 978-92-4-008186-4)",
+      "evidenceType": "guideline",
+      "url": "https://www.who.int/publications/i/item/9789240081864",
+      "openAccessUrl": "https://www.ncbi.nlm.nih.gov/books/NBK596431/"
+    },
+    "dutoit2015": {
+      "id": "dutoit2015",
+      "short": "Du Toit et al. (2015) N Engl J Med",
+      "authors": "Du Toit G, Roberts G, Sayre PH, Bahnson HT, Radulovic S, et al.",
+      "year": 2015,
+      "title": "Randomized trial of peanut consumption in infants at risk for peanut allergy",
+      "journal": "New England Journal of Medicine, 372(9), 803–813",
+      "evidenceType": "rct",
+      "url": "https://doi.org/10.1056/NEJMoa1414850",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4416404/"
+    },
+    "warneken2006": {
+      "id": "warneken2006",
+      "short": "Warneken & Tomasello (2006) Science",
+      "authors": "Warneken F, Tomasello M",
+      "year": 2006,
+      "title": "Altruistic helping in human infants and young chimpanzees",
+      "journal": "Science, 311(5765), 1301–1303",
+      "evidenceType": "rct",
+      "url": "https://doi.org/10.1126/science.1121448"
     }
   },
   "whoWindows": [
@@ -589,26 +621,43 @@
     { "id": "sci-9-18-joint", "lane": "science", "start": 9, "end": 18, "sources": ["mundy2007", "colonnesi2010", "tomasello1986", "bergelson2012"] },
     { "id": "sci-18-36-dialogic", "lane": "science", "start": 18, "end": 36, "sources": ["whitehurst1988", "ferjan2020", "mol2008", "weisleder2013"] },
     { "id": "sci-36-72-ef", "lane": "science", "start": 36, "end": 72, "sources": ["diamond2013", "romeo2018", "harvard_ef_guide", "barker2014"] },
+    { "id": "sci-0-12-safesleep", "lane": "science", "start": 0, "end": 12, "sources": ["aap_sleep2022", "who2019"] },
+    { "id": "sci-5-12-solids", "lane": "science", "start": 5, "end": 12, "sources": ["who_cf2023", "dutoit2015"] },
+    { "id": "sci-18-48-emotion", "lane": "science", "start": 18, "end": 48, "sources": ["diamond2013", "salmon2016", "harvard_sr"] },
+    { "id": "sci-12-60-daily", "lane": "science", "start": 12, "end": 60, "sources": ["who2019", "aap_media2016", "mindell2009"] },
 
     { "id": "mon-0-5-visual", "lane": "montessori", "start": 0, "end": 5, "sources": ["montessori_book", "who2019", "aap_sleep2022"] },
     { "id": "mon-5-12-grasp", "lane": "montessori", "start": 5, "end": 12, "sources": ["montessori_book", "dauch2018"] },
     { "id": "mon-12-30-order", "lane": "montessori", "start": 12, "end": 30, "sources": ["montessori_book"] },
     { "id": "mon-18-36-small", "lane": "montessori", "start": 18, "end": 36, "sources": ["montessori_book", "rowe2012"] },
     { "id": "mon-36-72-sensory", "lane": "montessori", "start": 36, "end": 72, "sources": ["lillard2017", "lillard2025", "montessori_book", "lillard2006", "randolph2023"] },
+    { "id": "mon-12-36-effort", "lane": "montessori", "start": 12, "end": 36, "sources": ["montessori_book", "adolph2012", "who2019"] },
+    { "id": "mon-36-72-grace", "lane": "montessori", "start": 36, "end": 72, "sources": ["montessori_book", "lillard2017"] },
+    { "id": "mon-36-66-writing", "lane": "montessori", "start": 36, "end": 66, "sources": ["montessori_book", "lillard2017", "suggate2013"] },
+    { "id": "mon-48-72-math", "lane": "montessori", "start": 48, "end": 72, "sources": ["montessori_book", "lillard2006", "randolph2023"] },
 
     { "id": "bt-0-4-quiet", "lane": "babytalk", "start": 0, "end": 4, "sources": ["ward_book", "christakis2009", "aap_media2016"] },
     { "id": "bt-4-9-focus", "lane": "babytalk", "start": 4, "end": 9, "sources": ["ward_book", "ferjan2020", "bergelson2012", "tomasello1986", "sosa2016"] },
     { "id": "bt-9-18-label", "lane": "babytalk", "start": 9, "end": 18, "sources": ["ward1999", "ward_book", "colonnesi2010", "weisleder2013"] },
     { "id": "bt-18-36-expand", "lane": "babytalk", "start": 18, "end": 36, "sources": ["ward1999", "ward_book", "whitehurst1988", "rowe2012"] },
     { "id": "bt-36-72-narrative", "lane": "babytalk", "start": 36, "end": 72, "sources": ["romeo2018", "whitehurst1988", "rowe2012", "salmon2016"] },
+    { "id": "bt-12-36-comment", "lane": "babytalk", "start": 12, "end": 36, "sources": ["ward_book", "tomasello1986", "ward1999"] },
 
     { "id": "pik-0-4-care", "lane": "pikler", "start": 0, "end": 4.5, "sources": ["pikler_book", "gerber_book", "who2019", "aap_sleep2022"] },
     { "id": "pik-4-15-freemove", "lane": "pikler", "start": 4, "end": 15, "sources": ["pikler_book", "who2006", "adolph2012", "sims2018", "who2019"] },
     { "id": "pik-12-36-uninterrupted", "lane": "pikler", "start": 12, "end": 36, "sources": ["sagastui2020", "gerber_book", "schmidt2008", "dauch2018", "bonawitz2011"] },
     { "id": "pik-36-72-autonomy", "lane": "pikler", "start": 36, "end": 72, "sources": ["gerber_book", "yogman2018", "gunderson2013", "henderlong2002"] },
+    { "id": "pik-3-12-objects", "lane": "pikler", "start": 3, "end": 12, "sources": ["pikler_book", "gerber_book", "dauch2018"] },
+    { "id": "pik-12-48-limits", "lane": "pikler", "start": 12, "end": 48, "sources": ["gerber_book", "henderlong2002"] },
 
     { "id": "ps-0-12-rhythm", "lane": "play_steiner", "start": 0, "end": 12, "sources": ["steiner_book", "yogman2018", "mindell2009", "sosa2016", "who2019", "aap_media2016"] },
     { "id": "ps-12-36-openplay", "lane": "play_steiner", "start": 12, "end": 36, "sources": ["yogman2018", "steiner_book", "bonawitz2011", "dauch2018", "who2019"] },
-    { "id": "ps-36-72-pretend", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["yogman2018", "diamond2013", "steiner_book", "lillard2013", "barker2014", "suggate2013", "who2019"] }
+    { "id": "ps-36-72-pretend", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["yogman2018", "diamond2013", "steiner_book", "lillard2013", "barker2014", "suggate2013", "who2019"] },
+    { "id": "ps-12-72-outdoor", "lane": "play_steiner", "start": 12, "end": 72, "sources": ["yogman2018", "who2019"] },
+    { "id": "ps-18-72-helping", "lane": "play_steiner", "start": 18, "end": 72, "sources": ["steiner_book", "warneken2006"] },
+    { "id": "ps-36-72-story", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["steiner_book", "yogman2018", "salmon2016"] },
+    { "id": "ps-0-36-walkspeak", "lane": "play_steiner", "start": 0, "end": 36, "sources": ["steiner_book", "who2006"] },
+    { "id": "ps-36-72-arts", "lane": "play_steiner", "start": 36, "end": 72, "sources": ["steiner_book", "yogman2018"] },
+    { "id": "ps-60-72-readiness", "lane": "play_steiner", "start": 60, "end": 72, "sources": ["steiner_book", "suggate2013", "diamond2013"] }
   ]
 }
