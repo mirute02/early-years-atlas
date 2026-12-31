@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v16';
+const CACHE_NAME = 'early-years-atlas-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,10 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=16',
-  './js/illustrations.js?v=16',
-  './js/charts.js?v=16',
-  './js/app.js?v=16',
+  './css/style.css?v=17',
+  './js/illustrations.js?v=17',
+  './js/charts.js?v=17',
+  './js/app.js?v=17',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',
@@ -41,7 +41,24 @@ const ASSETS = [
   './assets/illustrations/pik-36-72-autonomy.webp',
   './assets/illustrations/ps-0-12-rhythm.webp',
   './assets/illustrations/ps-12-36-openplay.webp',
-  './assets/illustrations/ps-36-72-pretend.webp'
+  './assets/illustrations/ps-36-72-pretend.webp',
+  './assets/illustrations/sci-0-12-safesleep.webp',
+  './assets/illustrations/sci-5-12-solids.webp',
+  './assets/illustrations/sci-18-48-emotion.webp',
+  './assets/illustrations/sci-12-60-daily.webp',
+  './assets/illustrations/mon-12-36-effort.webp',
+  './assets/illustrations/mon-36-72-grace.webp',
+  './assets/illustrations/mon-36-66-writing.webp',
+  './assets/illustrations/mon-48-72-math.webp',
+  './assets/illustrations/bt-12-36-comment.webp',
+  './assets/illustrations/pik-3-12-objects.webp',
+  './assets/illustrations/pik-12-48-limits.webp',
+  './assets/illustrations/ps-0-36-walkspeak.webp',
+  './assets/illustrations/ps-12-72-outdoor.webp',
+  './assets/illustrations/ps-18-72-helping.webp',
+  './assets/illustrations/ps-36-72-story.webp',
+  './assets/illustrations/ps-36-72-arts.webp',
+  './assets/illustrations/ps-60-72-readiness.webp'
 ];
 
 // Every asset must be cached or the install fails: the browser then keeps the
