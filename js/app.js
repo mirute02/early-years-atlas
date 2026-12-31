@@ -21,7 +21,7 @@
   const state = {
     lang: 'ja',
     theme: 'light',
-    view: 'now',
+    view: 'charts',
     months: 0,
     dob: null,
     dobExactMonths: null,
@@ -263,6 +263,8 @@
     document.title = `${t('appTitle')} — ${t('appSubtitle')}`;
     document.getElementById('brandTitle').textContent = t('appTitle');
     document.getElementById('brandSub').textContent = t('appSubtitle');
+    document.getElementById('appendixTitle').textContent = isEn ? 'Appendix: reference charts' : '付録：参考チャート';
+    document.getElementById('appendixSub').textContent = isEn ? 'Supporting figures for reading the map.' : '横断マップを読むときの補助です。';
     document.getElementById('dobLabel').textContent = t('dobLabel');
     document.getElementById('resetToDobBtn').textContent = t('resetToday');
     document.getElementById('clearDobBtn').textContent = t('clearDob');
@@ -460,34 +462,54 @@
     const isEn = state.lang === 'en';
     const C = window.EarlyYearsCharts;
 
-    // 1. Radar + 2. Positioning Matrix
+    // Appendix 1: focus guide, 2: positioning map, 3: WHO gross motor windows
     document.getElementById('radarChartCard').innerHTML = `
       <div class="chart-card-head">
-        <h2 class="chart-card-title">${isEn ? 'Developmental Focus Balance' : 'いまの時期の「育ちバランス図」'}（${escapeHtml(formatAgeShort(state.months))}）</h2>
-        <p class="chart-card-sub">${isEn ? 'Illustrative visual balance of emerging areas at this age (wide individual variation applies).' : 'この時期にとくに育ちやすい領域のめやす図（個人差があります）。'}</p>
+        <h3 class="chart-card-title">${isEn ? 'What tends to grow at this age' : 'この時期に伸びやすいこと'}（${escapeHtml(formatAgeShort(state.months))}）</h3>
+        <p class="chart-card-sub">${isEn ? 'A rough three-step guide to five broad areas.' : '5つの領域を3段階のめやすで示しています。'}</p>
       </div>
-      ${C ? C.renderRadarChart(state.months, state.lang) : ''}
+      ${C ? C.renderFocusLevels(state.months, state.lang) : ''}
+      <p class="chart-note">${isEn ? 'An editorial guide based on the timing of the topics in this app — not measured data or an assessment. Children vary widely.' : '※ このアプリに載せたトピックの時期をもとにした編集上のめやすです。測定値や発達の評価ではなく、個人差も大きいものです。'}</p>
     `;
 
+    const matrixNotes = isEn ? [
+      ['science', 'Dev Science', 'not a school of thought: uses whatever research has tested'],
+      ['montessori', 'Montessori', 'a prepared environment and real tools so the child can do it alone'],
+      ['babytalk', 'BabyTalk', 'quiet one-to-one time, putting words to what the child attends to'],
+      ['pikler', 'Pikler / RIE', 'hands off: trust self-initiated movement and play, and watch'],
+      ['play_steiner', 'Play / Waldorf', 'daily rhythm, free play and the world of imagination']
+    ] : [
+      ['science', '発達科学', '特定の流派ではなく、研究で確かめられた関わりを取り入れる'],
+      ['montessori', 'モンテッソーリ', '整えた環境と本物の道具で「自分でできる」を支える'],
+      ['babytalk', '語りかけ育児', '静かな1対1の時間に、子どもの注目に合わせて言葉を添える'],
+      ['pikler', 'ピクレ / RIE', '手を出しすぎず、自発的な動きと遊びを見守る'],
+      ['play_steiner', '遊び・シュタイナー', '生活リズムと、自由な遊び・想像の世界を守る']
+    ];
     document.getElementById('matrixChartCard').innerHTML = `
       <div class="chart-card-head">
-        <h2 class="chart-card-title">${isEn ? 'Parenting Approaches Positioning Map' : '教育方針の「立ち位置マップ」'}</h2>
-        <p class="chart-card-sub">${isEn ? 'How each philosophy balances observation vs. setup, and real-life vs. free play.' : '「見守り ↔ 積極用意」「現実・生活 ↔ 遊び・想像」の2軸で見る違い。'}</p>
+        <h3 class="chart-card-title">${isEn ? 'How the approaches differ' : '方針ごとの立ち位置'}</h3>
+        <p class="chart-card-sub">${isEn ? 'Left–right: how much the adult steps in. Up–down: imagination and free play vs. real life and concrete things.' : '左右は「大人がどれだけ働きかけるか」、上下は「想像・自由な遊び」か「現実の生活・具体物」か。'}</p>
       </div>
       ${C ? C.renderPositioningMatrix(state.lang) : ''}
+      <ul class="matrix-notes">
+        ${matrixNotes.map(([id, name, note]) => `
+          <li><span class="dot" style="background: var(${getLaneMeta(id).colorToken});"></span><span><strong>${escapeHtml(name)}</strong>：${escapeHtml(note)}</span></li>
+        `).join('')}
+      </ul>
+      <p class="chart-note">${isEn ? 'A simplified editorial sketch to show tendencies; the positions are not measurements, and real practice overlaps. This figure does not change with the selected age.' : '※ 傾向をつかむための編集上の整理です。位置は測定したものではなく、実際の実践は重なり合います。この図は月齢を変えても変わりません。'}</p>
     `;
 
-    // 3. WHO Gross Motor Normal Range Bar Chart
     document.getElementById('whoChartCard').innerHTML = `
       <div class="chart-card-head">
-        <h2 class="chart-card-title">${isEn ? 'WHO Gross Motor Normal Windows (Individual Variation)' : 'WHO 粗大運動「個人差の正常幅」チャート'}</h2>
-        <p class="chart-card-sub">${isEn ? 'Healthy children reach milestones across wide spans (e.g., walking alone: 8.2–17.6m). Source: WHO (2006).' : '健康な子でもこんなに広い正常範囲があります（例：ひとり歩きは8.2〜17.6ヶ月）。出典: WHO (2006)'}</p>
+        <h3 class="chart-card-title">${isEn ? 'Gross motor milestones vary widely (WHO)' : '運動発達の個人差（WHO）'}</h3>
+        <p class="chart-card-sub">${isEn ? 'Each bar is the age span in which healthy children reached the milestone (1st–99th percentile). Anywhere inside a bar is typical; e.g. walking alone at 8.2–17.6 months.' : '帯は、健康な子どもがそれぞれの動きをできるようになった月齢の幅（1〜99パーセンタイル）です。帯の中ならどこでも標準的で、たとえばひとり歩きは8.2〜17.6ヶ月と幅があります。'}</p>
       </div>
       <div class="timeline-scroll" style="margin-top:0;">
         <div style="min-width: 440px;">
           ${C ? C.renderWhoRangeChart(state.shared.whoWindows, state.dict.whoLabels, state.months, state.lang) : ''}
         </div>
       </div>
+      <p class="chart-note">${isEn ? 'Source: WHO Motor Development Study (2006), 816 children in 5 countries. The red line is the age selected above. About 4% of children never crawled on hands and knees. For preterm babies use corrected age; ask your paediatrician about any concern.' : '※ 出典：WHO運動発達研究（2006、5カ国816人）。赤い線は上で選んでいる月齢です。約4%の子はハイハイをせずに歩きました。早産の場合は修正月齢で見て、心配なときは小児科医・保健師に相談してください。'}</p>
     `;
 
     // 4. Swimlane Timeline
@@ -785,6 +807,24 @@
         <div class="phrase-callout" style="border-left-color: var(${lane.colorToken});">
           <span class="phrase-label">${escapeHtml(t('phrasesTitle'))}</span>
           ${item.phrases.map((p) => `<span class="phrase-text">${escapeHtml(p)}</span>`).join('')}
+        </div>
+      ` : ''}
+
+      ${item.deeper && item.deeper.length ? `
+        <div class="modal-section">
+          <div class="modal-section-title">${escapeHtml(t('deeperTitle'))}</div>
+          <ul class="detail-list">
+            ${item.deeper.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
+
+      ${item.watch && item.watch.length ? `
+        <div class="modal-section">
+          <div class="modal-section-title">${escapeHtml(t('watchTitle'))}</div>
+          <ul class="detail-list detail-list--watch">
+            ${item.watch.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+          </ul>
         </div>
       ` : ''}
 

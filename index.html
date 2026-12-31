@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Compare peer-reviewed developmental science with Montessori, BabyTalk, Pikler/RIE & Play-based approaches from 0 months to 6 years." />
   <meta name="twitter:image" content="https://mirute02.github.io/early-years-atlas/assets/og-image.png" />
 
-  <link rel="stylesheet" href="./css/style.css?v=12" />
+  <link rel="stylesheet" href="./css/style.css?v=14" />
 
   <script type="application/ld+json">
   {
@@ -139,8 +139,8 @@
     <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Primary sections">
       <div class="tab-strip" role="tablist">
-        <button type="button" role="tab" class="nav-tab" data-view-btn="now" aria-selected="true" data-nav-label="now">いまここ</button>
-        <button type="button" role="tab" class="nav-tab" data-view-btn="charts" aria-selected="false" data-nav-label="charts">図表マップ</button>
+        <button type="button" role="tab" class="nav-tab" data-view-btn="charts" aria-selected="true" data-nav-label="charts">図表マップ</button>
+        <button type="button" role="tab" class="nav-tab" data-view-btn="now" aria-selected="false" data-nav-label="now">いまここ</button>
         <button type="button" role="tab" class="nav-tab" data-view-btn="compare" aria-selected="false" data-nav-label="compare">方針の違い</button>
         <button type="button" role="tab" class="nav-tab" data-view-btn="sources" aria-selected="false" data-nav-label="sources">出典・論文</button>
       </div>
@@ -149,21 +149,9 @@
 
     <!-- Main Content -->
     <main>
-      <!-- VIEW 1: RIGHT NOW (Illustrated Cards) -->
-      <section id="view-now" aria-label="Right now illustrated cards">
-        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 12px;"></div>
-        <div id="nowCardsGrid" class="cards-grid"></div>
-      </section>
-
-      <!-- VIEW 2: VISUAL CHARTS GALLERY (4 Charts!) -->
-      <section id="view-charts" class="hidden" style="display:flex; flex-direction:column; gap:14px;" aria-label="Visual charts and timeline">
-        <div class="charts-grid">
-          <div id="radarChartCard" class="card"></div>
-          <div id="matrixChartCard" class="card"></div>
-        </div>
-
-        <div id="whoChartCard" class="card"></div>
-
+      <!-- VIEW 1 (default): MAP & VISUAL CHARTS -->
+      <section id="view-charts" style="display:flex; flex-direction:column; gap:14px;" aria-label="Visual charts and timeline">
+        <!-- The cross-approach timeline is the map itself, so it leads this view -->
         <div class="card">
           <div class="timeline-toolbar">
             <div class="zoom-group">
@@ -177,6 +165,24 @@
           <div class="timeline-scroll"><div id="timelineInner" class="timeline-inner"></div></div>
           <p id="timelineHint" style="margin:8px 0 0; font-size:0.82rem; color:var(--fg-muted);"></p>
         </div>
+
+        <div class="appendix-head">
+          <h2 id="appendixTitle" class="appendix-title">付録：参考チャート</h2>
+          <p id="appendixSub" class="appendix-sub">横断マップを読むときの補助です。</p>
+        </div>
+
+        <div class="charts-grid">
+          <div id="radarChartCard" class="card"></div>
+          <div id="matrixChartCard" class="card"></div>
+        </div>
+
+        <div id="whoChartCard" class="card"></div>
+      </section>
+
+      <!-- VIEW 2: RIGHT NOW (Illustrated Cards) -->
+      <section id="view-now" class="hidden" aria-label="Right now illustrated cards">
+        <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 12px;"></div>
+        <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
 
       <!-- VIEW 3: COMPARE -->
@@ -219,13 +225,13 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button type="button" class="mobile-nav-btn" data-view-btn="now" aria-selected="true">
-      <span class="nav-icon" aria-hidden="true">☀</span>
-      <span data-nav-label="now">いまここ</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view-btn="charts" aria-selected="false">
+    <button type="button" class="mobile-nav-btn" data-view-btn="charts" aria-selected="true">
       <span class="nav-icon" aria-hidden="true">◔</span>
       <span data-nav-label="charts">図表マップ</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view-btn="now" aria-selected="false">
+      <span class="nav-icon" aria-hidden="true">☀</span>
+      <span data-nav-label="now">いまここ</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view-btn="compare" aria-selected="false">
       <span class="nav-icon" aria-hidden="true">⇄</span>
@@ -276,8 +282,8 @@
     </div>
   </noscript>
 
-  <script src="./js/illustrations.js?v=12" defer></script>
-  <script src="./js/charts.js?v=12" defer></script>
-  <script src="./js/app.js?v=12" defer></script>
+  <script src="./js/illustrations.js?v=14" defer></script>
+  <script src="./js/charts.js?v=14" defer></script>
+  <script src="./js/app.js?v=14" defer></script>
 </body>
 </html>

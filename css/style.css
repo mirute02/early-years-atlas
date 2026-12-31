@@ -767,13 +767,14 @@ a:focus-visible {
 /* CHARTS GALLERY GRID */
 .charts-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, …) lets cards shrink below their content's minimum width */
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
 @media (min-width: 900px) {
   .charts-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 }
@@ -795,6 +796,117 @@ a:focus-visible {
   margin: 0;
   font-size: 0.84rem;
   color: var(--fg-muted);
+}
+
+.chart-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+/* Appendix: supporting charts shown below the main map */
+.appendix-head {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.appendix-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--fg-muted);
+}
+
+.appendix-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+
+.focus-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.focus-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-alt);
+  font-size: 0.93rem;
+}
+
+.focus-name {
+  font-weight: 700;
+}
+
+/* Narrow phones: put the level text on its own line under the name */
+@media (max-width: 380px) {
+  .focus-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .focus-level {
+    grid-column: 1 / -1;
+  }
+}
+
+.focus-steps {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.focus-steps i {
+  width: 22px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--border-strong);
+  opacity: 0.45;
+}
+
+.focus-steps i.on {
+  background: var(--primary);
+  opacity: 1;
+}
+
+.focus-level {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+}
+
+.focus-row--3 .focus-level {
+  color: var(--fg);
+  font-weight: 800;
+}
+
+.matrix-notes {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+}
+
+.matrix-notes li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.matrix-notes .dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
 }
 
 /* SWIMLANE TIMELINE */
@@ -1151,6 +1263,24 @@ a:focus-visible {
   font-size: 0.84rem;
   font-weight: 800;
   color: var(--fg-muted);
+}
+
+.detail-list {
+  margin: 0;
+  padding: 0 0 0 1.15em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.93rem;
+}
+
+.detail-list--watch {
+  list-style: none;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warning);
+  border-radius: 11px;
+  background: var(--surface-alt);
 }
 
 .steps-list {
