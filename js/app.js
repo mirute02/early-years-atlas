@@ -300,6 +300,7 @@
 
     document.querySelectorAll('[data-nav-label="now"]').forEach((el) => { el.textContent = isEn ? 'Right Now' : 'いまここ'; });
     document.querySelectorAll('[data-nav-label="charts"]').forEach((el) => { el.textContent = isEn ? 'Charts' : '図表マップ'; });
+    document.querySelectorAll('[data-nav-label="songs"]').forEach((el) => { el.textContent = t('navSongs'); });
     document.querySelectorAll('[data-nav-label="compare"]').forEach((el) => { el.textContent = isEn ? 'Compare' : '方針の違い'; });
     document.querySelectorAll('[data-nav-label="sources"]').forEach((el) => { el.textContent = isEn ? 'Papers' : '出典・論文'; });
 
@@ -817,6 +818,60 @@
   }
 
   // --- VIEW 3: COMPARE (Consensus vs Divergence + Visual Map) ---
+  // --- Songs: lullabies and traditional play songs ---
+  function renderSongsView() {
+    const root = document.getElementById('view-songs');
+    const data = state.dict.songs;
+    if (!root || !data) return;
+    const player = window.EarlyYearsSongs;
+    const playing = player ? player.playingId() : null;
+    const fits = (s) => state.months >= s.start && state.months < s.end;
+    const card = (s) => `
+      <li class="song ${fits(s) ? 'is-now' : ''}">
+        <div class="song-head">
+          <h4 class="song-title">${escapeHtml(s.title)}</h4>
+          <span class="badge">${escapeHtml(formatRange(s.start, s.end))}</span>
+          ${fits(s) ? `<span class="badge guide-now-badge">${escapeHtml(t('songsNow'))}</span>` : ''}
+        </div>
+        ${s.native ? `<p class="song-native" lang="ja">${escapeHtml(s.native)}</p>` : ''}
+        ${s.first ? `<p class="song-first"><b>${escapeHtml(t('songsFirst'))}</b><span lang="ja">♪ ${escapeHtml(s.first)}…</span></p>` : ''}
+        <p class="song-how">${escapeHtml(s.how)}</p>
+        <div class="song-actions">
+          ${s.melody && player && player.has(s.melody) ? `<button type="button" class="ctrl-btn song-play" data-song-play="${escapeHtml(s.melody)}" aria-pressed="${playing === s.melody ? 'true' : 'false'}">${playing === s.melody ? '■ ' + escapeHtml(t('songsStop')) : '▶ ' + escapeHtml(t('songsPlay'))}</button>` : ''}
+          <a class="ctrl-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('songsSearch'))} ↗</a>
+        </div>
+      </li>`;
+    root.innerHTML = `
+      <div class="card">
+        <h2 class="guide-title">${escapeHtml(t('songsTitle'))}</h2>
+        <p class="guide-sub">${escapeHtml(t('songsSub'))}</p>
+        ${Object.keys(data.cats).map((cat) => {
+          // Songs that fit the current age come first within each group.
+          const list = data.list.filter((s) => s.cat === cat).sort((a, b) => Number(fits(b)) - Number(fits(a)));
+          return `
+            <h3 class="guide-subhead song-cat">${escapeHtml(data.cats[cat])}</h3>
+            <ul class="songs">${list.map(card).join('')}</ul>`;
+        }).join('')}
+        <details class="guide-fold guide-fold--note">
+          <summary>${escapeHtml(t('guideAbout'))}</summary>
+          <p class="chart-note">${escapeHtml(t('songsNote'))}</p>
+        </details>
+      </div>`;
+    root.querySelectorAll('[data-song-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.songPlay;
+        if (player.playingId() === id) { player.stop(); return; }
+        // The end callback also fires when another tune replaces this one.
+        if (!player.play(id, () => { if (state.view === 'songs') renderSongsView(); })) {
+          btn.textContent = t('songsNoAudio');
+          btn.disabled = true;
+          return;
+        }
+        renderSongsView();
+      });
+    });
+  }
+
   function renderCompareView() {
     const syn = getStageSynthesis(state.months);
     const box = document.getElementById('compareSynthesisBox');
@@ -1104,8 +1159,9 @@
 
   // --- View Switch & Full Render ---
   function switchView(viewName, userTriggered) {
+    if (state.view === 'songs' && viewName !== 'songs' && window.EarlyYearsSongs) window.EarlyYearsSongs.stop();
     state.view = viewName;
-    ['now', 'charts', 'compare', 'sources'].forEach((v) => {
+    ['now', 'charts', 'songs', 'compare', 'sources'].forEach((v) => {
       document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
     });
     renderAll();
@@ -1118,6 +1174,7 @@
     renderHeaderState();
     if (state.view === 'now') renderNowView();
     if (state.view === 'charts') renderChartsView();
+    if (state.view === 'songs') renderSongsView();
     if (state.view === 'compare') renderCompareView();
     if (state.view === 'sources') renderSourcesView();
   }

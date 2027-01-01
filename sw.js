@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v23';
+const CACHE_NAME = 'early-years-atlas-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,11 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=23',
-  './js/illustrations.js?v=23',
-  './js/charts.js?v=23',
-  './js/app.js?v=23',
+  './css/style.css?v=24',
+  './js/illustrations.js?v=24',
+  './js/songs.js?v=24',
+  './js/charts.js?v=24',
+  './js/app.js?v=24',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',

@@ -516,7 +516,7 @@ a:focus-visible {
   bottom: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--surface);
   border-top: 1px solid var(--border);
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
@@ -1792,4 +1792,91 @@ a:focus-visible {
   .modal-card a {
     padding-block: 8px;
   }
+}
+
+/* ---- Songs view ---- */
+.mobile-nav-btn {
+  font-size: 0.72rem;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+
+.song-cat {
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+
+.songs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 8px;
+}
+
+.song {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.song.is-now {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.song-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.song-title {
+  margin: 0;
+  flex: 1 1 100%;
+  font-size: 1rem;
+}
+
+.song-native,
+.song-first,
+.song-how {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.song-native,
+.song-how {
+  color: var(--fg-muted);
+}
+
+.song.is-now .song-how,
+.song.is-now .song-native {
+  color: var(--fg);
+}
+
+.song-first b {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+}
+
+.song-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.song-actions .ctrl-btn {
+  text-decoration: none;
 }

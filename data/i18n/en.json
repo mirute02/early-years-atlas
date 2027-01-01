@@ -61,6 +61,16 @@
     "guideBasis_guideline": "Guideline",
     "guideBasis_practice": "Practice",
     "guideCurrent": "Now",
+    "navSongs": "Songs",
+    "songsTitle": "Lullabies and Japanese play songs",
+    "songsSub": "Traditional songs with a rough age range and how to play. You do not need to sing well; repeating the same song is what matters.",
+    "songsFirst": "Opening words",
+    "songsPlay": "Hear the tune",
+    "songsStop": "Stop",
+    "songsSearch": "Find a recording",
+    "songsNow": "Fits this age",
+    "songsNoAudio": "This device cannot play sound",
+    "songsNote": "\"Hear the tune\" is offered only for tunes with a widely published score (a simple tone played on your device). Traditional play songs vary by region and family and their tunes could not be checked here, so they have no built-in sound. \"Find a recording\" opens YouTube search results in a new tab (external site). Only the opening words of traditional songs are shown. Ages are rough guides.",
     "guideAbout": "How to read this guide",
     "guideShared": "{n} approaches agree",
     "guideSharedNote": "Lines with several coloured dots and a \"shared\" badge are recommended by more than one approach. When in doubt, start there.",
@@ -1421,6 +1431,36 @@
         "The timing of tooth change varies widely and cannot be used as a developmental marker."
       ]
     }
+  },
+  "songs": {
+    "cats": {"lull": "Lullabies", "touch": "Touch and lap songs (from birth)", "hand": "Hand-play songs (from about 1)", "group": "Movement and rule games (from 2–3)"},
+    "list": [
+      {"id": "edo", "cat": "lull", "start": 0, "end": 36, "title": "Edo Lullaby (Nennen korori yo)", "native": "江戸の子守唄（ねんねんころりよ）", "first": "ねんねんころりよ おころりよ", "how": "Sing slowly to the beat of rocking or patting. The same song every night becomes a sleep cue", "q": "江戸の子守唄 子守唄"},
+      {"id": "yurikago", "cat": "lull", "start": 0, "end": 36, "title": "Yurikago no Uta (Cradle Song)", "native": "ゆりかごのうた", "first": "ゆりかごのうたを カナリヤがうたうよ", "how": "Sway gently; let your voice get quieter on each repeated \"nenneko\"", "q": "ゆりかごのうた 子守唄"},
+      {"id": "brahms", "cat": "lull", "start": 0, "end": 36, "title": "Brahms' Lullaby (melody)", "native": "ブラームスの子守歌（メロディ）", "how": "Hum it or sing \"la la\". Sway slowly in three", "melody": "brahms", "q": "ブラームスの子守歌 メロディ"},
+      {"id": "twinkle", "cat": "lull", "start": 0, "end": 48, "title": "Twinkle, Twinkle, Little Star (melody)", "native": "きらきら星（メロディ）", "how": "Hum it. Fluttering your fingers for the stars turns it into a hand play", "melody": "twinkle", "q": "きらきら星 メロディ"},
+      {"id": "ippon", "cat": "touch", "start": 2, "end": 36, "title": "Ipponbashi kocho-kocho (One bridge, tickle tickle)", "native": "いっぽんばし こちょこちょ", "first": "いっぽんばし こちょこちょ", "how": "Trace the palm, walk your fingers up the arm, then tickle. Stretch the pause before the tickle", "q": "いっぽんばし こちょこちょ わらべうた"},
+      {"id": "chochi", "cat": "touch", "start": 4, "end": 24, "title": "Chochi chochi awawa", "native": "ちょち ちょち あわわ", "first": "ちょち ちょち あわわ", "how": "Clap, pat the mouth, roll the hands, tap the head. Sit the baby on your lap and guide the hands", "q": "ちょち ちょち あわわ わらべうた"},
+      {"id": "agarime", "cat": "touch", "start": 3, "end": 36, "title": "Agarime sagarime (Eyes up, eyes down)", "native": "あがりめ さがりめ", "first": "あがりめ さがりめ ぐるっとまわって ねこのめ", "how": "Push the corners of your own eyes up and down. The fun is in the changing face", "q": "あがりめ さがりめ わらべうた"},
+      {"id": "ofune", "cat": "touch", "start": 5, "end": 36, "title": "Ofune wa gitchirako (Rowing the boat)", "native": "おふねはぎっちらこ", "first": "おふねは ぎっちらこ ぎっちらこ ぎっちらこ", "how": "Sit face to face, hold hands and rock slowly back and forth", "q": "おふねはぎっちらこ わらべうた"},
+      {"id": "uma", "cat": "touch", "start": 6, "end": 36, "title": "Uma wa toshi-toshi (The horse trots)", "native": "うまはとしとし", "first": "うまは としとし ないても つよい", "how": "Bounce the child on your knees, then open your legs for a gentle drop at the end", "q": "うまはとしとし わらべうた"},
+      {"id": "koko", "cat": "touch", "start": 3, "end": 24, "title": "Koko wa tochan nindokoro", "native": "ここはとうちゃん にんどころ", "first": "ここは とうちゃん にんどころ", "how": "Gently touch cheek, forehead, chin and nose in turn, then tickle", "q": "ここはとうちゃん にんどころ わらべうた"},
+      {"id": "daruma", "cat": "touch", "start": 6, "end": 60, "title": "Daruma-san (staring game)", "native": "だるまさん（にらめっこ）", "first": "だるまさん だるまさん にらめっこしましょ", "how": "Pull a funny face on \"appuppu\". Whoever laughs first loses", "q": "だるまさん わらべうた"},
+      {"id": "genkotsu", "cat": "hand", "start": 12, "end": 48, "title": "Genkotsu-yama no tanuki-san", "native": "げんこつやまのたぬきさん", "first": "げんこつやまの たぬきさん", "how": "Stack your fists, mime drinking, sleeping, carrying, then finish with rock-paper-scissors", "q": "げんこつやまのたぬきさん わらべうた"},
+      {"id": "musunde", "cat": "hand", "start": 10, "end": 48, "title": "Musunde hiraite (Close hands, open hands)", "native": "むすんでひらいて", "first": "むすんで ひらいて てをうって むすんで", "how": "Close, open and clap your hands. Change where the hands go at the end: up, on the head, on the knees", "q": "むすんでひらいて わらべうた"},
+      {"id": "osenbe", "cat": "hand", "start": 12, "end": 48, "title": "Osenbe yaketa kana (Are the rice crackers done?)", "native": "おせんべ やけたかな", "first": "おせんべ やけたかな", "how": "Lay hands palm down, touch them in turn to the beat; the hand you land on flips over: \"done\"", "q": "おせんべ やけたかな わらべうた"},
+      {"id": "chocho", "cat": "hand", "start": 12, "end": 60, "title": "Chocho (Butterfly)", "native": "ちょうちょう", "first": "ちょうちょう ちょうちょう なのはにとまれ", "how": "Cross your hands to make wings and flutter them", "melody": "chocho", "q": "ちょうちょう わらべうた"},
+      {"id": "jacques", "cat": "hand", "start": 18, "end": 60, "title": "Rock-paper-scissors hand play (tune of Frère Jacques)", "native": "グーチョキパーの手遊び（フレール・ジャックのメロディ）", "how": "Combine rock, paper and scissors shapes with both hands to make a snail, a butterfly and so on", "melody": "jacques", "q": "グーチョキパーの手遊び メロディ"},
+      {"id": "nabe", "cat": "group", "start": 24, "end": 72, "title": "Nabe nabe soko nuke (The pot has no bottom)", "native": "なべなべ そこぬけ", "first": "なべなべ そこぬけ そこがぬけたら かえりましょ", "how": "Hold both hands and swing them; on the last line turn back to back without letting go", "q": "なべなべ そこぬけ わらべうた"},
+      {"id": "kaeru", "cat": "group", "start": 36, "end": 72, "title": "Frog Chorus (melody)", "native": "かえるの合唱（メロディ）", "how": "Once it is familiar, try it as a round: the adult starts one bar later", "melody": "kaeru", "q": "かえるの合唱 メロディ"},
+      {"id": "kagome", "cat": "group", "start": 36, "end": 72, "title": "Kagome kagome", "native": "かごめ かごめ", "first": "かごめ かごめ かごのなかの とりは", "how": "Circle around a crouching child with eyes covered; at the end they guess who is behind them", "q": "かごめ かごめ わらべうた"},
+      {"id": "ochara", "cat": "group", "start": 42, "end": 72, "title": "Ocharaka hoi", "native": "おちゃらか ほい", "first": "せっせっせーの よいよいよい おちゃらか おちゃらか おちゃらか ほい", "how": "A clapping game with rock-paper-scissors on \"hoi\"; strike a pose for win, lose or draw", "q": "おちゃらか ほい わらべうた"},
+      {"id": "antagata", "cat": "group", "start": 48, "end": 72, "title": "Antagata dokosa", "native": "あんたがた どこさ", "first": "あんたがた どこさ ひごさ ひごどこさ", "how": "Bounce a ball to the song and pass it under a leg on every \"sa\". Clapping and knee-slapping works too", "q": "あんたがた どこさ わらべうた"},
+      {"id": "zuizui", "cat": "group", "start": 48, "end": 72, "title": "Zui zui zukkorobashi", "native": "ずいずい ずっころばし", "first": "ずいずい ずっころばし ごまみそずい", "how": "Everyone holds out a loose fist; a finger goes into each in turn to the beat. Where it stops, that child is \"it\"", "q": "ずいずい ずっころばし わらべうた"},
+      {"id": "hana", "cat": "group", "start": 48, "end": 72, "title": "Hana ichi monme", "native": "はないちもんめ", "first": "かって うれしい はないちもんめ", "how": "Two lines hold hands and step forward and back while singing, then pick one child from the other side", "q": "はないちもんめ わらべうた"},
+      {"id": "toryanse", "cat": "group", "start": 48, "end": 72, "title": "Toryanse", "native": "とおりゃんせ", "first": "とおりゃんせ とおりゃんせ ここはどこの ほそみちじゃ", "how": "Two children make an arch; the others walk through. The arch drops at the end of the song", "q": "とおりゃんせ わらべうた"},
+      {"id": "hotaru", "cat": "group", "start": 36, "end": 72, "title": "Hotaru koi (Come, firefly)", "native": "ほたるこい", "first": "ほ ほ ほたるこい", "how": "A short song: vary the volume, or sing it as a round", "q": "ほたるこい わらべうた"}
+    ]
   },
   "ageGuide": [
     {
