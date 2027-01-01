@@ -61,6 +61,9 @@
     "guideBasis_guideline": "Guideline",
     "guideBasis_practice": "Practice",
     "guideCurrent": "Now",
+    "guidePlayTitle": "Ways to play at this age",
+    "guidePlayNote": "These are common examples, not a checklist of what a child should be able to do. Follow whatever your child enjoys.",
+    "guideDoTitle": "What to do → what it supports",
     "detailLabel": "Content",
     "detailSimple": "Simple",
     "detailFull": "Detailed",
@@ -1424,6 +1427,12 @@
         { "ref": "sci-1-6-tummy", "basis": "research", "do": "A few short, supervised spells of tummy time while awake each day", "effect": "Builds neck and shoulder strength; linked with later motor development" },
         { "ref": "bt-0-4-quiet", "basis": "practice", "do": "Turn off the TV, bring your face to 20–30 cm and speak slowly", "effect": "Makes a voice easier to attend to; homes with less TV sound have more adult words reaching the child" },
         { "ref": "pik-0-4-care", "basis": "practice", "do": "Before a nappy change or feed, say what you are about to do", "effect": "Turns care routines into time that builds the relationship" }
+      ],
+      "play": [
+        { "name": "Face gazing", "how": "During feeds and cuddles, show slow changes of expression from 20–30 cm" },
+        { "name": "Voice exchange", "how": "Copy the baby's coos back, then pause and wait" },
+        { "name": "Lullabies and rhymes", "how": "Sway gently while holding the baby and repeat the same song" },
+        { "name": "Tummy-time face to face", "how": "While awake, on your chest or the floor, with your face in view (always supervised)" }
       ]
     },
     {
@@ -1434,6 +1443,12 @@
         { "ref": "sci-1-6-tummy", "basis": "guideline", "do": "Lengthen tummy time gradually towards 30 minutes a day in total", "effect": "The amount WHO recommends; builds the strength to lift the head and push up" },
         { "ref": "mon-0-5-visual", "basis": "practice", "do": "Offer a mobile to watch while lying on the back, or a low mirror", "effect": "Gives practice in tracking and focusing" },
         { "ref": "pik-3-12-objects", "basis": "practice", "do": "Place a cotton cloth within reach and wait for the baby to reach", "effect": "A first experience of acting on an object by their own choice" }
+      ],
+      "play": [
+        { "name": "Smiling games", "how": "Smile when eyes meet; answer sounds in the same tone" },
+        { "name": "Tracking", "how": "Move your face or a toy slowly side to side for the baby to follow" },
+        { "name": "Kicking time", "how": "Give free time on the back to wave arms and legs, and talk along with the movement" },
+        { "name": "Reaching for a cloth", "how": "Put a thin cotton cloth within reach and wait for a touch" }
       ]
     },
     {
@@ -1444,6 +1459,12 @@
         { "ref": "pik-4-15-freemove", "basis": "practice", "do": "On a safe floor space, let the baby move freely in positions they reach unaided", "effect": "More opportunity for self-initiated movement practice" },
         { "ref": "ps-0-12-rhythm", "basis": "research", "do": "Keep the same sequence before bed every night (bath, lotion, song, lights out)", "effect": "Falling asleep gets quicker and night wakings fewer" },
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Once head control is steady and food looks interesting, start solids a spoonful at a time", "effect": "Supplies iron and other nutrients that milk alone stops covering" }
+      ],
+      "play": [
+        { "name": "Peekaboo", "how": "Hide your face with hands or a cloth and slowly reappear" },
+        { "name": "Grasp, shake, mouth", "how": "Place easy-to-grasp rings or wooden toys nearby (safe for the mouth)" },
+        { "name": "Mirror play", "how": "Lie the baby by an unbreakable mirror and look at the reflections together" },
+        { "name": "Inviting a roll", "how": "Call from the side, or place a toy a little way off" }
       ]
     },
     {
@@ -1455,6 +1476,12 @@
         { "ref": "mon-5-12-grasp", "basis": "practice", "do": "Offer things to grasp, pass from hand to hand and drop", "effect": "Practice in using hand and eye together" },
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Bring in iron-containing foods, and stop when the mouth closes", "effect": "Guards against iron shortage; responsive feeding protects the child's own sense of enough" },
         { "ref": "bt-4-9-focus", "basis": "research", "do": "Play together with books and simple toys more than with toys that flash and beep", "effect": "More adult words and more back-and-forth exchanges" }
+      ],
+      "play": [
+        { "name": "Babble chat", "how": "Answer \"bababa\" as if in conversation" },
+        { "name": "Bang and drop", "how": "Two blocks or cups to bang together, or drop and listen" },
+        { "name": "Lap songs", "how": "Sit the baby on your knee and bounce gently to a song" },
+        { "name": "Cloth and board books", "how": "Turning, mouthing and patting all count; point at pictures and name them" }
       ]
     },
     {
@@ -1465,6 +1492,12 @@
         { "ref": "pik-4-15-freemove", "basis": "research", "do": "Skip the baby walker and widen the floor space instead", "effect": "Avoids walker-related injuries such as falls down stairs" },
         { "ref": "sci-6-18-attachment", "basis": "research", "do": "Say so before you step away and greet on return; play peekaboo", "effect": "The child can use you as a secure base for exploring" },
         { "ref": "mon-5-12-grasp", "basis": "practice", "do": "Make chances for finger foods and picking things up (mind choking)", "effect": "Practice in the thumb-and-finger pincer grip" }
+      ],
+      "play": [
+        { "name": "Crawling chase", "how": "Get down on all fours and slowly chase or be chased" },
+        { "name": "In and out", "how": "Things into a box or basket, out again, in again" },
+        { "name": "Find the hidden toy", "how": "Cover a toy with a cloth while the baby watches, and wait" },
+        { "name": "Give and take", "how": "Receive with \"thank you\", hand back with \"here you are\"" }
       ]
     },
     {
@@ -1475,6 +1508,12 @@
         { "ref": "sci-6-12-speech", "basis": "research", "do": "Put face-to-face talk with family ahead of videos and audio", "effect": "In an experiment, video or audio alone produced no sound learning" },
         { "ref": "pik-4-15-freemove", "basis": "practice", "do": "Wait for pulling up and first steps; don't walk the child by the hands", "effect": "Balance is learned at the child's own pace (there is no evidence that helping does harm)" },
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Eat at the same table and offer foods to pick up", "effect": "Builds familiarity with varied foods; no honey before the first birthday" }
+      ],
+      "play": [
+        { "name": "Copycat", "how": "Clap, wave, arms up — copy each other's actions" },
+        { "name": "Pointing walk", "how": "On a walk or in arms, name whatever the child points to" },
+        { "name": "Rolling a ball", "how": "Sit facing each other and roll a ball back and forth" },
+        { "name": "Cruising route", "how": "Set toys a little apart along a low table or sofa" }
       ]
     },
     {
@@ -1485,6 +1524,12 @@
         { "ref": "bt-9-18-label", "basis": "research", "do": "Say what the child was trying to say in the right form (don't ask for a repeat)", "effect": "More speech addressed directly to the child goes with larger vocabulary months later" },
         { "ref": "pik-12-36-uninterrupted", "basis": "research", "do": "Keep the TV off during play, and watch for 10 seconds before stepping in", "effect": "Play episodes last longer without background TV" },
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Keep bedtime and its routine regular, and no more than 1 hour at a time strapped in", "effect": "The sleep range at ages 1–2 is 11–14 hours including naps" }
+      ],
+      "play": [
+        { "name": "Walk and carry", "how": "Carry a favourite thing to and fro, or into a basket" },
+        { "name": "Stack and topple", "how": "Stack two or three blocks or cups and knock them down" },
+        { "name": "Shapes and lids", "how": "Simple shape sorters and containers with lids" },
+        { "name": "Action songs", "how": "Songs that name body parts, like 'Head, Shoulders, Knees and Toes'" }
       ]
     },
     {
@@ -1495,6 +1540,12 @@
         { "ref": "ps-12-36-openplay", "basis": "research", "do": "Keep few toys out, plus open-ended things like boxes and cloths", "effect": "With fewer toys, children play longer and in more varied ways with each" },
         { "ref": "pik-12-48-limits", "basis": "practice", "do": "Move off-limits things away; when you must stop something, go close and say it briefly", "effect": "Fewer 'no's, and the limits that remain come across more clearly" },
         { "ref": "ps-12-72-outdoor", "basis": "guideline", "do": "Go outside every day: soil, sand, slopes", "effect": "More movement, and sensory experience that indoors lacks" }
+      ],
+      "play": [
+        { "name": "Push and pull", "how": "Push a cart or box; pull a toy on a string" },
+        { "name": "Scribbling", "how": "Thick crayons and big paper, drawing with the whole arm" },
+        { "name": "Sand and water", "how": "Scoop, tip and pat (never look away from water, however shallow)" },
+        { "name": "Pointing at books", "how": "Name what the child points to, in place of quizzing \"Where's the dog?\"" }
       ]
     },
     {
@@ -1505,6 +1556,12 @@
         { "ref": "mon-12-30-order", "basis": "practice", "do": "Set up dressing and hand-washing at the child's height and size", "effect": "More experiences of 'I did it myself'" },
         { "ref": "ps-12-36-openplay", "basis": "research", "do": "Before showing how a thing works, watch how the child uses it", "effect": "Teaching one use makes other uses less likely to be found (experiment with 4–6-year-olds)" },
         { "ref": "sci-9-18-joint", "basis": "research", "do": "Share a picture book and name whatever the child points to", "effect": "Words heard while sharing attention are easier to learn" }
+      ],
+      "play": [
+        { "name": "First pretending", "how": "Pretend to drink from an empty cup; feed a doll" },
+        { "name": "Pouring and transferring", "how": "Move beans or water from one container to another (mind choking with small items)" },
+        { "name": "Climb and crawl through", "how": "A cushion hill, a low platform, a tunnel under a table" },
+        { "name": "Helping as play", "how": "Laundry into the basket; wiping the table" }
       ]
     },
     {
@@ -1515,6 +1572,12 @@
         { "ref": "bt-18-36-expand", "basis": "practice", "do": "Add one word to what the child says (\"Doggy\" → \"Doggy is sleeping\")", "effect": "The child hears a slightly longer model built on their own words" },
         { "ref": "sci-18-48-emotion", "basis": "research", "do": "During a tantrum keep the child safe and stay near; name the feeling once calm", "effect": "Children whose parents talk about feelings understand emotions better" },
         { "ref": "ps-18-72-helping", "basis": "research", "do": "Hand over truly useful steps: washing vegetables, passing the laundry", "effect": "18-month-olds help unasked; this puts that wish to use" }
+      ],
+      "play": [
+        { "name": "Playing house", "how": "Pretend cooking with a pan and spoon; looking after a doll" },
+        { "name": "Throw and kick", "how": "Throw a soft ball; kick a ball that is still" },
+        { "name": "Stickers and dough", "how": "Stick stickers; tear and roll dough" },
+        { "name": "Book talk", "how": "Answer the child's \"What's that?\" and expand a little on what they say" }
       ]
     },
     {
@@ -1525,6 +1588,12 @@
         { "ref": "mon-12-36-effort", "basis": "practice", "do": "On stairs and slopes, stay close and watch without pulling by the hand", "effect": "Whole-body balance, and the experience of finishing something hard" },
         { "ref": "pik-12-36-uninterrupted", "basis": "practice", "do": "When two children want one thing and it's safe, crouch near and describe what is happening", "effect": "Leaves room for the children to work it out" },
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Avoid screens until 2; if used, briefly and with an adult", "effect": "The WHO and AAP benchmark; cut background TV at meals and before bed" }
+      ],
+      "play": [
+        { "name": "Run and stop", "how": "\"Ready, go\" and \"stop\" — running and stopping on the word" },
+        { "name": "Building with blocks", "how": "Stack high, or line up into a train or road" },
+        { "name": "Early hide-and-seek", "how": "Hide behind a curtain or cloth and pop out" },
+        { "name": "Rhythm play", "how": "Sway to music; drum on a pan" }
       ]
     },
     {
@@ -1535,6 +1604,12 @@
         { "ref": "mon-18-36-small", "basis": "practice", "do": "Allow time to study tiny things, and give their exact names (mind choking)", "effect": "Sharper observation and more precise vocabulary" },
         { "ref": "sci-18-48-emotion", "basis": "practice", "do": "Give notice before a transition (\"One more slide, then home\")", "effect": "The child can see it coming; fewer tantrum triggers" },
         { "ref": "pik-12-48-limits", "basis": "practice", "do": "State what isn't optional plainly, and accept the tears that follow", "effect": "The limit holds and the feeling is not denied, which is reassuring" }
+      ],
+      "play": [
+        { "name": "Make-believe objects", "how": "A block becomes a car, a box a house; the adult follows the story" },
+        { "name": "Simple puzzles", "how": "Puzzles of 2–4 pieces; picture matching" },
+        { "name": "Stairs and slopes", "how": "Up and down holding a rail; walking a gentle slope" },
+        { "name": "Finish the song", "how": "Leave the last word of a known song for the child" }
       ]
     },
     {
@@ -1546,6 +1621,13 @@
         { "ref": "mon-12-30-order", "basis": "practice", "do": "Set up practical-life work: pouring, wiping, carrying", "effect": "Hand control, and concentration through to the end" },
         { "ref": "sci-18-48-emotion", "basis": "research", "do": "Once calm, look back: \"You were cross just now\"", "effect": "The child learns words for feelings; emotional understanding grows" },
         { "ref": "ps-18-72-helping", "basis": "practice", "do": "Cook and clean slowly where the child can see, and hand over one step", "effect": "Everyday skills are picked up through imitation" }
+      ],
+      "play": [
+        { "name": "Pretend scenes", "how": "Shop, doctor — acting out familiar scenes" },
+        { "name": "Jumping and trikes", "how": "Two-footed jumps; scooting along on a tricycle" },
+        { "name": "Draw and glue", "how": "Drawing circles; gluing paper" },
+        { "name": "Sort and line up", "how": "Sort by colour or shape; order by size" },
+        { "name": "\"What happens next?\"", "how": "Wonder together before turning the page" }
       ]
     },
     {
@@ -1557,6 +1639,13 @@
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Keep screens to 1 hour a day, watched and talked about together", "effect": "The WHO and AAP benchmark; less is considered better" },
         { "ref": "pik-12-36-uninterrupted", "basis": "practice", "do": "Help from the least upward: come close, put it into words, lend a little hand", "effect": "Leaves the child the experience of solving it" },
         { "ref": "ps-12-72-outdoor", "basis": "guideline", "do": "Daily outdoor play using the whole body: running, climbing, squatting", "effect": "Makes the 180-minutes-a-day activity benchmark easier to reach" }
+      ],
+      "play": [
+        { "name": "Taking a role", "how": "Being the parent or the driver — play with a chosen role" },
+        { "name": "First scissors", "how": "One-snip cuts of narrow strips with child scissors (stay close)" },
+        { "name": "Chase and ball games", "how": "Run away, catch, chase a rolling ball" },
+        { "name": "Big-block building", "how": "Build a house or vehicle and play inside it" },
+        { "name": "Finger plays", "how": "Hand movements to a song or rhyme" }
       ]
     },
     {
@@ -1568,6 +1657,13 @@
         { "ref": "pik-36-72-autonomy", "basis": "research", "do": "Instead of \"well done\", say what you saw (\"You climbed to the top by yourself\")", "effect": "Children praised for effort and strategy tend to believe ability can grow (a correlation)" },
         { "ref": "mon-36-72-sensory", "basis": "practice", "do": "Offer activities that compare, order and sort by size, colour and texture", "effect": "Noticing differences and putting them into words" },
         { "ref": "mon-36-72-grace", "basis": "practice", "do": "At a calm moment, act out and practise greetings and how to ask", "effect": "More words and ways to use when a tricky moment comes" }
+      ],
+      "play": [
+        { "name": "Richer pretend play", "how": "Sharing out roles with friends and making up the story as they go" },
+        { "name": "Pedalling and balancing", "how": "Pedal a tricycle; stand briefly on one foot" },
+        { "name": "Scissors, glue, folding", "how": "Cut straight, stick, fold in half" },
+        { "name": "Comparing", "how": "Collect things that match; put them in order" },
+        { "name": "Remembering together", "how": "Look at photos and talk about what happened" }
       ]
     },
     {
@@ -1578,6 +1674,13 @@
         { "ref": "mon-36-66-writing", "basis": "practice", "do": "Play at splitting words into sounds: word chains, \"something beginning with…\"", "effect": "Prepares for linking letters with sounds" },
         { "ref": "ps-36-72-story", "basis": "practice", "do": "Tell a short folk tale without a book, in the same words, several days running", "effect": "Listening, and picturing a scene in the mind" },
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "At least 180 minutes of movement a day, 60 of them out-of-breath play", "effect": "The WHO benchmark for ages 3–4; sleep 10–13 hours" }
+      ],
+      "play": [
+        { "name": "Turn-taking games", "how": "Turns on the slide; simple card-flipping games" },
+        { "name": "Stop-and-go games", "how": "'Statues'; freeze when the music stops" },
+        { "name": "Sound games", "how": "\"Something that starts with 'k'…\"" },
+        { "name": "Hear and act a story", "how": "Listen to a short folk tale and replay it in pretend play" },
+        { "name": "Modelling", "how": "Balls, snakes, a hill with a tunnel" }
       ]
     },
     {
@@ -1588,6 +1691,13 @@
         { "ref": "bt-36-72-narrative", "basis": "research", "do": "Talk over past events together, feelings included", "effect": "Memory, and understanding of one's own and others' feelings" },
         { "ref": "sci-36-72-ef", "basis": "research", "do": "Play games with rules together: board games, cards", "effect": "Experience of holding a rule in mind, and carrying on after losing" },
         { "ref": "ps-36-72-arts", "basis": "practice", "do": "Do the same handwork on the same weekday: wet painting, modelling, baking", "effect": "Experience of materials, and a sense of the week's shape" }
+      ],
+      "play": [
+        { "name": "Tag with rules", "how": "Colour tag, freeze tag — tag with a simple rule added" },
+        { "name": "Board and card games", "how": "Move by the dice; grab the matching picture card" },
+        { "name": "Counting play", "how": "Hand out snacks, count stairs, pay in a pretend shop" },
+        { "name": "Making things", "how": "Think of something to make from boxes and paper, and make it" },
+        { "name": "Hopping and catching", "how": "Hop on one foot; catch a ball with both hands" }
       ]
     },
     {
@@ -1598,6 +1708,13 @@
         { "ref": "ps-36-72-pretend", "basis": "research", "do": "Don't overfill the schedule; leave do-anything time every day", "effect": "Children with more unstructured time tend to be better at self-directed goals (a correlation)" },
         { "ref": "mon-36-72-grace", "basis": "practice", "do": "Give roles done for others: teaching a younger child, serving a guest", "effect": "Practice in turning consideration into action" },
         { "ref": "ps-12-72-outdoor", "basis": "practice", "do": "Watch over slightly challenging outdoor play: climbing roots, walking a log", "effect": "Judging one's own ability, and whole-body coordination" }
+      ],
+      "play": [
+        { "name": "Story making", "how": "Invent what comes next from a picture; put on a puppet show" },
+        { "name": "Letter and number play", "how": "Name cards, pretend letters, marking the calendar" },
+        { "name": "Cooperative play", "how": "Build something big with friends; assign parts and act a play" },
+        { "name": "Climb and balance", "how": "Climbing frame, balance beam, trees" },
+        { "name": "Nature watching", "how": "Find insects and flowers and look them up" }
       ]
     },
     {
@@ -1608,6 +1725,13 @@
         { "ref": "sci-36-72-ef", "basis": "research", "do": "Before starting, ask \"How will you make it?\"", "effect": "The ability to plan and carry through (executive function) grows strongly from 3 to 7" },
         { "ref": "mon-48-72-math", "basis": "practice", "do": "Group things in tens; measure when cooking", "effect": "A sense of tens, and of quantity" },
         { "ref": "bt-36-72-narrative", "basis": "research", "do": "Talk about tomorrow's plans and 'what if' too", "effect": "Children who hear more talk beyond the here and now tend to have larger vocabularies" }
+      ],
+      "play": [
+        { "name": "Plan and build", "how": "Decide what to make, gather materials, finish over several days" },
+        { "name": "Making the rules", "how": "Agree rules with friends, and change them" },
+        { "name": "Rope and ball", "how": "Run through a long rope, bounce a ball, throw at a target" },
+        { "name": "Cards and board games", "how": "Memory, Old Maid, simple board games" },
+        { "name": "Handwork", "how": "Finger knitting, simple sewing, woodwork" }
       ]
     },
     {
@@ -1618,6 +1742,13 @@
         { "ref": "mon-48-72-math", "basis": "practice", "do": "Count things out when playing shop; use numbers in board games", "effect": "Familiarity with using number, and quantity tied to numerals" },
         { "ref": "pik-36-72-autonomy", "basis": "practice", "do": "After a mishap, ask \"What do you think we could do?\" before giving the answer", "effect": "More experience of thinking and deciding for themselves" },
         { "ref": "ps-36-72-story", "basis": "practice", "do": "Prepare seasonal festivals together from the start", "effect": "A feel for the year's cycle, and for what a festival means" }
+      ],
+      "play": [
+        { "name": "Team games", "how": "Dodgeball, relays — games played in teams" },
+        { "name": "Games of strategy", "how": "Reversi, pick-up sticks, making a treasure map" },
+        { "name": "Writing and counting play", "how": "Letters, shop signs, adding up in a pretend shop" },
+        { "name": "Longer stories", "how": "A serial story a little each night; telling one yourself" },
+        { "name": "Physical challenges", "how": "Bicycle, skipping in a row, the bar" }
       ]
     }
   ],

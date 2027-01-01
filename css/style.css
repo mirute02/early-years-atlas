@@ -1514,3 +1514,34 @@ a:focus-visible {
     justify-content: flex-start;
   }
 }
+
+/* Age guide: sub-headings and the play list */
+.guide-subhead {
+  margin: 12px 0 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--fg-muted);
+}
+
+.guide-plays {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 8px;
+}
+
+.guide-plays li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.guide-plays li span {
+  color: var(--fg-muted);
+}
