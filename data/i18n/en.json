@@ -70,7 +70,7 @@
     "songsSearch": "Find a recording",
     "songsNow": "Fits this age",
     "songsNoAudio": "This device cannot play sound",
-    "songsNote": "\"Hear the tune\" plays gentle instrumental recordings in 3 switchable sounds (curated per song, music box, or soft piano) for all 25 songs, with synchronized karaoke lyrics and a bedtime loop toggle. Where Japanese lyrics remain in copyright, humming or rhythm cues are shown instead. Traditional Japanese play songs vary by region and family, so each track is one widely sung version. \"Find a recording\" opens YouTube search results in a new tab (external site).",
+    "songsNote": "\"Hear the tune\" plays gentle instrumental recordings in 3 switchable sounds (curated per song, music box, or soft piano) for all 25 songs, with a scrolling karaoke pitch guide bar, synchronized lyrics, and a bedtime loop toggle. Where Japanese lyrics remain in copyright, humming or rhythm cues are shown instead. Traditional Japanese play songs vary by region and family, so each track follows one widely published score. \"Find a recording\" opens YouTube search results in a new tab (external site).",
     "guideAbout": "How to read this guide",
     "guideShared": "{n} approaches agree",
     "guideSharedNote": "Lines with several coloured dots and a \"shared\" badge are recommended by more than one approach. When in doubt, start there.",
