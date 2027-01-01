@@ -31,7 +31,7 @@
     guideIndex: null, // band picked with the guide's own buttons; null follows the age
     guideForMonths: null,
     guideAll: false,
-    guideOpen: { map: { plays: false, note: false }, now: { plays: true, note: false } },
+    guideOpen: { map: { plays: false, note: false, bands: new Set() }, now: { plays: true, note: false, bands: new Set() } },
     detail: 'full', // 'simple' hides detail-only topics and the long sections
     enabledLanes: new Set(),
     nowLaneFilter: 'all',
@@ -421,7 +421,7 @@
         <h4 class="guide-subhead">${escapeHtml(t('guideDoTitle'))}</h4>
         <ul class="guide-rows">${rows}</ul>
         ${plays.length ? `
-          <details class="guide-fold" data-guide-fold="plays" ${playsOpen ? 'open' : ''}>
+          <details class="guide-fold" data-guide-fold="plays" data-band="${band.start}" ${playsOpen ? 'open' : ''}>
           <summary>${escapeHtml(t('guidePlayTitle'))}<span class="guide-fold-count">${plays.length}</span></summary>
           <ul class="guide-plays">
             ${plays.map((pl) => `
@@ -453,8 +453,12 @@
     // compact; the "Right now" view starts with the play ideas showing.
     const where = card.classList.contains('age-guide--in-map') ? 'map' : 'now';
     const open = state.guideOpen[where];
+    // The copy in a hidden view is drawn when that view is next shown.
+    const view = card.closest('section[id^="view-"]');
+    if (view && view.classList.contains('hidden')) return;
+    // In the all-ages list each band folds on its own.
     const body = state.guideAll
-      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx, open.plays)).join('')
+      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx, open.bands.has(b.start))).join('')
       : renderGuideBand(bands[idx], idx === nowIdx, open.plays);
     card.innerHTML = `
       <div class="guide-head">
@@ -480,7 +484,14 @@
       </details>
     `;
     card.querySelectorAll('[data-guide-fold]').forEach((fold) => {
-      fold.addEventListener('toggle', () => { open[fold.dataset.guideFold] = fold.open; });
+      fold.addEventListener('toggle', () => {
+        if (state.guideAll && fold.dataset.band) {
+          const start = Number(fold.dataset.band);
+          if (fold.open) open.bands.add(start); else open.bands.delete(start);
+        } else {
+          open[fold.dataset.guideFold] = fold.open;
+        }
+      });
     });
     card.querySelectorAll('[data-guide-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1296,6 +1307,14 @@
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
       navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => {});
+      // Once the page has settled, let the worker fetch the remaining
+      // pictures a few at a time for offline use. Skipped on data saver.
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (!saveData) {
+        navigator.serviceWorker.ready.then((reg) => {
+          setTimeout(() => { if (reg.active) reg.active.postMessage({ type: 'warm' }); }, 4000);
+        }).catch(() => {});
+      }
     }
   }
 

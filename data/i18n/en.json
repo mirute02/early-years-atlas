@@ -1356,7 +1356,7 @@
       "watch": [
         "Reciting to 100 is not the same as understanding quantity. Don't race the counting.",
         "This is not an early start on worksheets and sums. Handling concrete things is the core.",
-        "No special materials are needed: beans, buttons and blocks give the same experience. Mind small objects with younger children."
+        "No special materials are needed: clothes pegs, large buttons and blocks give the same experience. Avoid beans and anything small enough to fit in the mouth, also when a younger sibling is around."
       ]
     },
     "ps-0-36-walkspeak": {
@@ -1604,7 +1604,7 @@
       ],
       "play": [
         { "id": "play-16-1", "name": "First pretending", "how": "Pretend to drink from an empty cup; feed a doll", "grows": "Pretending; imitation", "hope": "The base for pretend play; re-enacting what familiar people do" },
-        { "id": "play-16-2", "name": "Pouring and transferring", "how": "Move beans or water from one container to another (mind choking with small items)", "grows": "Wrist control; concentration", "hope": "Pouring without spilling, which also helps self-feeding" },
+        { "id": "play-16-2", "name": "Pouring and transferring", "how": "Move water, or things too big to fit in the mouth (large balls, blocks), from one container to another. Do not use beans or other small items", "grows": "Wrist control; concentration", "hope": "Pouring without spilling, which also helps self-feeding" },
         { "id": "play-16-3", "name": "Climb and crawl through", "how": "A cushion hill, a low platform, a tunnel under a table", "grows": "Whole-body coordination; sense of height and space", "hope": "Steadier on stairs and play equipment" },
         { "id": "play-16-4", "name": "Helping as play", "how": "Laundry into the basket; wiping the table", "grows": "Pleasure in being useful; everyday actions", "hope": "Offering to help, and interest in looking after things" }
       ]

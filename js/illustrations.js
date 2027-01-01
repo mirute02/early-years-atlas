@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Early Years Atlas — Topic Illustration Loader
-   Each of the 25 developmental & pedagogy topics has its own manga-style
+   Early Years Atlas — Illustration Loader
+   Each topic and each play idea in the age guide has its own manga-style
    WebP illustration (zero external requests, CSP 'self' compliant).
    ========================================================================== */
 
