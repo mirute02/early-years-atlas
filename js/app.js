@@ -516,11 +516,13 @@
     const data = state.dict.make;
     if (!root || !data || root.dataset.lang === state.lang) return;
     root.dataset.lang = state.lang;
+    const lib = window.EarlyYearsIllustrations;
     const item = (it) => `
       <details class="make-item">
         <summary>${escapeHtml(it.name)}${it.age ? `<span class="badge">${escapeHtml(it.age)}</span>` : ''}</summary>
+        ${lib && it.id ? lib.getMake(it.id) : ''}
         <p class="make-need"><b>${escapeHtml(t('makeNeed'))}</b>${escapeHtml(it.need)}</p>
-        <ol class="make-steps">${it.steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('')}</ol>
+        <ol class="make-steps">${it.steps.map((st, i) => `<li>${escapeHtml(st)}${lib && it.id ? lib.getMakeStep(it.id, i + 1) : ''}</li>`).join('')}</ol>
         ${it.tip ? `<p class="make-tip">${escapeHtml(it.tip)}</p>` : ''}
         ${it.q ? `<a class="ctrl-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('makeVideo'))} ↗</a>` : ''}
       </details>`;

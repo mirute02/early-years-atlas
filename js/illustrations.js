@@ -99,7 +99,25 @@
     img.remove();
   }, true);
 
+  // Making section: one picture per item (assets/illustrations/make/<id>.webp)
+  // and, for some folds, numbered step diagrams (<id>-<n>.webp).
+  const MAKE_STEPS = {
+    'm-bw': 0, 'm-octa': 0, 'm-gobbi': 0, 'm-dancers': 0, 'm-origami': 0, 'm-spiral': 0,
+    'h-rod': 0, 'h-cross': 0, 'h-tier': 0, 'h-hoop': 0, 'h-fix': 0,
+    'o-balloon': 0, 'o-crane': 7, 'o-octa': 3, 'o-pinwheel': 7
+  };
+
+  function makeImage(name) {
+    return `<div class="illus-plate make-illus"><img src="${basePath}/assets/illustrations/make/${name}.webp" alt="" loading="lazy" decoding="async" width="480" height="270" /></div>`;
+  }
+
   global.EarlyYearsIllustrations = {
+    getMake: function (id) {
+      return Object.prototype.hasOwnProperty.call(MAKE_STEPS, id) ? makeImage(id) : '';
+    },
+    getMakeStep: function (id, n) {
+      return n <= (MAKE_STEPS[id] || 0) ? makeImage(`${id}-${n}`) : '';
+    },
     get: function (id) {
       if (!ILLUSTRATED_TOPICS.has(id)) return PLACEHOLDER;
       const src = `${basePath}/assets/illustrations/${id}.webp`;
