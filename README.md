@@ -1,62 +1,94 @@
 # Early Years Atlas (0m–6y)
 
-**Compare peer-reviewed child development science with Montessori, BabyTalk, Pikler/RIE, and Play-based / Waldorf approaches — side-by-side from birth to age 6, with primary citations.**
+**What to do with a child at each age, and why — developmental science next to Montessori, BabyTalk, Pikler/RIE and play-based / Waldorf practice, on one timeline from birth to age 6, with a link to the source for every topic.**
 
-[日本語版 README はこちら (README.ja.md)](./README.ja.md)
+A free phone-first web app (Japanese / English) and an open dataset. No account, no tracking, works offline.
+
+**Open it:** https://mirute02.github.io/early-years-atlas/ · [English](https://mirute02.github.io/early-years-atlas/en/) · [日本語](https://mirute02.github.io/early-years-atlas/ja/) · [日本語版 README](./README.ja.md)
 
 <p align="center">
-  <img src="./assets/og-image.png" alt="Early Years Atlas — Cross-Approach Timeline Preview" width="760" />
+  <img src="./assets/screenshots/en-map.webp" alt="Timeline of topics by approach" width="250" />
+  <img src="./assets/screenshots/en-guide.webp" alt="Age guide: what to do now and what to expect" width="250" />
+  <img src="./assets/screenshots/en-songs.webp" alt="Lullabies and play songs with audio" width="250" />
 </p>
 
-## Open on Your Phone (No Account, Free, Works Offline)
+## What is in it
 
-- **Live Web App (Auto JA/EN):** https://mirute02.github.io/early-years-atlas/
-- **English Direct URL:** https://mirute02.github.io/early-years-atlas/en/
-- **Japanese Direct URL:** https://mirute02.github.io/early-years-atlas/ja/
+| | |
+| :--- | :--- |
+| **Timeline** | 42 topics in 5 lanes (science and four approaches) on one age axis, in a simple and a detailed version |
+| **Age guide** | 20 age bands (every 2 months to age 2, then every 6 months); 85 "do this → expect this" lines, marked where several approaches agree |
+| **Play ideas** | 88 ideas by age, each with a picture, how to do it, what it develops |
+| **Songs** | 25 public-domain lullabies and play songs with audio in three sounds, karaoke lyrics and a pitch bar |
+| **Making** | Baby mobiles in age order (number, distance, materials, basis), hangers, and origami folds with step pictures |
+| **Comparison** | Where the approaches agree and where they differ |
+| **Sources** | 58 sources, labelled by evidence type (meta-analysis, trial, guideline, practice text) with links to PubMed / PMC / DOI |
 
-| Viewing GitHub on Desktop? Scan to open on your phone | Install as a Home-Screen App (PWA) |
+## For parents
+
+- Enter a birth date and the app shows what fits **now**; nothing is sent anywhere.
+- Each topic opens in layers: a headline and a phrase to say, then practical ideas, then the sources and their limits.
+- Differences between approaches are shown as differences, not as right and wrong.
+- Three themes, including a warm dark one for night feeds.
+
+| On a computer? Scan to open on your phone | Add it to your home screen |
 | :---: | :--- |
-| <img src="./assets/qr-mobile.svg" alt="QR Code for Early Years Atlas" width="140" /> | **iPhone (Safari):** Open the link → tap **Share** → **Add to Home Screen**<br><br>**Android (Chrome):** Open the link → tap **⋮ Menu** → **Install app / Add to Home screen**<br><br>Opens full-screen like a native app and works offline once loaded. |
+| <img src="./assets/qr-mobile.svg" alt="QR code" width="140" /> | **iPhone (Safari):** Share → Add to Home Screen<br><br>**Android (Chrome):** ⋮ menu → Install app<br><br>After the first load it also opens offline. |
 
----
+## For developers: use the data
 
-## Why This Exists
+Everything the app shows comes from three JSON files, licensed **CC BY 4.0**. No build step, no framework, no dependencies.
 
-Parents of newborns and toddlers are flooded with conflicting advice from books, social media, and apps — *Montessori says this, Pikler says that, pediatric guidelines say something else.* Few tools let you:
+| File | Contents |
+| :--- | :--- |
+| [`data/sources.json`](./data/sources.json) | Language-neutral: the 5 lanes, the schedule of 42 topics (`id`, `lane`, `start`, `end` in months, `sources`), and 58 sources (`authors`, `year`, `title`, `journal`, `evidenceType`, `url`, `openAccessUrl`) |
+| [`data/i18n/en.json`](./data/i18n/en.json), [`ja.json`](./data/i18n/ja.json) | Text per language: topics (`title`, `tagline`, `whyNow`, `actions`, `phrases`, `deeper`, `watch`), `ageGuide` (bands with `items` and `play`), `songs`, `make` |
+| [`data/song-lyrics.json`](./data/song-lyrics.json) | Timed lyrics and melody notes (MIDI number, start, duration) for the 25 songs |
 
-1. Enter a **birth date (starting from 0 months / newborn)** and immediately see what applies **right now**.
-2. Compare **multiple parenting & educational philosophies** alongside **peer-reviewed developmental science** on one visual timeline.
-3. See clearly **where approaches agree (consensus)** vs. **where they genuinely differ** (e.g., supervised awake Tummy Time vs. Pikler's unassisted rolling; Montessori's tactile letters at 3–5y vs. Waldorf waiting until ~7y) — so parents can choose calmly without guilt.
-4. Click straight through to **primary peer-reviewed citations (PubMed / PMC / DOI)** and original pedagogy texts.
+```js
+const base = 'https://mirute02.github.io/early-years-atlas/data';
+const [core, en] = await Promise.all(
+  ['sources.json', 'i18n/en.json'].map((f) => fetch(`${base}/${f}`).then((r) => r.json()))
+);
 
-## Key Features
+const months = 8;
+const now = core.itemSchedule.filter((it) => it.start <= months && months < it.end);
+for (const it of now) console.log(it.lane, en.items[it.id].title, it.sources);
 
-- **Mobile-First for Real Parenting Moments**
-  - **One-handed bottom navigation** (`Right Now` / `Timeline` / `Compare` / `Papers`)
-  - **3-layer progressive disclosure**: 3-second surface card (headline + 1 ready-to-say phrase) → 30-second practical ideas → deep primary literature with limitations/caveats
-  - **Night-feed mode**: low-blue warm dark theme designed for dark nurseries
-  - **Sticky swimlane timeline**: zoom between `0–12m detail`, `0–3y`, and `0–6y`, with optional **WHO gross motor normal windows** overlay so normal variation is always visible
-- **Privacy & Security First**
-  - **Zero tracking, zero cookies, zero external CDNs, zero backend servers**
-  - Birth date & bookmarks stay strictly in your browser's `localStorage`
-  - **One-tap "Erase local data"** button
-  - Strict **Content Security Policy (CSP)** and `referrer: no-referrer`
-  - Read more in [PRIVACY.md](./PRIVACY.md)
-- **Open Bilingual Dataset (`JA` / `EN`)**
-  - Language-agnostic primary citations in [`data/sources.json`](./data/sources.json)
-  - Separate localized bundles in [`data/i18n/en.json`](./data/i18n/en.json) and [`data/i18n/ja.json`](./data/i18n/ja.json) — adding a new language requires translating a single JSON file
+const band = en.ageGuide.find((b) => b.start <= months && months < b.end);
+console.log(band.items.map((x) => `${x.do} → ${x.effect}`), band.play.map((p) => p.name));
+```
 
-## Included Perspectives & Evidence Transparency
+Run it locally with any static server:
 
-Every citation is explicitly labeled by evidence type so readers can distinguish randomized trials and meta-analyses from observational pedagogy models:
+```sh
+git clone https://github.com/mirute02/early-years-atlas.git
+cd early-years-atlas && python3 -m http.server 8000
+```
 
-| Lane | Focus | Example Primary Sources |
+How it is built:
+
+- Plain HTML, CSS and JavaScript; a service worker for offline use.
+- No cookies, analytics, external CDNs or backend. Birth date and bookmarks stay in `localStorage`, with a one-tap erase. See [PRIVACY.md](./PRIVACY.md).
+- Strict Content Security Policy (`script-src 'self'`) and `referrer: no-referrer`.
+- A new language is one more file in `data/i18n/`.
+
+## How far to trust it
+
+- Nothing here has been reviewed by a doctor or a specialist.
+- The topics cite their sources. The age guide, the play ideas, the song notes and the making section are the author's summaries and have been checked less closely.
+- Evidence type is shown for each source so that a trial is not confused with a practice text. For the mobiles, what matches research and what is only Montessori practice is stated separately.
+- Corrections are welcome: open an issue with the source.
+
+## Perspectives and example sources
+
+| Lane | Focus | Example sources |
 | :--- | :--- | :--- |
-| **Developmental Science** | Brain architecture, language, attachment, motor windows, executive function | Harvard CDC (Serve & Return), WHO (2006), Moore et al. (2025 Cochrane), Hewitt et al. (2020 *Pediatrics*), Kuhl (2004 *Nat Rev Neurosci*), Ferjan Ramírez et al. (2020 *PNAS*), Colonnesi et al. (2010), Whitehurst et al. (1988), Romeo et al. (2018), Diamond (2013) |
-| **Montessori** | Absorbent mind, sensitive periods, prepared environment, practical life | Montessori (*The Absorbent Mind*), Lillard et al. (2017 *Front Psychol*; 2025 *Front Dev Psychol*) |
-| **BabyTalk** | Quiet 1-on-1 time, following child's focus, responsive expansion (0–4y + preschool dialogue extension) | Ward (*BabyTalk*, 2000; 1999 *Int J Lang Commun Disord*), Ferjan Ramírez et al. (2020), Romeo et al. (2018) |
-| **Pikler / RIE** | Respectful caregiving as dialogue, self-initiated free movement (0–3y + preschool autonomy extension) | Pikler (*Peaceful Babies – Contented Mothers*), Gerber (*Dear Parent*), Sagastui et al. (2020 *Front Psychol*), WHO (2006) |
-| **Play-Based / Waldorf** | Daily rhythm, open-ended play, imaginative play, unhurried academics | Yogman et al. (2018/2025 AAP *Pediatrics*), Steiner (1907) |
+| **Developmental science** | Language, attachment, motor windows, sleep safety, executive function | WHO (2006), Moore et al. (2025, Cochrane), Hewitt et al. (2020), Kuhl (2004), Ferjan Ramírez et al. (2020), Romeo et al. (2018), Diamond (2013) |
+| **Montessori** | Sensitive periods, prepared environment, practical life | Montessori (*The Absorbent Mind*), Lillard et al. (2017; 2025) |
+| **BabyTalk** | Quiet one-to-one time, following the child's focus | Ward (2000; 1999) |
+| **Pikler / RIE** | Care as dialogue, self-initiated movement | Pikler, Gerber, Sagastui et al. (2020) |
+| **Play-based / Waldorf** | Daily rhythm, open-ended play, unhurried academics | Yogman et al. (2018, AAP), Steiner (1907) |
 
 ## Copyright & Important Disclaimer
 

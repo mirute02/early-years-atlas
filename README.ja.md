@@ -1,41 +1,94 @@
 # 育ちの横断マップ / Early Years Atlas（0歳0ヶ月〜6歳）
 
-**生年月日を入れるだけで、発達科学（査読付き公開論文）と複数の教育方針（モンテッソーリ・語りかけ育児・ピクレ/RIE・遊び中心/シュタイナー）を横断比較できる、スマホ対応・完全ローカル保存のオープンソースWebアプリです。**
+**その月齢で何をするとよいか、なぜか。発達科学と、モンテッソーリ・語りかけ育児・ピクレ/RIE・遊び中心/シュタイナーを、0〜6歳の1本の年齢軸に並べ、すべての項目に出典を付けました。**
 
-[English README](./README.md)
+スマホ向けの無料Webアプリ（日本語・英語）と、公開データです。登録なし、送信なし、オフラインでも動きます。
+
+**開く：** https://mirute02.github.io/early-years-atlas/ ・ [日本語](https://mirute02.github.io/early-years-atlas/ja/) ・ [English](https://mirute02.github.io/early-years-atlas/en/) ・ [English README](./README.md)
 
 <p align="center">
-  <img src="./assets/og-image.png" alt="育ちの横断マップ プレビュー" width="760" />
+  <img src="./assets/screenshots/ja-map.webp" alt="方針ごとの年齢軸の図表" width="250" />
+  <img src="./assets/screenshots/ja-guide.webp" alt="月齢別ガイド：すること→期待されること" width="250" />
+  <img src="./assets/screenshots/ja-songs.webp" alt="子守唄・わらべうた集" width="250" />
 </p>
 
-## スマホから今すぐ開く（無料・登録不要・オフライン対応）
+## 入っているもの
 
-- **公開Webアプリ（言語自動判定）:** https://mirute02.github.io/early-years-atlas/
-- **日本語ページ直リンク:** https://mirute02.github.io/early-years-atlas/ja/
-- **English Page:** https://mirute02.github.io/early-years-atlas/en/
+| | |
+| :--- | :--- |
+| **図表マップ** | 42項目を5つの帯（発達科学と4つの方針）で1本の年齢軸に表示。簡易版と詳細版を切り替え |
+| **月齢別ガイド** | 20の時期（2歳までは2ヶ月ごと、以降は半年ごと）。「すること→期待されること」85行。複数の方針で共通するものに印 |
+| **遊び方** | 月齢別に88個。絵、やり方、育つ力つき |
+| **うた** | 権利の切れた子守唄・わらべうた25曲。音源3音色、歌詞の色送り、音程バー |
+| **手づくり** | 月齢順のモビール（個数・距離・素材・根拠）、土台と吊るし方、折り紙の手順図 |
+| **方針の違い** | 方針どうしで一致する点と、違う点 |
+| **出典・論文** | 58件。根拠の種類（メタ分析・試験・指針・実践の原著）を示し、PubMed / PMC / DOI へリンク |
 
-| PCでGitHubを見ている方（スマホカメラで読込） | ホーム画面に追加してアプリのように使う（PWA） |
+## 使う人へ
+
+- 生年月日を入れると「いま」に合う内容が出ます。入力はどこにも送られません。
+- 各項目は3段階で開きます。見出しと声かけ → 具体的なやり方 → 出典と研究の限界。
+- 方針の違いは、正誤ではなく違いとして示しています。
+- テーマは3種類。夜間の授乳向けの、暖色の暗いテーマもあります。
+
+| パソコンで見ている方はスマホで読み取り | ホーム画面に追加 |
 | :---: | :--- |
-| <img src="./assets/qr-mobile.svg" alt="スマホ用QRコード" width="140" /> | **iPhone（Safari）:** URLを開く → 画面下の **共有ボタン** → **「ホーム画面に追加」**<br><br>**Android（Chrome）:** URLを開く → 右上 **⋮メニュー** → **「アプリをインストール / ホーム画面に追加」**<br><br>一度読み込めばオフラインでも動作し、アイコン1タップで片手起動できます。 |
+| <img src="./assets/qr-mobile.svg" alt="QRコード" width="140" /> | **iPhone（Safari）：** 共有 → ホーム画面に追加<br><br>**Android（Chrome）：** ⋮メニュー → アプリをインストール<br><br>一度開けば、オフラインでも開けます。 |
 
----
+## 開発者へ：データを使う
 
-## このプロジェクトの特徴
+アプリに出る内容は、すべて3種類のJSONファイルに入っています。ライセンスは **CC BY 4.0** です。ビルドもフレームワークも依存もありません。
 
-1. **0歳0ヶ月（新生児期）から6歳まで、生年月日に連動**
-   - 生年月日を入れると「いまここ ▼」のラインが図表に引かれ、前後の時期もスライダーで気軽に覗けます。
-2. **「共通点」と「方針ごとの違い」が一目でわかる**
-   - 例：起きている間のうつ伏せ遊び（Tummy Time推奨 vs ピクレの自発的寝返り待ち）、文字・数の導入時期（モンテッソーリ vs シュタイナー）など。流派の違いが見えることで、「うちの子に合うものを選んでいいんだ」という安心感につながります。
-3. **すべての項目に一次出典（PubMed / PMC / DOI・原著）つき**
-   - 「メタ分析」「RCT」「縦断・脳科学研究」「学会指針」「教育実践・原著」のようにエビデンスの性質を明示し、研究の限界・注意点も併記しています。
-4. **抱っこ中・夜間授乳中でも見やすいスマホUI**
-   - **片手下部ナビゲーション**（`いまここ` / `全体図表` / `方針の違い` / `出典・論文`）
-   - **3層構造**：表面は「見出し＋そのまま言える声かけ1つ」で3秒確認 → タップで背景・環境づくり → 最深部で一次論文へ
-   - **夜間授乳モード**：暗い部屋でも眩しくない低ブルーライト暖色ダークテーマ
-   - **WHO運動発達の正常幅ガイド**：個人差の広さ（例：ひとり歩きは8〜18ヶ月が正常範囲）を図表に重ねて表示
-5. **徹底した個人情報保護とセキュリティ**
-   - お子さまの生年月日や気になるメモは **お使いの端末（`localStorage`）のみ**に保存。サーバー送信・Cookie・アクセス解析・外部CDNは**一切ゼロ**です。
-   - 厳格な **Content Security Policy（CSP）** とワンタップの **「端末データを全消去」** ボタンを実装しています（詳細：[PRIVACY.md](./PRIVACY.md)）。
+| ファイル | 内容 |
+| :--- | :--- |
+| [`data/sources.json`](./data/sources.json) | 言語に依らない部分。5つの帯、42項目の時期（`id`・`lane`・`start`・`end`（月）・`sources`）、出典58件（`authors`・`year`・`title`・`journal`・`evidenceType`・`url`・`openAccessUrl`） |
+| [`data/i18n/ja.json`](./data/i18n/ja.json)、[`en.json`](./data/i18n/en.json) | 言語ごとの文章。項目（`title`・`tagline`・`whyNow`・`actions`・`phrases`・`deeper`・`watch`）、`ageGuide`（時期ごとの `items` と `play`）、`songs`、`make` |
+| [`data/song-lyrics.json`](./data/song-lyrics.json) | 25曲の歌詞のタイミングと旋律（MIDI番号・開始・長さ） |
+
+```js
+const base = 'https://mirute02.github.io/early-years-atlas/data';
+const [core, ja] = await Promise.all(
+  ['sources.json', 'i18n/ja.json'].map((f) => fetch(`${base}/${f}`).then((r) => r.json()))
+);
+
+const months = 8;
+const now = core.itemSchedule.filter((it) => it.start <= months && months < it.end);
+for (const it of now) console.log(it.lane, ja.items[it.id].title, it.sources);
+
+const band = ja.ageGuide.find((b) => b.start <= months && months < b.end);
+console.log(band.items.map((x) => `${x.do} → ${x.effect}`), band.play.map((p) => p.name));
+```
+
+手元で動かすには、静的サーバーがあれば足ります。
+
+```sh
+git clone https://github.com/mirute02/early-years-atlas.git
+cd early-years-atlas && python3 -m http.server 8000
+```
+
+作り：
+
+- 素のHTML・CSS・JavaScriptと、オフライン用のService Worker。
+- Cookie・アクセス解析・外部CDN・サーバーはありません。生年月日とメモは端末の `localStorage` だけに保存し、ワンタップで消せます（[PRIVACY.md](./PRIVACY.md)）。
+- 厳格な Content Security Policy（`script-src 'self'`）と `referrer: no-referrer`。
+- 言語の追加は、`data/i18n/` にファイルを1つ足すだけです。
+
+## どこまで信頼できるか
+
+- 医師・専門家の監修は受けていません。
+- 各項目には出典を付けています。月齢別ガイド、遊び方、うたの説明、手づくりは制作者による要約で、項目ほど細かくは確認できていません。
+- 出典ごとに根拠の種類を示し、試験と実践の原著を区別できるようにしています。モビールは、研究と合う点と、モンテッソーリの実践だけによる点を分けて書いています。
+- 誤りの指摘を歓迎します。出典を添えて Issue を立ててください。
+
+## 方針と出典の例
+
+| 帯 | 主な内容 | 出典の例 |
+| :--- | :--- | :--- |
+| **発達科学** | ことば、愛着、運動発達の幅、安全な睡眠、実行機能 | WHO (2006)、Moore ら (2025, Cochrane)、Hewitt ら (2020)、Kuhl (2004)、Ferjan Ramírez ら (2020)、Romeo ら (2018)、Diamond (2013) |
+| **モンテッソーリ** | 敏感期、整えられた環境、日常生活の練習 | Montessori『吸収する心』、Lillard ら (2017; 2025) |
+| **語りかけ育児** | 静かな1対1の時間、子どもの注目に合わせる | Ward (2000; 1999) |
+| **ピクレ / RIE** | 対話としての世話、自発的な動き | Pikler、Gerber、Sagastui ら (2020) |
+| **遊び中心 / シュタイナー** | 生活のリズム、自由な遊び、急がない学習 | Yogman ら (2018, AAP)、Steiner (1907) |
 
 ## 著作権・免責事項（必読）
 
