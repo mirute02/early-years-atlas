@@ -838,19 +838,158 @@
     return lines.length - 1;
   }
 
-  function renderKaraokeHtml(lines, timeSec) {
-    if (!lines || !lines.length) return '';
-    const idx = findKaraokeLineIndex(lines, timeSec);
-    const cur = lines[idx];
-    const next = lines[idx + 1] || null;
-    const segsHtml = cur.segs.map((seg, si) => {
+  function buildKaraokeSegsHtml(cur, timeSec) {
+    return cur.segs.map((seg, si) => {
       const fill = timeSec <= seg.t ? 0 : timeSec >= seg.e ? 100 : Math.round(((timeSec - seg.t) / Math.max(0.01, seg.e - seg.t)) * 100);
       const isNow = timeSec >= seg.t && timeSec < seg.e;
       return `<span class="k-seg ${isNow ? 'is-active' : ''}" data-seg-idx="${si}" style="--fill:${fill}%">${escapeHtml(seg.w)}</span>`;
     }).join('');
+  }
+
+  function fillRoundRect(ctx, x, y, w, h, r) {
+    if (w <= 0 || h <= 0) return;
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawPitchBar(canvas, noteData, timeSec) {
+    if (!canvas || !noteData || !noteData.items || !noteData.items.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(120, Math.round(rect.width || canvas.clientWidth || 260));
+    const cssH = Math.max(44, Math.round(rect.height || canvas.clientHeight || 58));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const cs = getComputedStyle(canvas);
+    const primary = (cs.getPropertyValue('--primary') || '#3b6e8c').trim();
+    const muted = (cs.getPropertyValue('--fg-muted') || '#6b7280').trim();
+    const border = (cs.getPropertyValue('--border') || '#d8d5cc').trim();
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    // Subtle horizontal pitch guide lanes
+    const padY = 9;
+    const innerH = cssH - padY * 2;
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.55;
+    for (let g = 0; g < 4; g++) {
+      const gy = Math.round(padY + (innerH * g) / 3) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(cssW, gy);
+      ctx.stroke();
+    }
+
+    // Sliding window: 1.4s past + 4.6s ahead (playhead at ~23.3% from left)
+    const PAST = 1.4;
+    const AHEAD = 4.6;
+    const SPAN = PAST + AHEAD;
+    const playX = Math.round((PAST / SPAN) * cssW);
+
+    // Vertical pitch range (at least 8 semitones so narrow warabeuta look balanced)
+    const rawSpan = Math.max(0, noteData.max - noteData.min);
+    const padSemi = rawSpan < 6 ? (8 - rawSpan) / 2 : 1.5;
+    const minP = noteData.min - padSemi;
+    const maxP = noteData.max + padSemi;
+    const pRange = Math.max(1, maxP - minP);
+    const barH = Math.max(6, Math.min(9, Math.round(innerH / Math.max(6, pRange * 0.65))));
+
+    const toX = (sec) => ((sec - (timeSec - PAST)) / SPAN) * cssW;
+    const toY = (midi) => padY + (1 - (midi - minP) / pRange) * innerH;
+
+    let activeY = null;
+    const items = noteData.items;
+    for (let i = 0; i < items.length; i++) {
+      const n = items[i];
+      const midi = n[0];
+      const st = n[1];
+      const en = st + n[2];
+      if (en < timeSec - PAST - 0.1) continue;
+      if (st > timeSec + AHEAD + 0.1) break;
+
+      const x1 = toX(st);
+      const x2 = toX(en);
+      const w = Math.max(4, x2 - x1 - 1.5);
+      const cy = toY(midi);
+      const y = cy - barH / 2;
+      const isActive = timeSec >= st && timeSec < en;
+
+      // Base upcoming bar
+      ctx.globalAlpha = isActive ? 0.36 : 0.24;
+      ctx.fillStyle = isActive ? primary : muted;
+      fillRoundRect(ctx, x1, y, w, barH, barH / 2);
+
+      // Filled sung portion (left of playhead)
+      if (timeSec > st) {
+        const fillW = Math.min(w, Math.max(0, playX - x1));
+        if (fillW > 0.5) {
+          ctx.save();
+          if (isActive) {
+            ctx.shadowColor = primary;
+            ctx.shadowBlur = 7;
+          }
+          ctx.globalAlpha = isActive ? 1 : 0.85;
+          ctx.fillStyle = primary;
+          fillRoundRect(ctx, x1, y, fillW, barH, barH / 2);
+          ctx.restore();
+        }
+      }
+
+      if (isActive) activeY = cy;
+    }
+
+    // Playhead vertical line
+    ctx.globalAlpha = 0.72;
+    ctx.strokeStyle = primary;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(playX + 0.5, 3);
+    ctx.lineTo(playX + 0.5, cssH - 3);
+    ctx.stroke();
+
+    // Glowing dot when a note is sounding at the playhead
+    if (activeY !== null) {
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = primary;
+      ctx.shadowColor = primary;
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(playX + 0.5, activeY, Math.max(4, barH * 0.55), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function renderKaraokeHtml(lines, timeSec, hasNotes) {
+    if (!lines || !lines.length) return '';
+    const idx = findKaraokeLineIndex(lines, timeSec);
+    const cur = lines[idx];
+    const next = lines[idx + 1] || null;
+    const segsHtml = buildKaraokeSegsHtml(cur, timeSec);
     const nextText = next ? next.segs.map((s) => s.w).join('') : '';
     return `
       <div class="song-karaoke" data-karaoke-line="${idx}" aria-live="off">
+        ${hasNotes ? '<canvas class="karaoke-pitch" aria-hidden="true"></canvas>' : ''}
         <div class="karaoke-cur" lang="${state.lang === 'en' ? 'en' : 'ja'}">${segsHtml}</div>
         <div class="karaoke-next" lang="${state.lang === 'en' ? 'en' : 'ja'}">${nextText ? escapeHtml(nextText) : '&nbsp;'}</div>
       </div>
@@ -863,17 +1002,29 @@
     const bar = cardEl.querySelector('.song-progress > span');
     if (bar) bar.style.width = `${Math.round(ratio * 100)}%`;
 
-    const lines = player.getLyrics(state.lang, tid);
-    if (!lines || !lines.length) return;
     const box = cardEl.querySelector('.song-karaoke');
     if (!box) return;
 
+    const pitchCanvas = box.querySelector('.karaoke-pitch');
+    const noteData = player.getNotes ? player.getNotes(tid) : null;
+    if (pitchCanvas && noteData) {
+      drawPitchBar(pitchCanvas, noteData, timeSec);
+    }
+
+    const lines = player.getLyrics(state.lang, tid);
+    if (!lines || !lines.length) return;
+
     const idx = findKaraokeLineIndex(lines, timeSec);
+    const cur = lines[idx];
     if (Number(box.dataset.karaokeLine) !== idx) {
-      box.outerHTML = renderKaraokeHtml(lines, timeSec);
+      box.dataset.karaokeLine = String(idx);
+      const curEl = box.querySelector('.karaoke-cur');
+      const nextEl = box.querySelector('.karaoke-next');
+      const next = lines[idx + 1] || null;
+      if (curEl) curEl.innerHTML = buildKaraokeSegsHtml(cur, timeSec);
+      if (nextEl) nextEl.innerHTML = next ? escapeHtml(next.segs.map((s) => s.w).join('')) : '&nbsp;';
       return;
     }
-    const cur = lines[idx];
     const segEls = box.querySelectorAll('.k-seg');
     cur.segs.forEach((seg, si) => {
       const el = segEls[si];
@@ -922,6 +1073,7 @@
         ? (loading ? escapeHtml(t('songsLoading')) : '■ ' + escapeHtml(t('songsStop')))
         : (hasErr ? escapeHtml(t('songsPlayErr')) : '▶ ' + escapeHtml(t('songsPlay')));
       const lines = isActive && player ? player.getLyrics(state.lang, trackId) : null;
+      const noteData = isActive && player && player.getNotes ? player.getNotes(trackId) : null;
       return `
       <li class="song ${fits(s) ? 'is-now' : ''} ${isActive ? 'is-playing' : ''}" data-song-id="${escapeHtml(trackId)}">
         <div class="song-head">
@@ -932,7 +1084,7 @@
         ${s.native ? `<p class="song-native" lang="ja">${escapeHtml(s.native)}</p>` : ''}
         ${s.first ? `<p class="song-first"><b>${escapeHtml(t('songsFirst'))}</b><span lang="ja">♪ ${escapeHtml(s.first)}…</span></p>` : ''}
         <p class="song-how">${escapeHtml(s.how)}</p>
-        ${isActive && lines ? renderKaraokeHtml(lines, curTime) : ''}
+        ${isActive && lines ? renderKaraokeHtml(lines, curTime, Boolean(noteData)) : ''}
         ${isActive ? `<div class="song-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ''}
         <div class="song-actions">
           ${canPlay ? `<button type="button" class="ctrl-btn song-play" data-song-play="${escapeHtml(trackId)}" data-song-cat="${escapeHtml(s.cat)}" aria-pressed="${isActive ? 'true' : 'false'}">${playLabel}</button>` : ''}
@@ -958,6 +1110,11 @@
           <p class="chart-note">${escapeHtml(t('songsNote'))}</p>
         </details>
       </div>`;
+    if (playing && player && player.getNotes) {
+      const pitchCanvas = root.querySelector(`.song[data-song-id="${playing}"] .karaoke-pitch`);
+      const activeNotes = player.getNotes(playing);
+      if (pitchCanvas && activeNotes) drawPitchBar(pitchCanvas, activeNotes, curTime);
+    }
     root.querySelectorAll('[data-song-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const next = btn.dataset.songPreset;

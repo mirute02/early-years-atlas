@@ -1939,12 +1939,22 @@ a:focus-visible {
   font-size: 0.85rem;
 }
 
-/* Synchronized karaoke lyrics box */
+/* Synchronized karaoke lyrics & pitch guide bar */
 .song-karaoke {
   margin-top: 4px;
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.karaoke-pitch {
+  display: block;
+  width: 100%;
+  height: 58px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: var(--surface-alt);
   border: 1px solid var(--border);
 }
 

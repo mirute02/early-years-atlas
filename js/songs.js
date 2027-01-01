@@ -229,6 +229,11 @@
     return byLang ? (byLang[id] || null) : null;
   }
 
+  function getNotes(id) {
+    if (!lyricsCache || !lyricsCache.notes) return null;
+    return lyricsCache.notes[id] || null;
+  }
+
   global.EarlyYearsSongs = {
     PRESETS,
     has: (id) => TRACKS.has(id),
@@ -239,6 +244,7 @@
     setPreset,
     loadLyrics,
     getLyrics,
+    getNotes,
     isLooping: () => Boolean(active && active.loop),
     isLoading: () => Boolean(active && active.loading),
     currentTime: () => (active ? active.time : 0),
