@@ -397,6 +397,7 @@
         </li>
       `;
     }).join('');
+    const plays = state.detail === 'simple' ? (band.play || []).slice(0, 3) : (band.play || []);
     return `
       <section class="guide-band ${isCurrent ? 'is-current' : ''}">
         <h3 class="guide-band-title">
@@ -404,7 +405,14 @@
           ${isCurrent ? `<span class="badge guide-now-badge">${escapeHtml(t('guideCurrent'))}</span>` : ''}
         </h3>
         <p class="guide-sign"><strong>${escapeHtml(t('guideSign'))}${state.lang === 'en' ? ': ' : '：'}</strong>${escapeHtml(band.sign)}</p>
+        <h4 class="guide-subhead">${escapeHtml(t('guideDoTitle'))}</h4>
         <ul class="guide-rows">${rows}</ul>
+        ${plays.length ? `
+          <h4 class="guide-subhead">${escapeHtml(t('guidePlayTitle'))}</h4>
+          <ul class="guide-plays">
+            ${plays.map((pl) => `<li><strong>${escapeHtml(pl.name)}</strong><span>${escapeHtml(pl.how)}</span></li>`).join('')}
+          </ul>
+        ` : ''}
       </section>
     `;
   }
@@ -436,7 +444,7 @@
         </div>
       </div>
       ${body}
-      <p class="chart-note">${escapeHtml(t('guideNote'))}</p>
+      <p class="chart-note">${escapeHtml(t('guideNote'))} ${escapeHtml(t('guidePlayNote'))}</p>
     `;
     card.querySelectorAll('[data-guide-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
