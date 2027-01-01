@@ -1907,3 +1907,73 @@ a:focus-visible {
   color: #fff;
   border-color: var(--primary);
 }
+
+/* Sound preset selector bar */
+.song-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.song-presets-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+
+.song-presets-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.song-preset-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+
+/* Synchronized karaoke lyrics box */
+.song-karaoke {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.karaoke-cur {
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.k-seg {
+  display: inline;
+  background: linear-gradient(90deg, var(--primary) var(--fill, 0%), var(--fg-muted) var(--fill, 0%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.k-seg.is-active {
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.karaoke-next {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  opacity: 0.72;
+  line-height: 1.4;
+}
