@@ -1571,3 +1571,20 @@ a:focus-visible {
 .age-guide--in-map {
   margin-bottom: 0;
 }
+
+/* Age guide: lines recommended by more than one approach */
+.guide-dots {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+
+.guide-shared {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.guide-meta {
+  flex-wrap: wrap;
+  min-width: 0;
+}

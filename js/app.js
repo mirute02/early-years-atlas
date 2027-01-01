@@ -384,12 +384,16 @@
   function renderGuideBand(band, isCurrent) {
     const known = new Set(state.shared.itemSchedule.map((it) => it.id));
     const rows = (state.detail === 'simple' ? band.items.slice(0, 3) : band.items).map((it) => {
-      const sched = state.shared.itemSchedule.find((x) => x.id === it.ref);
-      const lane = sched ? getLaneMeta(sched.lane) : null;
+      // Lanes that recommend the same thing: the line's own topic plus `also`.
+      const laneIds = [it.ref, ...(it.also || [])].map((id) => {
+        const entry = state.shared.itemSchedule.find((x) => x.id === id);
+        return entry && entry.lane;
+      }).filter((v, i, arr) => v && arr.indexOf(v) === i);
+      const lanes = laneIds.map((id) => getLaneMeta(id)).filter(Boolean);
       return `
         <li class="guide-row">
           <div class="guide-do">
-            ${lane ? `<span class="dot" style="background: var(${lane.colorToken});" title="${escapeHtml(lane.shortName)}"></span>` : ''}
+            <span class="guide-dots">${lanes.map((l) => `<span class="dot" style="background: var(${l.colorToken});" title="${escapeHtml(l.shortName)}"></span>`).join('')}</span>
             <span>${escapeHtml(it.do)}</span>
           </div>
           <div class="guide-effect">
@@ -397,6 +401,7 @@
             <span>${escapeHtml(it.effect)}</span>
           </div>
           <div class="guide-meta">
+            ${lanes.length > 1 ? `<span class="badge guide-shared" title="${escapeHtml(lanes.map((l) => l.shortName).join(' / '))}">${escapeHtml(t('guideShared', { n: lanes.length }))}</span>` : ''}
             <span class="badge guide-basis guide-basis--${escapeHtml(it.basis)}">${escapeHtml(t('guideBasis_' + it.basis))}</span>
             ${known.has(it.ref) ? `<button type="button" class="btn-subtle" data-open-item="${escapeHtml(it.ref)}">${escapeHtml(t('guideOpen'))}</button>` : ''}
           </div>
@@ -459,7 +464,7 @@
         </div>
       </div>
       ${body}
-      <p class="chart-note">${escapeHtml(t('guideNote'))} ${escapeHtml(t('guidePlayNote'))}</p>
+      <p class="chart-note">${escapeHtml(t('guideSharedNote'))} ${escapeHtml(t('guideNote'))} ${escapeHtml(t('guidePlayNote'))}</p>
     `;
     card.querySelectorAll('[data-guide-step]').forEach((btn) => {
       btn.addEventListener('click', () => {

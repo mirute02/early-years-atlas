@@ -61,6 +61,8 @@
     "guideBasis_guideline": "Guideline",
     "guideBasis_practice": "Practice",
     "guideCurrent": "Now",
+    "guideShared": "{n} approaches agree",
+    "guideSharedNote": "Lines with several coloured dots and a \"shared\" badge are recommended by more than one approach. When in doubt, start there.",
     "guidePlayGrows": "Builds",
     "guidePlayHope": "Leads towards",
     "guidePlayNote": "These are common examples. \"Builds\" and \"Leads towards\" describe the usual course of development, not effects tested for each game, and this is not a checklist. Follow whatever your child enjoys.",
@@ -526,7 +528,7 @@
         "Following 95 infants (Mundy 2007), the ability to follow gaze and pointing at 12 months and to initiate sharing at 18 months predicted language at 24 months.",
         "A meta-analysis (Colonnesi 2010) confirmed the link between pointing and later language, especially declarative pointing ('look!').",
         "Observing 24 mother–child pairs (Tomasello & Farrar 1986), talk about what the child was already attending to correlated positively with vocabulary at 21 months; talk that redirected attention correlated negatively.",
-        "Even at 6–9 months infants look slightly longer at a named food or body part (Bergelson 2012). Words are getting through before speech begins."
+        "Even at 6–9 months, infants are starting to link familiar words to things (Bergelson 2012)."
       ],
       "watch": [
         "The age at which pointing appears varies. Joint attention is not something to drill; it grows from sharing enjoyment.",
@@ -550,7 +552,7 @@
       "deeper": [
         "Whitehurst 1988 was the first experiment to show that teaching parents dialogic reading raised children's expressive vocabulary after about a month.",
         "A meta-analysis of 16 studies (Mol 2008) found a moderate effect on expressive vocabulary compared with ordinary reading (d = 0.59), mainly at ages 2–3 and smaller at 4–5.",
-        "In all-day home recordings (Weisleder 2013), more speech addressed directly to the child at 19 months went with larger vocabulary at 24 months; overheard speech did not."
+        "The amount of speech addressed directly to the child is linked with later vocabulary (Weisleder 2013)."
       ],
       "watch": [
         "A barrage of questions takes the fun out of a book. One question every few pages is plenty.",
@@ -575,7 +577,7 @@
         "Diamond 2013 describes three core executive functions — inhibition, working memory and cognitive flexibility — and reviews how they suffer under stress, lack of sleep, loneliness and lack of exercise, and improve when continually challenged.",
         "In an fMRI study of 36 children aged 4–6 (Romeo 2018), the number of conversational turns with adults, more than the number of words heard, was linked to activity in language-related brain areas.",
         "Harvard's guide lists imaginary play, storytelling, freeze-type songs and games, and sorting with changing rules for ages 3–5. The guide itself notes that not all of these have been proven in studies.",
-        "In a survey of 6–7-year-olds (Barker 2014), children with more time not organised by adults tended to be better at self-directed goal setting (a single-time correlation)."
+        "Time not organised by adults is linked with self-directed goal setting (Barker 2014; a single-time correlation)."
       ],
       "watch": [
         "This is not about training endurance. Young children can't wait or switch easily because these skills are still developing, over many years.",
@@ -621,7 +623,7 @@
       "phrases": ["\"Plop—it fell right in! Want to try again?\"", "\"You passed it from your right hand to your left.\""],
       "deeper": [
         "Montessori called the hand 'the instrument of intelligence' and held that activity with the hands supports the development of the mind.",
-        "In an experiment with 18–30-month-olds (Dauch 2018), children played longer with each toy, and in more varied ways, in a room with 4 toys than with 16. The children were somewhat older, but it supports the idea of offering few items.",
+        "An experiment also found that children play longer with each toy when there are fewer (Dauch 2018, 18–30 months).",
         "In the WHO motor study, sitting without support was reached anywhere from 3.8 to 9.2 months. The age at which both hands become free varies."
       ],
       "watch": [
@@ -723,7 +725,7 @@
       "deeper": [
         "Ward held that a quiet background makes it easier for a baby to attend to a voice, and built the programme on half an hour a day of quiet one-to-one time.",
         "Her clinical study (Ward 1999) began at a mean age of 10.6 months; the guidance for 0–4 months rests on the author's clinical experience.",
-        "In home recordings (Christakis 2009), more audible TV went with fewer adult words heard, fewer child vocalisations and fewer conversational turns.",
+        "In homes with more audible TV, children heard fewer adult words (Christakis 2009).",
         "The AAP (2016) advises avoiding screen media other than video chatting under 18 months."
       ],
       "watch": [
@@ -747,7 +749,7 @@
       "phrases": ["\"That spoon is smooth and shiny. Tap, tap—hear that sound?\"", "\"Ball. The ball is rolling. Oh, the ball went away.\""],
       "deeper": [
         "At 6–9 months infants look slightly longer at a named food or body part (Bergelson 2012). Long before speaking, they are starting to link the words they hear to things.",
-        "In Tomasello & Farrar 1986, talk about what the child was already attending to correlated positively with later vocabulary; talk that redirected attention correlated negatively — consistent with the principle of following the child's lead.",
+        "Talk about what a child is already attending to is linked with larger vocabulary later (Tomasello & Farrar 1986).",
         "Observing parents with 10–16-month-olds (Sosa 2016), play with electronic toys came with fewer adult words and fewer conversational turns than play with books or traditional toys."
       ],
       "watch": [
@@ -823,7 +825,7 @@
       "deeper": [
         "Following 50 parent–child pairs (Rowe 2012), children who heard more talk removed from the here and now (narratives, explanations) at around 42 months tended to have larger vocabularies a year later.",
         "A review (Salmon & Reese 2016) concludes that the more parents discuss past events in a detailed, emotional and collaborative way, the stronger children's memory, with benefits for language and socio-emotional skills.",
-        "In an fMRI study of 4–6-year-olds (Romeo 2018), the number of conversational turns was linked to activity in language-related brain areas.",
+        "The number of conversational turns is also linked with activity in language areas of the brain (Romeo 2018).",
         "The BabyTalk programme itself covers 0–4 years; this section extends its approach using later research."
       ],
       "watch": [
@@ -904,8 +906,8 @@
         "An observational study at the Pikler nursery school in Budapest (Sagastui 2020) found educators using three distinct levels of involvement in free play, supporting children's self-determination.",
         "Gerber recommended putting what you see into words without judging it — the practice later nicknamed 'sportscasting'.",
         "In an experiment with 12–36-month-olds (Schmidt 2008), having an adult programme on in the background shortened play episodes and reduced focus (a small effect).",
-        "In an experiment with 18–30-month-olds (Dauch 2018), children played longer and in more varied ways with each toy when there were 4 toys than when there were 16.",
-        "In an experiment with 4–6-year-olds (Bonawitz 2011), children taught one use of a toy played mostly with that use and were less likely to find its other functions."
+        "An experiment also found that children play longer with each toy when there are fewer (Dauch 2018).",
+        "An experiment also found that teaching one use makes other uses less likely to be found (Bonawitz 2011, ages 4–6)."
       ],
       "watch": [
         "Watching is not ignoring. Meet the child's eyes when they look at you, and respond when asked.",
@@ -955,7 +957,7 @@
       "deeper": [
         "Steiner held that until about 7 children take in their surroundings and adults' behaviour by imitation, and stressed a calm environment and regular rhythm. This is an educational philosophy; only some elements have been tested scientifically.",
         "A consistent bedtime routine has been tested in a randomised trial (Mindell 2009): within two weeks, falling asleep and night wakings improved, as did mothers' mood (industry funded).",
-        "Observing parents with 10–16-month-olds (Sosa 2016), play with electronic toys came with fewer adult words and fewer conversational turns than play with books or traditional toys.",
+        "Observation suggests adult words and exchanges drop during play with electronic toys (Sosa 2016).",
         "WHO (2019) gives sleep ranges of 14–17 hours at 0–3 months and 12–16 hours at 4–11 months, naps included. The AAP (2016) advises avoiding screen media other than video chatting under 18 months."
       ],
       "watch": [
@@ -1008,7 +1010,7 @@
       "deeper": [
         "The AAP (Yogman 2018) holds that learning through play supports executive function, language and social-emotional development, and recommends protecting playtime in the early years.",
         "A review of pretend play specifically (Lillard 2013), however, concluded that the evidence for strong causal claims that it is crucial for development is still weak. That does not mean it is useless; it may be one of several routes.",
-        "In a New Zealand study (Suggate 2013), children who began learning to read at about 7 had caught up by age 11 with those who began at 5, with no long-term disadvantage (not a randomised comparison).",
+        "One study found that children who began reading at about 7 had caught up by around 11 (Suggate 2013; not a randomised comparison).",
         "In a survey of 6–7-year-olds (Barker 2014), children with more time not organised by adults tended to be better at self-directed goal setting (a single-time correlation).",
         "WHO (2019) recommends at least 180 minutes of physical activity a day at ages 3–4, at least 60 of them energetic."
       ],
@@ -1128,7 +1130,7 @@
       "phrases": ["\"That's heavy. You carried it with both hands.\"", "\"No hurry. Let's walk slowly.\""],
       "deeper": [
         "In The Absorbent Mind, The Secret of Childhood, and her 1946 London lectures, Montessori described 'maximum effort' and treated movement as inseparable from the development of intelligence, putting purposeful movement — carrying, pouring, wiping — at the heart of practical life.",
-        "Watching new walkers (Adolph 2012), 12–19-month-olds averaged 2,368 steps per hour of free play. Walking a great deal is simply what this age does.",
+        "New walkers take over 2,000 steps on average in an hour of free play (Adolph 2012). Walking a great deal is simply what this age does.",
         "WHO (2019) recommends at least 180 minutes of movement a day at ages 1–2, and no more than 1 hour at a time restrained in a pushchair."
       ],
       "watch": [
@@ -1174,7 +1176,7 @@
       "phrases": ["\"It's a train. A long train is coming.\"", "\"Oh, it fell. Rolling… and it stopped.\""],
       "deeper": [
         "Ward's BabyTalk recommends following the child's focus of attention during the daily half hour, and not moving that attention with questions or directions.",
-        "In Tomasello & Farrar (1986), talk about what the child was already attending to correlated positively with later vocabulary; talk that redirected attention correlated negatively.",
+        "Talk about what the child was attending to went with larger vocabulary later, and talk that redirected attention with smaller (Tomasello & Farrar 1986).",
         "Ward's clinical study (Ward 1999) tested the programme as a whole, not the 'fewer questions' element on its own."
       ],
       "watch": [
@@ -1197,7 +1199,7 @@
       "deeper": [
         "Practice at the Pikler Institute avoids hanging moving toys over an infant or shaking a rattle to catch attention, so that the baby can explore objects at their own pace.",
         "Gerber (RIE) put it as 'passive toys make active children', preferring simple objects to toys that perform at the press of a button.",
-        "In an experiment with 18–30-month-olds (Dauch 2018), children with fewer toys played longer and in more varied ways with each one. The age differs, but the direction — keep the number small — is the same."
+        "An experiment also found that children play longer with each toy when there are fewer (Dauch 2018, 18–30 months). The age differs, but the direction is the same."
       ],
       "watch": [
         "Montessori, which recommends mobiles, takes a different view of this age. No study has compared the two.",
@@ -1424,11 +1426,11 @@
       "start": 0, "end": 2,
       "sign": "Before head control; crying is the main signal",
       "items": [
-        { "ref": "sci-0-3-ssc", "basis": "research", "do": "Respond promptly to crying and hold skin to skin", "effect": "Supports continued breastfeeding and stable breathing and blood sugar; lays a base of security" },
+        { "ref": "sci-0-3-ssc", "also": ["bt-0-4-quiet", "pik-0-4-care", "ps-0-12-rhythm"], "basis": "research", "do": "Respond promptly to crying and hold skin to skin", "effect": "Supports continued breastfeeding and stable breathing and blood sugar; lays a base of security" },
         { "ref": "sci-0-12-safesleep", "basis": "guideline", "do": "Every sleep on the back, on a firm flat surface with nothing else in it", "effect": "Lowers the risk of sudden infant death and suffocation during sleep" },
         { "ref": "sci-1-6-tummy", "basis": "research", "do": "A few short, supervised spells of tummy time while awake each day", "effect": "Builds neck and shoulder strength; linked with later motor development" },
-        { "ref": "bt-0-4-quiet", "basis": "practice", "do": "Turn off the TV, bring your face to 20–30 cm and speak slowly", "effect": "Makes a voice easier to attend to; homes with less TV sound have more adult words reaching the child" },
-        { "ref": "pik-0-4-care", "basis": "practice", "do": "Before a nappy change or feed, say what you are about to do", "effect": "Turns care routines into time that builds the relationship" }
+        { "ref": "bt-0-4-quiet", "also": ["ps-0-12-rhythm", "pik-0-4-care"], "basis": "practice", "do": "Turn off the TV, bring your face to 20–30 cm and speak slowly", "effect": "Makes a voice easier to attend to; homes with less TV sound have more adult words reaching the child" },
+        { "ref": "pik-0-4-care", "also": ["bt-0-4-quiet"], "basis": "practice", "do": "Before a nappy change or feed, say what you are about to do", "effect": "Turns care routines into time that builds the relationship" }
       ],
       "play": [
         { "id": "play-00-1", "name": "Face gazing", "how": "During feeds and cuddles, show slow changes of expression from 20–30 cm", "grows": "Eye contact; security", "hope": "Leads to interest in faces and, later, social smiles" },
@@ -1441,7 +1443,7 @@
       "start": 2, "end": 4,
       "sign": "Social smiles; head control arriving",
       "items": [
-        { "ref": "sci-2-6-stillface", "basis": "research", "do": "Answer the baby's sounds and smiles with your voice and face", "effect": "The baby learns the rhythm of exchange; responsive care is linked with secure attachment" },
+        { "ref": "sci-2-6-stillface", "also": ["bt-0-4-quiet", "pik-0-4-care"], "basis": "research", "do": "Answer the baby's sounds and smiles with your voice and face", "effect": "The baby learns the rhythm of exchange; responsive care is linked with secure attachment" },
         { "ref": "sci-1-6-tummy", "basis": "guideline", "do": "Lengthen tummy time gradually towards 30 minutes a day in total", "effect": "The amount WHO recommends; builds the strength to lift the head and push up" },
         { "ref": "mon-0-5-visual", "basis": "practice", "do": "Offer a mobile to watch while lying on the back, or a low mirror", "effect": "Gives practice in tracking and focusing" },
         { "ref": "pik-3-12-objects", "basis": "practice", "do": "Place a cotton cloth within reach and wait for the baby to reach", "effect": "A first experience of acting on an object by their own choice" }
@@ -1458,7 +1460,7 @@
       "sign": "Rolling; reaching for things",
       "items": [
         { "ref": "bt-4-9-focus", "basis": "research", "do": "Name what the baby is looking at, in short repeated sentences", "effect": "Talk about what a child is already attending to goes with larger vocabulary later" },
-        { "ref": "pik-4-15-freemove", "basis": "practice", "do": "On a safe floor space, let the baby move freely in positions they reach unaided", "effect": "More opportunity for self-initiated movement practice" },
+        { "ref": "pik-4-15-freemove", "also": ["mon-0-5-visual"], "basis": "practice", "do": "On a safe floor space, let the baby move freely in positions they reach unaided", "effect": "More opportunity for self-initiated movement practice" },
         { "ref": "ps-0-12-rhythm", "basis": "research", "do": "Keep the same sequence before bed every night (bath, lotion, song, lights out)", "effect": "Falling asleep gets quicker and night wakings fewer" },
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Once head control is steady and food looks interesting, start solids a spoonful at a time", "effect": "Supplies iron and other nutrients that milk alone stops covering" }
       ],
@@ -1473,11 +1475,11 @@
       "start": 6, "end": 8,
       "sign": "Sitting; babbling; first wariness of strangers",
       "items": [
-        { "ref": "sci-6-12-speech", "basis": "research", "do": "When the baby babbles, answer at once, face to face, in words", "effect": "Babbling shifts towards adult speech sounds; live interaction supports sound discrimination" },
+        { "ref": "sci-6-12-speech", "also": ["bt-4-9-focus"], "basis": "research", "do": "When the baby babbles, answer at once, face to face, in words", "effect": "Babbling shifts towards adult speech sounds; live interaction supports sound discrimination" },
         { "ref": "sci-6-18-attachment", "basis": "research", "do": "When the baby cries or follows you, pick them up and settle them", "effect": "Sensitive responding is linked with secure attachment" },
-        { "ref": "mon-5-12-grasp", "basis": "practice", "do": "Offer things to grasp, pass from hand to hand and drop", "effect": "Practice in using hand and eye together" },
+        { "ref": "mon-5-12-grasp", "also": ["pik-3-12-objects", "ps-0-12-rhythm"], "basis": "practice", "do": "Offer things to grasp, pass from hand to hand and drop", "effect": "Practice in using hand and eye together" },
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Bring in iron-containing foods, and stop when the mouth closes", "effect": "Guards against iron shortage; responsive feeding protects the child's own sense of enough" },
-        { "ref": "bt-4-9-focus", "basis": "research", "do": "Play together with books and simple toys more than with toys that flash and beep", "effect": "More adult words and more back-and-forth exchanges" }
+        { "ref": "bt-4-9-focus", "also": ["pik-3-12-objects", "ps-0-12-rhythm", "mon-5-12-grasp"], "basis": "research", "do": "Play together with books and simple toys more than with toys that flash and beep", "effect": "More adult words and more back-and-forth exchanges" }
       ],
       "play": [
         { "id": "play-06-1", "name": "Babble chat", "how": "Answer \"bababa\" as if in conversation", "grows": "Sound imitation; turn-taking", "hope": "A wider range of babble sounds and longer exchanges" },
@@ -1490,7 +1492,7 @@
       "start": 8, "end": 10,
       "sign": "Crawling; pulling to stand; following you",
       "items": [
-        { "ref": "sci-9-18-joint", "basis": "research", "do": "Look at what the child is looking at, together, and name it", "effect": "Shared attention is linked with later language development" },
+        { "ref": "sci-9-18-joint", "also": ["bt-4-9-focus"], "basis": "research", "do": "Look at what the child is looking at, together, and name it", "effect": "Shared attention is linked with later language development" },
         { "ref": "pik-4-15-freemove", "basis": "research", "do": "Skip the baby walker and widen the floor space instead", "effect": "Avoids walker-related injuries such as falls down stairs" },
         { "ref": "sci-6-18-attachment", "basis": "research", "do": "Say so before you step away and greet on return; play peekaboo", "effect": "The child can use you as a secure base for exploring" },
         { "ref": "mon-5-12-grasp", "basis": "practice", "do": "Make chances for finger foods and picking things up (mind choking)", "effect": "Practice in the thumb-and-finger pincer grip" }
@@ -1506,8 +1508,8 @@
       "start": 10, "end": 12,
       "sign": "Pointing; cruising; imitating",
       "items": [
-        { "ref": "bt-9-18-label", "basis": "research", "do": "Answer pointing and sounds by naming the thing", "effect": "Pointing is linked with language development; answering ties words to things" },
-        { "ref": "sci-6-12-speech", "basis": "research", "do": "Put face-to-face talk with family ahead of videos and audio", "effect": "In an experiment, video or audio alone produced no sound learning" },
+        { "ref": "bt-9-18-label", "also": ["sci-9-18-joint"], "basis": "research", "do": "Answer pointing and sounds by naming the thing", "effect": "Pointing is linked with language development; answering ties words to things" },
+        { "ref": "sci-6-12-speech", "also": ["bt-9-18-label", "ps-0-12-rhythm"], "basis": "research", "do": "Put face-to-face talk with family ahead of videos and audio", "effect": "In an experiment, video or audio alone produced no sound learning" },
         { "ref": "pik-4-15-freemove", "basis": "practice", "do": "Wait for pulling up and first steps; don't walk the child by the hands", "effect": "Balance is learned at the child's own pace (there is no evidence that helping does harm)" },
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Eat at the same table and offer foods to pick up", "effect": "Builds familiarity with varied foods; no honey before the first birthday" }
       ],
@@ -1522,9 +1524,9 @@
       "start": 12, "end": 14,
       "sign": "Walking alone; first words",
       "items": [
-        { "ref": "mon-12-36-effort", "basis": "guideline", "do": "Walk at the child's pace and hand over slightly heavy carrying jobs", "effect": "More time moving (WHO suggests at least 180 minutes a day in total)" },
-        { "ref": "bt-9-18-label", "basis": "research", "do": "Say what the child was trying to say in the right form (don't ask for a repeat)", "effect": "More speech addressed directly to the child goes with larger vocabulary months later" },
-        { "ref": "pik-12-36-uninterrupted", "basis": "research", "do": "Keep the TV off during play, and watch for 10 seconds before stepping in", "effect": "Play episodes last longer without background TV" },
+        { "ref": "mon-12-36-effort", "also": ["ps-12-72-outdoor", "sci-12-60-daily"], "basis": "guideline", "do": "Walk at the child's pace and hand over slightly heavy carrying jobs", "effect": "More time moving (WHO suggests at least 180 minutes a day in total)" },
+        { "ref": "bt-9-18-label", "also": ["sci-9-18-joint"], "basis": "research", "do": "Say what the child was trying to say in the right form (don't ask for a repeat)", "effect": "More speech addressed directly to the child goes with larger vocabulary months later" },
+        { "ref": "pik-12-36-uninterrupted", "also": ["ps-12-36-openplay", "bt-12-36-comment"], "basis": "research", "do": "Keep the TV off during play, and watch for 10 seconds before stepping in", "effect": "Play episodes last longer without background TV" },
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Keep bedtime and its routine regular, and no more than 1 hour at a time strapped in", "effect": "The sleep range at ages 1–2 is 11–14 hours including naps" }
       ],
       "play": [
@@ -1539,9 +1541,9 @@
       "sign": "Steadier walking; copying adults",
       "items": [
         { "ref": "mon-12-30-order", "basis": "practice", "do": "Give things fixed places and do routines in the same order each day", "effect": "The child knows what comes next and can fetch and put away unaided" },
-        { "ref": "ps-12-36-openplay", "basis": "research", "do": "Keep few toys out, plus open-ended things like boxes and cloths", "effect": "With fewer toys, children play longer and in more varied ways with each" },
+        { "ref": "ps-12-36-openplay", "also": ["pik-12-36-uninterrupted"], "basis": "research", "do": "Keep few toys out, plus open-ended things like boxes and cloths", "effect": "With fewer toys, children play longer and in more varied ways with each" },
         { "ref": "pik-12-48-limits", "basis": "practice", "do": "Move off-limits things away; when you must stop something, go close and say it briefly", "effect": "Fewer 'no's, and the limits that remain come across more clearly" },
-        { "ref": "ps-12-72-outdoor", "basis": "guideline", "do": "Go outside every day: soil, sand, slopes", "effect": "More movement, and sensory experience that indoors lacks" }
+        { "ref": "ps-12-72-outdoor", "also": ["mon-12-36-effort", "sci-12-60-daily"], "basis": "guideline", "do": "Go outside every day: soil, sand, slopes", "effect": "More movement, and sensory experience that indoors lacks" }
       ],
       "play": [
         { "id": "play-14-1", "name": "Push and pull", "how": "Push a cart or box; pull a toy on a string", "grows": "Whole-body strength; changing direction", "hope": "Steadier walking and steering round obstacles" },
@@ -1554,10 +1556,10 @@
       "start": 16, "end": 18,
       "sign": "Words multiplying; 'me do it' appears",
       "items": [
-        { "ref": "bt-12-36-comment", "basis": "research", "do": "Instead of asking \"What's this?\", say the answer", "effect": "Talk that follows the child's focus goes with larger vocabulary" },
+        { "ref": "bt-12-36-comment", "also": ["sci-9-18-joint"], "basis": "research", "do": "Instead of asking \"What's this?\", say the answer", "effect": "Talk that follows the child's focus goes with larger vocabulary" },
         { "ref": "mon-12-30-order", "basis": "practice", "do": "Set up dressing and hand-washing at the child's height and size", "effect": "More experiences of 'I did it myself'" },
-        { "ref": "ps-12-36-openplay", "basis": "research", "do": "Before showing how a thing works, watch how the child uses it", "effect": "Teaching one use makes other uses less likely to be found (experiment with 4–6-year-olds)" },
-        { "ref": "sci-9-18-joint", "basis": "research", "do": "Share a picture book and name whatever the child points to", "effect": "Words heard while sharing attention are easier to learn" }
+        { "ref": "ps-12-36-openplay", "also": ["pik-12-36-uninterrupted"], "basis": "research", "do": "Before showing how a thing works, watch how the child uses it", "effect": "Teaching one use makes other uses less likely to be found (experiment with 4–6-year-olds)" },
+        { "ref": "sci-9-18-joint", "also": ["bt-9-18-label"], "basis": "research", "do": "Share a picture book and name whatever the child points to", "effect": "Words heard while sharing attention are easier to learn" }
       ],
       "play": [
         { "id": "play-16-1", "name": "First pretending", "how": "Pretend to drink from an empty cup; feed a doll", "grows": "Pretending; imitation", "hope": "The base for pretend play; re-enacting what familiar people do" },
@@ -1570,10 +1572,10 @@
       "start": 18, "end": 20,
       "sign": "Two-word phrases budding; more tantrums",
       "items": [
-        { "ref": "sci-18-36-dialogic", "basis": "research", "do": "Ask questions while reading, and expand a little on the child's answers", "effect": "Expressive vocabulary grows" },
-        { "ref": "bt-18-36-expand", "basis": "practice", "do": "Add one word to what the child says (\"Doggy\" → \"Doggy is sleeping\")", "effect": "The child hears a slightly longer model built on their own words" },
-        { "ref": "sci-18-48-emotion", "basis": "research", "do": "During a tantrum keep the child safe and stay near; name the feeling once calm", "effect": "Children whose parents talk about feelings understand emotions better" },
-        { "ref": "ps-18-72-helping", "basis": "research", "do": "Hand over truly useful steps: washing vegetables, passing the laundry", "effect": "18-month-olds help unasked; this puts that wish to use" }
+        { "ref": "sci-18-36-dialogic", "also": ["bt-18-36-expand"], "basis": "research", "do": "Ask questions while reading, and expand a little on the child's answers", "effect": "Expressive vocabulary grows" },
+        { "ref": "bt-18-36-expand", "also": ["sci-18-36-dialogic"], "basis": "practice", "do": "Add one word to what the child says (\"Doggy\" → \"Doggy is sleeping\")", "effect": "The child hears a slightly longer model built on their own words" },
+        { "ref": "sci-18-48-emotion", "also": ["pik-12-48-limits"], "basis": "research", "do": "During a tantrum keep the child safe and stay near; name the feeling once calm", "effect": "Children whose parents talk about feelings understand emotions better" },
+        { "ref": "ps-18-72-helping", "also": ["mon-12-30-order"], "basis": "research", "do": "Hand over truly useful steps: washing vegetables, passing the laundry", "effect": "18-month-olds help unasked; this puts that wish to use" }
       ],
       "play": [
         { "id": "play-18-1", "name": "Playing house", "how": "Pretend cooking with a pan and spoon; looking after a doll", "grows": "Pretend play; verbal exchange", "hope": "More two-word phrases, and play that takes on roles" },
@@ -1602,10 +1604,10 @@
       "start": 22, "end": 24,
       "sign": "Vocabulary surging; more 'no'",
       "items": [
-        { "ref": "sci-18-36-dialogic", "basis": "research", "do": "Re-read the same book and let the child supply what comes next", "effect": "Reading where the child talks builds more vocabulary than listening alone" },
-        { "ref": "mon-18-36-small", "basis": "practice", "do": "Allow time to study tiny things, and give their exact names (mind choking)", "effect": "Sharper observation and more precise vocabulary" },
+        { "ref": "sci-18-36-dialogic", "also": ["bt-18-36-expand"], "basis": "research", "do": "Re-read the same book and let the child supply what comes next", "effect": "Reading where the child talks builds more vocabulary than listening alone" },
+        { "ref": "mon-18-36-small", "also": ["bt-18-36-expand"], "basis": "practice", "do": "Allow time to study tiny things, and give their exact names (mind choking)", "effect": "Sharper observation and more precise vocabulary" },
         { "ref": "sci-18-48-emotion", "basis": "practice", "do": "Give notice before a transition (\"One more slide, then home\")", "effect": "The child can see it coming; fewer tantrum triggers" },
-        { "ref": "pik-12-48-limits", "basis": "practice", "do": "State what isn't optional plainly, and accept the tears that follow", "effect": "The limit holds and the feeling is not denied, which is reassuring" }
+        { "ref": "pik-12-48-limits", "also": ["sci-18-48-emotion"], "basis": "practice", "do": "State what isn't optional plainly, and accept the tears that follow", "effect": "The limit holds and the feeling is not denied, which is reassuring" }
       ],
       "play": [
         { "id": "play-22-1", "name": "Make-believe objects", "how": "A block becomes a car, a box a house; the adult follows the story", "grows": "Imagination; play with a storyline", "hope": "Short stories appear in play, explained in words" },
@@ -1618,11 +1620,11 @@
       "start": 24, "end": 30,
       "sign": "2 to 2½: two- and three-word sentences; 'by myself'",
       "items": [
-        { "ref": "bt-18-36-expand", "basis": "research", "do": "Add one short explanation to a new word (\"This is a watering can. It gives the flowers water.\")", "effect": "Hearing varied, more advanced vocabulary goes with larger vocabulary a year later" },
-        { "ref": "sci-18-36-dialogic", "basis": "research", "do": "With a book, ask \"Why?\" and \"What happens next?\"", "effect": "Expressive vocabulary grows" },
-        { "ref": "mon-12-30-order", "basis": "practice", "do": "Set up practical-life work: pouring, wiping, carrying", "effect": "Hand control, and concentration through to the end" },
-        { "ref": "sci-18-48-emotion", "basis": "research", "do": "Once calm, look back: \"You were cross just now\"", "effect": "The child learns words for feelings; emotional understanding grows" },
-        { "ref": "ps-18-72-helping", "basis": "practice", "do": "Cook and clean slowly where the child can see, and hand over one step", "effect": "Everyday skills are picked up through imitation" }
+        { "ref": "bt-18-36-expand", "also": ["sci-18-36-dialogic", "mon-18-36-small"], "basis": "research", "do": "Add one short explanation to a new word (\"This is a watering can. It gives the flowers water.\")", "effect": "Hearing varied, more advanced vocabulary goes with larger vocabulary a year later" },
+        { "ref": "sci-18-36-dialogic", "also": ["bt-18-36-expand"], "basis": "research", "do": "With a book, ask \"Why?\" and \"What happens next?\"", "effect": "Expressive vocabulary grows" },
+        { "ref": "mon-12-30-order", "also": ["ps-18-72-helping"], "basis": "practice", "do": "Set up practical-life work: pouring, wiping, carrying", "effect": "Hand control, and concentration through to the end" },
+        { "ref": "sci-18-48-emotion", "also": ["pik-12-48-limits"], "basis": "research", "do": "Once calm, look back: \"You were cross just now\"", "effect": "The child learns words for feelings; emotional understanding grows" },
+        { "ref": "ps-18-72-helping", "also": ["mon-12-30-order"], "basis": "practice", "do": "Cook and clean slowly where the child can see, and hand over one step", "effect": "Everyday skills are picked up through imitation" }
       ],
       "play": [
         { "id": "play-24-1", "name": "Pretend scenes", "how": "Shop, doctor — acting out familiar scenes", "grows": "Understanding roles; conversation", "hope": "Lines that fit the other person, and longer exchanges" },
@@ -1636,11 +1638,11 @@
       "start": 30, "end": 36,
       "sign": "2½ to 3: conversations last; pretend substitutions",
       "items": [
-        { "ref": "ps-12-36-openplay", "basis": "practice", "do": "Keep boxes, cloths and blocks — things that can stand for anything — within reach", "effect": "Pretend play broadens" },
+        { "ref": "ps-12-36-openplay", "also": ["pik-12-36-uninterrupted"], "basis": "practice", "do": "Keep boxes, cloths and blocks — things that can stand for anything — within reach", "effect": "Pretend play broadens" },
         { "ref": "bt-12-36-comment", "basis": "practice", "do": "Describe what you are doing together as you do it", "effect": "Fewer questions and instructions; the child talks more readily" },
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Keep screens to 1 hour a day, watched and talked about together", "effect": "The WHO and AAP benchmark; less is considered better" },
-        { "ref": "pik-12-36-uninterrupted", "basis": "practice", "do": "Help from the least upward: come close, put it into words, lend a little hand", "effect": "Leaves the child the experience of solving it" },
-        { "ref": "ps-12-72-outdoor", "basis": "guideline", "do": "Daily outdoor play using the whole body: running, climbing, squatting", "effect": "Makes the 180-minutes-a-day activity benchmark easier to reach" }
+        { "ref": "pik-12-36-uninterrupted", "also": ["ps-12-36-openplay"], "basis": "practice", "do": "Help from the least upward: come close, put it into words, lend a little hand", "effect": "Leaves the child the experience of solving it" },
+        { "ref": "ps-12-72-outdoor", "also": ["mon-12-36-effort", "sci-12-60-daily"], "basis": "guideline", "do": "Daily outdoor play using the whole body: running, climbing, squatting", "effect": "Makes the 180-minutes-a-day activity benchmark easier to reach" }
       ],
       "play": [
         { "id": "play-30-1", "name": "Taking a role", "how": "Being the parent or the driver — play with a chosen role", "grows": "Taking another's viewpoint; language", "hope": "Speaking in role and sharing play with friends" },
@@ -1654,8 +1656,8 @@
       "start": 36, "end": 42,
       "sign": "3 to 3½: pretend play; 'why?'",
       "items": [
-        { "ref": "bt-36-72-narrative", "basis": "research", "do": "Ask about the day — \"Who with?\" \"Then what?\" — and add detail to the answers", "effect": "Stronger memory for events, with benefits for vocabulary and understanding of feelings" },
-        { "ref": "ps-36-72-pretend", "basis": "guideline", "do": "When you join pretend play, follow the child's story", "effect": "The AAP holds that play supports language and executive function (causal evidence for pretend play alone is weak)" },
+        { "ref": "bt-36-72-narrative", "also": ["sci-36-72-ef"], "basis": "research", "do": "Ask about the day — \"Who with?\" \"Then what?\" — and add detail to the answers", "effect": "Stronger memory for events, with benefits for vocabulary and understanding of feelings" },
+        { "ref": "ps-36-72-pretend", "also": ["pik-36-72-autonomy"], "basis": "guideline", "do": "When you join pretend play, follow the child's story", "effect": "The AAP holds that play supports language and executive function (causal evidence for pretend play alone is weak)" },
         { "ref": "pik-36-72-autonomy", "basis": "research", "do": "Instead of \"well done\", say what you saw (\"You climbed to the top by yourself\")", "effect": "Children praised for effort and strategy tend to believe ability can grow (a correlation)" },
         { "ref": "mon-36-72-sensory", "basis": "practice", "do": "Offer activities that compare, order and sort by size, colour and texture", "effect": "Noticing differences and putting them into words" },
         { "ref": "mon-36-72-grace", "basis": "practice", "do": "At a calm moment, act out and practise greetings and how to ask", "effect": "More words and ways to use when a tricky moment comes" }
@@ -1675,7 +1677,7 @@
         { "ref": "sci-36-72-ef", "basis": "research", "do": "Play turn-taking games and stop-and-go games like 'statues'", "effect": "Practice in waiting, switching and keeping in mind (executive function)" },
         { "ref": "mon-36-66-writing", "basis": "practice", "do": "Play at splitting words into sounds: word chains, \"something beginning with…\"", "effect": "Prepares for linking letters with sounds" },
         { "ref": "ps-36-72-story", "basis": "practice", "do": "Tell a short folk tale without a book, in the same words, several days running", "effect": "Listening, and picturing a scene in the mind" },
-        { "ref": "sci-12-60-daily", "basis": "guideline", "do": "At least 180 minutes of movement a day, 60 of them out-of-breath play", "effect": "The WHO benchmark for ages 3–4; sleep 10–13 hours" }
+        { "ref": "sci-12-60-daily", "also": ["ps-12-72-outdoor"], "basis": "guideline", "do": "At least 180 minutes of movement a day, 60 of them out-of-breath play", "effect": "The WHO benchmark for ages 3–4; sleep 10–13 hours" }
       ],
       "play": [
         { "id": "play-42-1", "name": "Turn-taking games", "how": "Turns on the slide; simple card-flipping games", "grows": "Waiting; understanding rules", "hope": "Keeping turns, and gradually carrying on after losing" },
@@ -1690,7 +1692,7 @@
       "sign": "4 to 4½: interest in number; playing with friends",
       "items": [
         { "ref": "mon-48-72-math", "basis": "practice", "do": "Count out snacks; compare \"which has more?\"", "effect": "A sense of quantity comes before the numerals" },
-        { "ref": "bt-36-72-narrative", "basis": "research", "do": "Talk over past events together, feelings included", "effect": "Memory, and understanding of one's own and others' feelings" },
+        { "ref": "bt-36-72-narrative", "also": ["sci-36-72-ef"], "basis": "research", "do": "Talk over past events together, feelings included", "effect": "Memory, and understanding of one's own and others' feelings" },
         { "ref": "sci-36-72-ef", "basis": "research", "do": "Play games with rules together: board games, cards", "effect": "Experience of holding a rule in mind, and carrying on after losing" },
         { "ref": "ps-36-72-arts", "basis": "practice", "do": "Do the same handwork on the same weekday: wet painting, modelling, baking", "effect": "Experience of materials, and a sense of the week's shape" }
       ],
@@ -1706,9 +1708,9 @@
       "start": 54, "end": 60,
       "sign": "4½ to 5: interest in letters; play gets planned",
       "items": [
-        { "ref": "mon-36-66-writing", "basis": "practice", "do": "If letters interest the child: finger-writing in sand, making their name with cards", "effect": "Sound and letter shape connect before a pencil is needed" },
-        { "ref": "ps-36-72-pretend", "basis": "research", "do": "Don't overfill the schedule; leave do-anything time every day", "effect": "Children with more unstructured time tend to be better at self-directed goals (a correlation)" },
-        { "ref": "mon-36-72-grace", "basis": "practice", "do": "Give roles done for others: teaching a younger child, serving a guest", "effect": "Practice in turning consideration into action" },
+        { "ref": "mon-36-66-writing", "also": ["ps-36-72-pretend"], "basis": "practice", "do": "If letters interest the child: finger-writing in sand, making their name with cards", "effect": "Sound and letter shape connect before a pencil is needed" },
+        { "ref": "ps-36-72-pretend", "also": ["pik-36-72-autonomy", "sci-36-72-ef"], "basis": "research", "do": "Don't overfill the schedule; leave do-anything time every day", "effect": "Children with more unstructured time tend to be better at self-directed goals (a correlation)" },
+        { "ref": "mon-36-72-grace", "also": ["ps-18-72-helping"], "basis": "practice", "do": "Give roles done for others: teaching a younger child, serving a guest", "effect": "Practice in turning consideration into action" },
         { "ref": "ps-12-72-outdoor", "basis": "practice", "do": "Watch over slightly challenging outdoor play: climbing roots, walking a log", "effect": "Judging one's own ability, and whole-body coordination" }
       ],
       "play": [
@@ -1724,9 +1726,9 @@
       "sign": "5 to 5½: thinks before making; plans with friends",
       "items": [
         { "ref": "ps-60-72-readiness", "basis": "practice", "do": "Hand over work that takes days to finish: knitting, woodwork, a vegetable patch", "effect": "Experience of looking ahead and keeping going" },
-        { "ref": "sci-36-72-ef", "basis": "research", "do": "Before starting, ask \"How will you make it?\"", "effect": "The ability to plan and carry through (executive function) grows strongly from 3 to 7" },
+        { "ref": "sci-36-72-ef", "also": ["ps-60-72-readiness"], "basis": "research", "do": "Before starting, ask \"How will you make it?\"", "effect": "The ability to plan and carry through (executive function) grows strongly from 3 to 7" },
         { "ref": "mon-48-72-math", "basis": "practice", "do": "Group things in tens; measure when cooking", "effect": "A sense of tens, and of quantity" },
-        { "ref": "bt-36-72-narrative", "basis": "research", "do": "Talk about tomorrow's plans and 'what if' too", "effect": "Children who hear more talk beyond the here and now tend to have larger vocabularies" }
+        { "ref": "bt-36-72-narrative", "also": ["sci-36-72-ef"], "basis": "research", "do": "Talk about tomorrow's plans and 'what if' too", "effect": "Children who hear more talk beyond the here and now tend to have larger vocabularies" }
       ],
       "play": [
         { "id": "play-60-1", "name": "Plan and build", "how": "Decide what to make, gather materials, finish over several days", "grows": "Looking ahead; seeing it through", "hope": "Picking the work up again the next day" },
@@ -1741,7 +1743,7 @@
       "sign": "5½ to 6: before school",
       "items": [
         { "ref": "ps-60-72-readiness", "basis": "practice", "do": "Whole-body play such as skipping rope and tree climbing, plus a responsible role", "effect": "Whole-body coordination, and seeing a responsibility through" },
-        { "ref": "mon-48-72-math", "basis": "practice", "do": "Count things out when playing shop; use numbers in board games", "effect": "Familiarity with using number, and quantity tied to numerals" },
+        { "ref": "mon-48-72-math", "also": ["ps-60-72-readiness"], "basis": "practice", "do": "Count things out when playing shop; use numbers in board games", "effect": "Familiarity with using number, and quantity tied to numerals" },
         { "ref": "pik-36-72-autonomy", "basis": "practice", "do": "After a mishap, ask \"What do you think we could do?\" before giving the answer", "effect": "More experience of thinking and deciding for themselves" },
         { "ref": "ps-36-72-story", "basis": "practice", "do": "Prepare seasonal festivals together from the start", "effect": "A feel for the year's cycle, and for what a festival means" }
       ],
