@@ -62,13 +62,14 @@ Every citation is explicitly labeled by evidence type so readers can distinguish
 
 - **Informal personal project / No warranty**: This is an independent, non-commercial personal project provided **"as-is"** for informal educational reference only. It is **not** medically reviewed, **not** affiliated with any Montessori, Pikler, Waldorf, or research organization, and **not** a substitute for professional pediatric advice or developmental screening. The author makes no warranty of accuracy, completeness, or currency and assumes no liability for any damages or outcomes arising from its use.
 - **Safety first**: Caregivers are solely responsible for everyday infant/child safety (including safe back-sleeping / SIDS prevention, choking, and fall prevention) and should always verify guidance against primary literature and official public-health guidelines (WHO, AAP, local health authorities).
-- **Copyright-safe summaries**: All descriptions are written in original wording with links to primary papers and reference pages. No copyrighted abstracts, book chapters, or tables are copied verbatim.
+- **Copyright-safe summaries & public-domain songs**: All descriptions are written in original wording with links to primary papers and reference pages. No copyrighted abstracts, book chapters, or tables are copied verbatim. The Songs view includes **only public-domain compositions and traditional Japanese folk/play songs** (where Japanese lyrics remain in copyright, only humming or solfege cues are displayed); all instrumental audio files are synthesized locally from scratch with no third-party master recordings.
 
 ## Contributing
 
 New peer-reviewed citations, nuanced caveats, and new language translations (`es`, `ko`, `zh`, `fr`, `de`, etc.) are very welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-## License
+## License & Third-Party Notices
 
 - Source code: **MIT License** (see [LICENSE](./LICENSE))
 - Original summaries & structured datasets (`data/`): **CC BY 4.0** (see [data/LICENSE](./data/LICENSE))
+- Synthesized audio SoundFont (`assets/audio/`): Rendered with FluidSynth (LGPL) using **FluidR3_GM SoundFont** — **MIT License** (Copyright © 2000–2002, 2008 Frank Wen; Copyright © 2008 Toby Smithe)
