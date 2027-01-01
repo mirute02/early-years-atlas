@@ -253,7 +253,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1.5px solid var(--primary);
@@ -274,7 +274,7 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 11px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -307,7 +307,7 @@ a:focus-visible {
 
 .preset-btn {
   flex-shrink: 0;
-  min-height: 36px;
+  min-height: 44px;
   padding: 5px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -435,7 +435,7 @@ a:focus-visible {
 }
 
 .btn-subtle {
-  min-height: 34px;
+  min-height: 44px;
   padding: 5px 12px;
   border-radius: 9px;
   border: 1px solid var(--border);
@@ -569,7 +569,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 5px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -1587,4 +1587,209 @@ a:focus-visible {
 .guide-meta {
   flex-wrap: wrap;
   min-width: 0;
+}
+
+/* ---- Small screens first: fold secondary content, keep one idea per screen ---- */
+
+/* Fold-away blocks (play ideas, reading notes, appendix charts) */
+.guide-fold,
+.appendix {
+  margin-top: 12px;
+}
+
+.guide-fold > summary,
+.appendix > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.guide-fold > summary::-webkit-details-marker,
+.appendix > summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-fold > summary::after,
+.appendix > summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  margin-right: 4px;
+  border-right: 2px solid var(--fg-muted);
+  border-bottom: 2px solid var(--fg-muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.guide-fold[open] > summary::after,
+.appendix[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.guide-fold[open] > summary {
+  margin-bottom: 8px;
+}
+
+.guide-fold-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.8rem;
+}
+
+.guide-fold--note > summary {
+  min-height: 44px;
+  border-style: dashed;
+  color: var(--fg-muted);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.guide-fold--note .chart-note {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.appendix > summary.appendix-head {
+  margin-top: 0;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.appendix > summary .appendix-title {
+  color: var(--fg);
+}
+
+.appendix > summary .appendix-sub {
+  margin: 0;
+  flex-basis: calc(100% - 30px);
+  order: 3;
+  font-weight: 500;
+}
+
+.appendix-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-fold > summary::after,
+  .appendix > summary::after {
+    transition: none;
+  }
+}
+
+/* Phones: play ideas as a compact list, picture on the left */
+@media (max-width: 599px) {
+  .guide-plays {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-plays li {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: start;
+    padding: 10px;
+  }
+
+  .guide-plays li > * {
+    grid-column: 2;
+  }
+
+  .guide-plays li > .guide-play-illus {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    margin-bottom: 0;
+  }
+
+  .guide-head .guide-nav {
+    width: 100%;
+  }
+
+  .guide-head .guide-nav .ctrl-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Phones: the lane name sits above its track so the bars get the full width */
+@media (max-width: 639px) {
+  .tl-row {
+    flex-direction: column;
+  }
+
+  .tl-label-col {
+    width: auto;
+    align-self: flex-start;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px 4px;
+    border-right: none;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 0.82rem;
+  }
+
+  .tl-axis-row .tl-label-col {
+    display: none;
+  }
+
+  .tl-track-col {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Small text floor for reading on a phone */
+.tl-bar-ref,
+.tl-now-pill,
+.guide-play-line b {
+  font-size: 0.8rem;
+}
+
+.mobile-nav-btn .nav-icon {
+  display: inline-flex;
+  height: 22px;
+}
+
+/* Tap targets: at least 44px tall on touch screens */
+.bm-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.open-detail-btn,
+.search-input,
+.btn-primary,
+.btn-danger-outline {
+  min-height: 44px;
+}
+
+.open-detail-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (pointer: coarse) {
+  main a,
+  .modal-card a {
+    padding-block: 8px;
+  }
 }
