@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v25';
+const CACHE_NAME = 'early-years-atlas-v26';
 const ASSETS = [
   './',
   './index.html',
@@ -6,11 +6,11 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=25',
-  './js/illustrations.js?v=25',
-  './js/songs.js?v=25',
-  './js/charts.js?v=25',
-  './js/app.js?v=25',
+  './css/style.css?v=26',
+  './js/illustrations.js?v=26',
+  './js/songs.js?v=26',
+  './js/charts.js?v=26',
+  './js/app.js?v=26',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',
@@ -209,6 +209,23 @@ self.addEventListener('fetch', (event) => {
   // re-rendering the cards never waits on the network. Replacing an image
   // under the same file name therefore needs a CACHE_NAME bump.
   if (url.pathname.includes('/assets/illustrations/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  // Song audio files are cached only when played (not precached at install).
+  // Byte-range requests (used by Safari/iOS <audio>) bypass the SW so partial
+  // 206 responses work natively without Cache API errors.
+  if (url.pathname.includes('/assets/audio/')) {
+    if (req.headers.has('range')) return;
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {

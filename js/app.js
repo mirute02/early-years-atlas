@@ -836,9 +836,20 @@
     if (!root || !data) return;
     const player = window.EarlyYearsSongs;
     const playing = player ? player.playingId() : null;
+    const loading = player ? player.isLoading() : false;
+    const looping = player ? player.isLooping() : false;
+    const pct = player ? Math.round(player.progress() * 100) : 0;
     const fits = (s) => state.months >= s.start && state.months < s.end;
-    const card = (s) => `
-      <li class="song ${fits(s) ? 'is-now' : ''}">
+    const card = (s) => {
+      const trackId = s.melody || s.id;
+      const canPlay = Boolean(player && player.has(trackId));
+      const isActive = playing === trackId;
+      const hasErr = state.songErrorId === trackId && !isActive;
+      const playLabel = isActive
+        ? (loading ? escapeHtml(t('songsLoading')) : '■ ' + escapeHtml(t('songsStop')))
+        : (hasErr ? escapeHtml(t('songsPlayErr')) : '▶ ' + escapeHtml(t('songsPlay')));
+      return `
+      <li class="song ${fits(s) ? 'is-now' : ''} ${isActive ? 'is-playing' : ''}" data-song-id="${escapeHtml(trackId)}">
         <div class="song-head">
           <h4 class="song-title">${escapeHtml(s.title)}</h4>
           <span class="badge">${escapeHtml(formatRange(s.start, s.end))}</span>
@@ -847,11 +858,14 @@
         ${s.native ? `<p class="song-native" lang="ja">${escapeHtml(s.native)}</p>` : ''}
         ${s.first ? `<p class="song-first"><b>${escapeHtml(t('songsFirst'))}</b><span lang="ja">♪ ${escapeHtml(s.first)}…</span></p>` : ''}
         <p class="song-how">${escapeHtml(s.how)}</p>
+        ${isActive ? `<div class="song-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ''}
         <div class="song-actions">
-          ${s.melody && player && player.has(s.melody) ? `<button type="button" class="ctrl-btn song-play" data-song-play="${escapeHtml(s.melody)}" aria-pressed="${playing === s.melody ? 'true' : 'false'}">${playing === s.melody ? '■ ' + escapeHtml(t('songsStop')) : '▶ ' + escapeHtml(t('songsPlay'))}</button>` : ''}
+          ${canPlay ? `<button type="button" class="ctrl-btn song-play" data-song-play="${escapeHtml(trackId)}" data-song-cat="${escapeHtml(s.cat)}" aria-pressed="${isActive ? 'true' : 'false'}">${playLabel}</button>` : ''}
+          ${isActive ? `<button type="button" class="ctrl-btn song-loop" data-song-loop aria-pressed="${looping ? 'true' : 'false'}">↻ ${escapeHtml(t('songsLoop'))}</button>` : ''}
           <a class="ctrl-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('songsSearch'))} ↗</a>
         </div>
       </li>`;
+    };
     root.innerHTML = `
       <div class="card">
         <h2 class="guide-title">${escapeHtml(t('songsTitle'))}</h2>
@@ -871,9 +885,21 @@
     root.querySelectorAll('[data-song-play]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.songPlay;
+        state.songErrorId = null;
         if (player.playingId() === id) { player.stop(); return; }
-        // The end callback also fires when another tune replaces this one.
-        if (!player.play(id, () => { if (state.view === 'songs') renderSongsView(); })) {
+        const defaultLoop = btn.dataset.songCat === 'lull';
+        const ok = player.play(id, {
+          loop: defaultLoop,
+          onState: () => { if (state.view === 'songs') renderSongsView(); },
+          onProgress: (tid, ratio) => {
+            const bar = root.querySelector(`.song[data-song-id="${tid}"] .song-progress > span`);
+            if (bar) bar.style.width = `${Math.round(ratio * 100)}%`;
+          },
+          onError: () => {
+            state.songErrorId = id;
+          }
+        });
+        if (!ok) {
           btn.textContent = t('songsNoAudio');
           btn.disabled = true;
           return;
@@ -881,6 +907,14 @@
         renderSongsView();
       });
     });
+    const loopBtn = root.querySelector('[data-song-loop]');
+    if (loopBtn) {
+      loopBtn.addEventListener('click', () => {
+        const next = !player.isLooping();
+        player.setLoop(next);
+        loopBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      });
+    }
   }
 
   function renderCompareView() {
