@@ -28,6 +28,9 @@
     dobExactMonths: null,
     dobDays: null,
     zoom: '0-12',
+    guideIndex: null, // band picked with the guide's own buttons; null follows the age
+    guideForMonths: null,
+    guideAll: false,
     detail: 'full', // 'simple' hides detail-only topics and the long sections
     enabledLanes: new Set(),
     nowLaneFilter: 'all',
@@ -365,7 +368,94 @@
   }
 
   // --- VIEW 1: RIGHT NOW (Illustrated, Light-Text Cards) ---
+  // --- AGE GUIDE: "what to do -> what it supports", one band at a time ---
+  function guideBandIndexFor(months) {
+    const bands = state.dict.ageGuide || [];
+    const i = bands.findIndex((b) => months >= b.start && months < b.end);
+    return i === -1 ? bands.length - 1 : i;
+  }
+
+  function renderGuideBand(band, isCurrent) {
+    const known = new Set(state.shared.itemSchedule.map((it) => it.id));
+    const rows = (state.detail === 'simple' ? band.items.slice(0, 3) : band.items).map((it) => {
+      const sched = state.shared.itemSchedule.find((x) => x.id === it.ref);
+      const lane = sched ? getLaneMeta(sched.lane) : null;
+      return `
+        <li class="guide-row">
+          <div class="guide-do">
+            ${lane ? `<span class="dot" style="background: var(${lane.colorToken});" title="${escapeHtml(lane.shortName)}"></span>` : ''}
+            <span>${escapeHtml(it.do)}</span>
+          </div>
+          <div class="guide-effect">
+            <span class="guide-arrow" aria-hidden="true">→</span>
+            <span>${escapeHtml(it.effect)}</span>
+          </div>
+          <div class="guide-meta">
+            <span class="badge guide-basis guide-basis--${escapeHtml(it.basis)}">${escapeHtml(t('guideBasis_' + it.basis))}</span>
+            ${known.has(it.ref) ? `<button type="button" class="btn-subtle" data-open-item="${escapeHtml(it.ref)}">${escapeHtml(t('guideOpen'))}</button>` : ''}
+          </div>
+        </li>
+      `;
+    }).join('');
+    return `
+      <section class="guide-band ${isCurrent ? 'is-current' : ''}">
+        <h3 class="guide-band-title">
+          ${escapeHtml(formatRange(band.start, band.end))}
+          ${isCurrent ? `<span class="badge guide-now-badge">${escapeHtml(t('guideCurrent'))}</span>` : ''}
+        </h3>
+        <p class="guide-sign"><strong>${escapeHtml(t('guideSign'))}${state.lang === 'en' ? ': ' : '：'}</strong>${escapeHtml(band.sign)}</p>
+        <ul class="guide-rows">${rows}</ul>
+      </section>
+    `;
+  }
+
+  function renderAgeGuide() {
+    const card = document.getElementById('ageGuideCard');
+    const bands = state.dict.ageGuide || [];
+    if (!card || !bands.length) { if (card) card.innerHTML = ''; return; }
+    // Picking a new age drops any band chosen with the guide's own buttons.
+    if (state.guideForMonths !== state.months) { state.guideIndex = null; state.guideForMonths = state.months; }
+    const nowIdx = guideBandIndexFor(state.months);
+    const idx = state.guideIndex === null ? nowIdx : state.guideIndex;
+    const body = state.guideAll
+      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx)).join('')
+      : renderGuideBand(bands[idx], idx === nowIdx);
+    card.innerHTML = `
+      <div class="guide-head">
+        <div>
+          <h2 class="guide-title">${escapeHtml(t('guideTitle'))}</h2>
+          <p class="guide-sub">${escapeHtml(t('guideSub'))}</p>
+        </div>
+        <div class="guide-nav">
+          ${state.guideAll ? '' : `
+            <button type="button" class="ctrl-btn" data-guide-step="-1" ${idx === 0 ? 'disabled' : ''}>‹ ${escapeHtml(t('guidePrev'))}</button>
+            <button type="button" class="ctrl-btn" data-guide-step="1" ${idx === bands.length - 1 ? 'disabled' : ''}>${escapeHtml(t('guideNext'))} ›</button>
+            ${idx !== nowIdx ? `<button type="button" class="ctrl-btn" data-guide-step="0">${escapeHtml(t('guideNowBtn'))}</button>` : ''}
+          `}
+          <button type="button" class="ctrl-btn" data-guide-all>${escapeHtml(t(state.guideAll ? 'guideShowOne' : 'guideShowAll'))}</button>
+        </div>
+      </div>
+      ${body}
+      <p class="chart-note">${escapeHtml(t('guideNote'))}</p>
+    `;
+    card.querySelectorAll('[data-guide-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const step = Number(btn.dataset.guideStep);
+        state.guideIndex = step === 0 ? null : Math.min(bands.length - 1, Math.max(0, idx + step));
+        renderAgeGuide();
+      });
+    });
+    card.querySelector('[data-guide-all]').addEventListener('click', () => {
+      state.guideAll = !state.guideAll;
+      renderAgeGuide();
+    });
+    card.querySelectorAll('[data-open-item]').forEach((btn) => {
+      btn.addEventListener('click', () => openItemModal(btn.dataset.openItem));
+    });
+  }
+
   function renderNowView() {
+    renderAgeGuide();
     const filterRow = document.getElementById('nowLaneFilter');
     const allBtn = `<button type="button" class="pill-btn" data-now-lane="all" aria-pressed="${state.nowLaneFilter === 'all'}">${escapeHtml(t('filterAllLanes'))}</button>`;
     const laneBtns = state.shared.lanes.map((l) => {

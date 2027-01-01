@@ -1385,3 +1385,132 @@ a:focus-visible {
   white-space: normal;
   text-align: center;
 }
+
+/* AGE GUIDE: what to do -> what it supports */
+.age-guide {
+  margin-bottom: 14px;
+}
+
+.guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.guide-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.guide-sub {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+  max-width: 46em;
+}
+
+.guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.guide-nav .ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.guide-band {
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--border);
+}
+
+.guide-band-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.guide-now-badge {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.guide-sign {
+  margin: 4px 0 10px;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+
+.guide-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  font-size: 0.93rem;
+}
+
+.guide-do {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.guide-do .dot {
+  flex: none;
+}
+
+.guide-effect {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.guide-arrow {
+  flex: none;
+  color: var(--fg-muted);
+}
+
+.guide-meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.guide-basis {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .guide-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-meta {
+    justify-content: flex-start;
+  }
+}
