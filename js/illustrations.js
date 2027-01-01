@@ -56,6 +56,11 @@
     'ps-60-72-readiness'
   ]);
 
+  // Pictures for the age guide's play ideas, stored as
+  // assets/illustrations/play/<play id>.webp. None are bundled yet:
+  // add the file, list the id here and in sw.js ASSETS.
+  const ILLUSTRATED_PLAYS = new Set([]);
+
   // Neutral plate shown when a topic has no illustration or its image fails to load.
   const PLACEHOLDER = '<div class="illus-plate illus-plate--empty" aria-hidden="true"></div>';
 
@@ -76,6 +81,12 @@
       if (!ILLUSTRATED_TOPICS.has(id)) return PLACEHOLDER;
       const src = `${basePath}/assets/illustrations/${id}.webp`;
       return `<div class="illus-plate"><img src="${src}" alt="" loading="lazy" decoding="async" width="768" height="432" /></div>`;
+    },
+    // Unlike topics, a play idea without a picture shows nothing at all.
+    getPlay: function (id) {
+      if (!ILLUSTRATED_PLAYS.has(id)) return '';
+      const src = `${basePath}/assets/illustrations/play/${id}.webp`;
+      return `<div class="guide-play-illus"><div class="illus-plate"><img src="${src}" alt="" loading="lazy" decoding="async" width="768" height="432" /></div></div>`;
     }
   };
 })(window);
