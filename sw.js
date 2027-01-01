@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v23';
+const CACHE_NAME = 'early-years-atlas-v26';
 const ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,11 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=23',
-  './js/illustrations.js?v=23',
-  './js/charts.js?v=23',
-  './js/app.js?v=23',
+  './css/style.css?v=26',
+  './js/illustrations.js?v=26',
+  './js/songs.js?v=26',
+  './js/charts.js?v=26',
+  './js/app.js?v=26',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',
@@ -17,6 +18,12 @@ const ASSETS = [
   './assets/icon.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
+];
+
+// Pictures are not needed to start the app. They are cached when first shown,
+// and fetched a few at a time in the background once a page asks ("warm"),
+// so a weak mobile connection cannot fail the install.
+const ILLUSTRATIONS = [
   './assets/illustrations/sci-0-3-ssc.webp',
   './assets/illustrations/sci-1-6-tummy.webp',
   './assets/illustrations/sci-2-6-stillface.webp',
@@ -148,10 +155,10 @@ const ASSETS = [
   './assets/illustrations/play/play-66-4.webp',
   './assets/illustrations/play/play-66-5.webp'
 ];
+const WARM_BATCH = 4;
 
-// Every asset must be cached or the install fails: the browser then keeps the
-// previous worker and retries on a later visit, instead of activating a worker
-// whose offline cache has holes (e.g. cards with no illustration).
+// Every core asset must be cached or the install fails: the browser then keeps
+// the previous worker and retries on a later visit.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -173,6 +180,25 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Fills the cache with the pictures not seen yet. Failures are skipped: the
+// fetch handler caches a picture anyway the next time it is shown.
+async function warmIllustrations() {
+  const cache = await caches.open(CACHE_NAME);
+  for (let i = 0; i < ILLUSTRATIONS.length; i += WARM_BATCH) {
+    await Promise.all(ILLUSTRATIONS.slice(i, i + WARM_BATCH).map(async (url) => {
+      try {
+        if (await cache.match(url)) return;
+        const res = await fetch(url);
+        if (res && res.ok) await cache.put(url, res);
+      } catch (e) { /* offline or flaky: try again on a later visit */ }
+    }));
+  }
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'warm') event.waitUntil(warmIllustrations());
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -183,6 +209,23 @@ self.addEventListener('fetch', (event) => {
   // re-rendering the cards never waits on the network. Replacing an image
   // under the same file name therefore needs a CACHE_NAME bump.
   if (url.pathname.includes('/assets/illustrations/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  // Song audio files are cached only when played (not precached at install).
+  // Byte-range requests (used by Safari/iOS <audio>) bypass the SW so partial
+  // 206 responses work natively without Cache API errors.
+  if (url.pathname.includes('/assets/audio/')) {
+    if (req.headers.has('range')) return;
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {

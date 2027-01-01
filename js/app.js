@@ -31,7 +31,7 @@
     guideIndex: null, // band picked with the guide's own buttons; null follows the age
     guideForMonths: null,
     guideAll: false,
-    guideOpen: { map: { plays: false, note: false }, now: { plays: true, note: false } },
+    guideOpen: { map: { plays: false, note: false, bands: new Set() }, now: { plays: true, note: false, bands: new Set() } },
     detail: 'full', // 'simple' hides detail-only topics and the long sections
     enabledLanes: new Set(),
     nowLaneFilter: 'all',
@@ -300,6 +300,7 @@
 
     document.querySelectorAll('[data-nav-label="now"]').forEach((el) => { el.textContent = isEn ? 'Right Now' : 'いまここ'; });
     document.querySelectorAll('[data-nav-label="charts"]').forEach((el) => { el.textContent = isEn ? 'Charts' : '図表マップ'; });
+    document.querySelectorAll('[data-nav-label="songs"]').forEach((el) => { el.textContent = t('navSongs'); });
     document.querySelectorAll('[data-nav-label="compare"]').forEach((el) => { el.textContent = isEn ? 'Compare' : '方針の違い'; });
     document.querySelectorAll('[data-nav-label="sources"]').forEach((el) => { el.textContent = isEn ? 'Papers' : '出典・論文'; });
 
@@ -420,7 +421,7 @@
         <h4 class="guide-subhead">${escapeHtml(t('guideDoTitle'))}</h4>
         <ul class="guide-rows">${rows}</ul>
         ${plays.length ? `
-          <details class="guide-fold" data-guide-fold="plays" ${playsOpen ? 'open' : ''}>
+          <details class="guide-fold" data-guide-fold="plays" data-band="${band.start}" ${playsOpen ? 'open' : ''}>
           <summary>${escapeHtml(t('guidePlayTitle'))}<span class="guide-fold-count">${plays.length}</span></summary>
           <ul class="guide-plays">
             ${plays.map((pl) => `
@@ -452,8 +453,12 @@
     // compact; the "Right now" view starts with the play ideas showing.
     const where = card.classList.contains('age-guide--in-map') ? 'map' : 'now';
     const open = state.guideOpen[where];
+    // The copy in a hidden view is drawn when that view is next shown.
+    const view = card.closest('section[id^="view-"]');
+    if (view && view.classList.contains('hidden')) return;
+    // In the all-ages list each band folds on its own.
     const body = state.guideAll
-      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx, open.plays)).join('')
+      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx, open.bands.has(b.start))).join('')
       : renderGuideBand(bands[idx], idx === nowIdx, open.plays);
     card.innerHTML = `
       <div class="guide-head">
@@ -479,7 +484,14 @@
       </details>
     `;
     card.querySelectorAll('[data-guide-fold]').forEach((fold) => {
-      fold.addEventListener('toggle', () => { open[fold.dataset.guideFold] = fold.open; });
+      fold.addEventListener('toggle', () => {
+        if (state.guideAll && fold.dataset.band) {
+          const start = Number(fold.dataset.band);
+          if (fold.open) open.bands.add(start); else open.bands.delete(start);
+        } else {
+          open[fold.dataset.guideFold] = fold.open;
+        }
+      });
     });
     card.querySelectorAll('[data-guide-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -817,6 +829,94 @@
   }
 
   // --- VIEW 3: COMPARE (Consensus vs Divergence + Visual Map) ---
+  // --- Songs: lullabies and traditional play songs ---
+  function renderSongsView() {
+    const root = document.getElementById('view-songs');
+    const data = state.dict.songs;
+    if (!root || !data) return;
+    const player = window.EarlyYearsSongs;
+    const playing = player ? player.playingId() : null;
+    const loading = player ? player.isLoading() : false;
+    const looping = player ? player.isLooping() : false;
+    const pct = player ? Math.round(player.progress() * 100) : 0;
+    const fits = (s) => state.months >= s.start && state.months < s.end;
+    const card = (s) => {
+      const trackId = s.melody || s.id;
+      const canPlay = Boolean(player && player.has(trackId));
+      const isActive = playing === trackId;
+      const hasErr = state.songErrorId === trackId && !isActive;
+      const playLabel = isActive
+        ? (loading ? escapeHtml(t('songsLoading')) : '■ ' + escapeHtml(t('songsStop')))
+        : (hasErr ? escapeHtml(t('songsPlayErr')) : '▶ ' + escapeHtml(t('songsPlay')));
+      return `
+      <li class="song ${fits(s) ? 'is-now' : ''} ${isActive ? 'is-playing' : ''}" data-song-id="${escapeHtml(trackId)}">
+        <div class="song-head">
+          <h4 class="song-title">${escapeHtml(s.title)}</h4>
+          <span class="badge">${escapeHtml(formatRange(s.start, s.end))}</span>
+          ${fits(s) ? `<span class="badge guide-now-badge">${escapeHtml(t('songsNow'))}</span>` : ''}
+        </div>
+        ${s.native ? `<p class="song-native" lang="ja">${escapeHtml(s.native)}</p>` : ''}
+        ${s.first ? `<p class="song-first"><b>${escapeHtml(t('songsFirst'))}</b><span lang="ja">♪ ${escapeHtml(s.first)}…</span></p>` : ''}
+        <p class="song-how">${escapeHtml(s.how)}</p>
+        ${isActive ? `<div class="song-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ''}
+        <div class="song-actions">
+          ${canPlay ? `<button type="button" class="ctrl-btn song-play" data-song-play="${escapeHtml(trackId)}" data-song-cat="${escapeHtml(s.cat)}" aria-pressed="${isActive ? 'true' : 'false'}">${playLabel}</button>` : ''}
+          ${isActive ? `<button type="button" class="ctrl-btn song-loop" data-song-loop aria-pressed="${looping ? 'true' : 'false'}">↻ ${escapeHtml(t('songsLoop'))}</button>` : ''}
+          <a class="ctrl-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('songsSearch'))} ↗</a>
+        </div>
+      </li>`;
+    };
+    root.innerHTML = `
+      <div class="card">
+        <h2 class="guide-title">${escapeHtml(t('songsTitle'))}</h2>
+        <p class="guide-sub">${escapeHtml(t('songsSub'))}</p>
+        ${Object.keys(data.cats).map((cat) => {
+          // Songs that fit the current age come first within each group.
+          const list = data.list.filter((s) => s.cat === cat).sort((a, b) => Number(fits(b)) - Number(fits(a)));
+          return `
+            <h3 class="guide-subhead song-cat">${escapeHtml(data.cats[cat])}</h3>
+            <ul class="songs">${list.map(card).join('')}</ul>`;
+        }).join('')}
+        <details class="guide-fold guide-fold--note">
+          <summary>${escapeHtml(t('guideAbout'))}</summary>
+          <p class="chart-note">${escapeHtml(t('songsNote'))}</p>
+        </details>
+      </div>`;
+    root.querySelectorAll('[data-song-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.songPlay;
+        state.songErrorId = null;
+        if (player.playingId() === id) { player.stop(); return; }
+        const defaultLoop = btn.dataset.songCat === 'lull';
+        const ok = player.play(id, {
+          loop: defaultLoop,
+          onState: () => { if (state.view === 'songs') renderSongsView(); },
+          onProgress: (tid, ratio) => {
+            const bar = root.querySelector(`.song[data-song-id="${tid}"] .song-progress > span`);
+            if (bar) bar.style.width = `${Math.round(ratio * 100)}%`;
+          },
+          onError: () => {
+            state.songErrorId = id;
+          }
+        });
+        if (!ok) {
+          btn.textContent = t('songsNoAudio');
+          btn.disabled = true;
+          return;
+        }
+        renderSongsView();
+      });
+    });
+    const loopBtn = root.querySelector('[data-song-loop]');
+    if (loopBtn) {
+      loopBtn.addEventListener('click', () => {
+        const next = !player.isLooping();
+        player.setLoop(next);
+        loopBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      });
+    }
+  }
+
   function renderCompareView() {
     const syn = getStageSynthesis(state.months);
     const box = document.getElementById('compareSynthesisBox');
@@ -1104,8 +1204,9 @@
 
   // --- View Switch & Full Render ---
   function switchView(viewName, userTriggered) {
+    if (state.view === 'songs' && viewName !== 'songs' && window.EarlyYearsSongs) window.EarlyYearsSongs.stop();
     state.view = viewName;
-    ['now', 'charts', 'compare', 'sources'].forEach((v) => {
+    ['now', 'charts', 'songs', 'compare', 'sources'].forEach((v) => {
       document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
     });
     renderAll();
@@ -1118,6 +1219,7 @@
     renderHeaderState();
     if (state.view === 'now') renderNowView();
     if (state.view === 'charts') renderChartsView();
+    if (state.view === 'songs') renderSongsView();
     if (state.view === 'compare') renderCompareView();
     if (state.view === 'sources') renderSourcesView();
   }
@@ -1239,6 +1341,14 @@
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
       navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => {});
+      // Once the page has settled, let the worker fetch the remaining
+      // pictures a few at a time for offline use. Skipped on data saver.
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (!saveData) {
+        navigator.serviceWorker.ready.then((reg) => {
+          setTimeout(() => { if (reg.active) reg.active.postMessage({ type: 'warm' }); }, 4000);
+        }).catch(() => {});
+      }
     }
   }
 
