@@ -272,6 +272,12 @@
     return '';
   }
 
+  // Picture for a play idea; empty until an image for that id is registered.
+  function getPlayIllustration(id) {
+    const lib = window.EarlyYearsIllustrations;
+    return lib && lib.getPlay ? lib.getPlay(id) : '';
+  }
+
   // --- Static UI Text Binding ---
   function renderStaticCopy() {
     const isEn = state.lang === 'en';
@@ -410,7 +416,15 @@
         ${plays.length ? `
           <h4 class="guide-subhead">${escapeHtml(t('guidePlayTitle'))}</h4>
           <ul class="guide-plays">
-            ${plays.map((pl) => `<li><strong>${escapeHtml(pl.name)}</strong><span>${escapeHtml(pl.how)}</span></li>`).join('')}
+            ${plays.map((pl) => `
+              <li>
+                ${getPlayIllustration(pl.id)}
+                <strong>${escapeHtml(pl.name)}</strong>
+                <span class="guide-play-how">${escapeHtml(pl.how)}</span>
+                ${pl.grows ? `<span class="guide-play-line"><b>${escapeHtml(t('guidePlayGrows'))}</b>${escapeHtml(pl.grows)}</span>` : ''}
+                ${pl.hope ? `<span class="guide-play-line"><b>${escapeHtml(t('guidePlayHope'))}</b>${escapeHtml(pl.hope)}</span>` : ''}
+              </li>
+            `).join('')}
           </ul>
         ` : ''}
       </section>
@@ -418,9 +432,9 @@
   }
 
   function renderAgeGuide() {
-    const card = document.getElementById('ageGuideCard');
+    const cards = document.querySelectorAll('[data-age-guide]');
     const bands = state.dict.ageGuide || [];
-    if (!card || !bands.length) { if (card) card.innerHTML = ''; return; }
+    if (!bands.length) { cards.forEach((c) => { c.innerHTML = ''; }); return; }
     // Picking a new age drops any band chosen with the guide's own buttons.
     if (state.guideForMonths !== state.months) { state.guideIndex = null; state.guideForMonths = state.months; }
     const nowIdx = guideBandIndexFor(state.months);
@@ -428,6 +442,7 @@
     const body = state.guideAll
       ? bands.map((b, i) => renderGuideBand(b, i === nowIdx)).join('')
       : renderGuideBand(bands[idx], idx === nowIdx);
+    cards.forEach((card) => {
     card.innerHTML = `
       <div class="guide-head">
         <div>
@@ -459,6 +474,7 @@
     });
     card.querySelectorAll('[data-open-item]').forEach((btn) => {
       btn.addEventListener('click', () => openItemModal(btn.dataset.openItem));
+    });
     });
   }
 
@@ -599,6 +615,7 @@
   }
 
   function renderChartsView() {
+    renderAgeGuide();
     const isEn = state.lang === 'en';
     const C = window.EarlyYearsCharts;
 

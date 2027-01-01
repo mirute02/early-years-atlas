@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://mirute02.github.io/early-years-atlas/assets/og-image.png" />
 
-  <link rel="stylesheet" href="../css/style.css?v=19" />
+  <link rel="stylesheet" href="../css/style.css?v=21" />
 
   <script type="application/ld+json">
   {
@@ -147,6 +147,9 @@
           <p id="timelineHint" style="margin:8px 0 0; font-size:0.82rem; color:var(--fg-muted);"></p>
         </div>
 
+        <!-- Age guide: also shown at the top of the "Right now" view -->
+        <div class="card age-guide age-guide--in-map" data-age-guide></div>
+
         <div class="appendix-head">
           <h2 id="appendixTitle" class="appendix-title">Appendix: reference charts</h2>
           <p id="appendixSub" class="appendix-sub">Supporting figures for reading the map.</p>
@@ -162,7 +165,7 @@
 
       <!-- VIEW 2: RIGHT NOW (Illustrated Cards) -->
       <section id="view-now" class="hidden" aria-label="Right now illustrated cards">
-        <div id="ageGuideCard" class="card age-guide"></div>
+        <div class="card age-guide" data-age-guide></div>
         <div id="nowLaneFilter" class="pills-row no-scrollbar" style="margin-bottom: 12px;"></div>
         <div id="nowCardsGrid" class="cards-grid"></div>
       </section>
@@ -264,8 +267,8 @@
     </div>
   </noscript>
 
-  <script src="../js/illustrations.js?v=19" defer></script>
-  <script src="../js/charts.js?v=19" defer></script>
-  <script src="../js/app.js?v=19" defer></script>
+  <script src="../js/illustrations.js?v=21" defer></script>
+  <script src="../js/charts.js?v=21" defer></script>
+  <script src="../js/app.js?v=21" defer></script>
 </body>
 </html>

@@ -56,6 +56,34 @@
     'ps-60-72-readiness'
   ]);
 
+  // Pictures for the age guide's play ideas, stored as
+  // assets/illustrations/play/<play id>.webp (480x270). Adding one:
+  // add the file, list the id here and in sw.js ASSETS.
+  const ILLUSTRATED_PLAYS = new Set([
+    'play-00-1', 'play-00-2', 'play-00-3', 'play-00-4',
+    'play-02-1', 'play-02-2', 'play-02-3', 'play-02-4',
+    'play-04-1', 'play-04-2', 'play-04-3', 'play-04-4',
+    'play-06-1', 'play-06-2', 'play-06-3', 'play-06-4',
+    'play-08-1', 'play-08-2', 'play-08-3', 'play-08-4',
+    'play-10-1', 'play-10-2', 'play-10-3', 'play-10-4',
+    'play-12-1', 'play-12-2', 'play-12-3', 'play-12-4',
+    'play-14-1', 'play-14-2', 'play-14-3', 'play-14-4',
+    'play-16-1', 'play-16-2', 'play-16-3', 'play-16-4',
+    'play-18-1', 'play-18-2', 'play-18-3', 'play-18-4',
+    'play-20-1', 'play-20-2', 'play-20-3', 'play-20-4',
+    'play-22-1', 'play-22-2', 'play-22-3', 'play-22-4',
+    'play-24-1', 'play-24-2', 'play-24-3', 'play-24-4',
+    'play-24-5', 'play-30-1', 'play-30-2', 'play-30-3',
+    'play-30-4', 'play-30-5', 'play-36-1', 'play-36-2',
+    'play-36-3', 'play-36-4', 'play-36-5', 'play-42-1',
+    'play-42-2', 'play-42-3', 'play-42-4', 'play-42-5',
+    'play-48-1', 'play-48-2', 'play-48-3', 'play-48-4',
+    'play-48-5', 'play-54-1', 'play-54-2', 'play-54-3',
+    'play-54-4', 'play-54-5', 'play-60-1', 'play-60-2',
+    'play-60-3', 'play-60-4', 'play-60-5', 'play-66-1',
+    'play-66-2', 'play-66-3', 'play-66-4', 'play-66-5'
+  ]);
+
   // Neutral plate shown when a topic has no illustration or its image fails to load.
   const PLACEHOLDER = '<div class="illus-plate illus-plate--empty" aria-hidden="true"></div>';
 
@@ -76,6 +104,12 @@
       if (!ILLUSTRATED_TOPICS.has(id)) return PLACEHOLDER;
       const src = `${basePath}/assets/illustrations/${id}.webp`;
       return `<div class="illus-plate"><img src="${src}" alt="" loading="lazy" decoding="async" width="768" height="432" /></div>`;
+    },
+    // Unlike topics, a play idea without a picture shows nothing at all.
+    getPlay: function (id) {
+      if (!ILLUSTRATED_PLAYS.has(id)) return '';
+      const src = `${basePath}/assets/illustrations/play/${id}.webp`;
+      return `<div class="guide-play-illus"><div class="illus-plate"><img src="${src}" alt="" loading="lazy" decoding="async" width="480" height="270" /></div></div>`;
     }
   };
 })(window);

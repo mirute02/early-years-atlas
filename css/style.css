@@ -1542,6 +1542,32 @@ a:focus-visible {
   font-size: 0.9rem;
 }
 
-.guide-plays li span {
+.guide-play-how {
   color: var(--fg-muted);
+}
+
+.guide-play-line {
+  font-size: 0.86rem;
+}
+
+.guide-play-line b {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--fg-muted);
+  font-size: 0.78rem;
+}
+
+.guide-play-illus {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+/* In the map view the cards are spaced by the section's own gap */
+.age-guide--in-map {
+  margin-bottom: 0;
 }

@@ -61,8 +61,10 @@
     "guideBasis_guideline": "Guideline",
     "guideBasis_practice": "Practice",
     "guideCurrent": "Now",
+    "guidePlayGrows": "Builds",
+    "guidePlayHope": "Leads towards",
+    "guidePlayNote": "These are common examples. \"Builds\" and \"Leads towards\" describe the usual course of development, not effects tested for each game, and this is not a checklist. Follow whatever your child enjoys.",
     "guidePlayTitle": "Ways to play at this age",
-    "guidePlayNote": "These are common examples, not a checklist of what a child should be able to do. Follow whatever your child enjoys.",
     "guideDoTitle": "What to do → what it supports",
     "detailLabel": "Content",
     "detailSimple": "Simple",
@@ -1429,10 +1431,10 @@
         { "ref": "pik-0-4-care", "basis": "practice", "do": "Before a nappy change or feed, say what you are about to do", "effect": "Turns care routines into time that builds the relationship" }
       ],
       "play": [
-        { "name": "Face gazing", "how": "During feeds and cuddles, show slow changes of expression from 20–30 cm" },
-        { "name": "Voice exchange", "how": "Copy the baby's coos back, then pause and wait" },
-        { "name": "Lullabies and rhymes", "how": "Sway gently while holding the baby and repeat the same song" },
-        { "name": "Tummy-time face to face", "how": "While awake, on your chest or the floor, with your face in view (always supervised)" }
+        { "id": "play-00-1", "name": "Face gazing", "how": "During feeds and cuddles, show slow changes of expression from 20–30 cm", "grows": "Eye contact; security", "hope": "Leads to interest in faces and, later, social smiles" },
+        { "id": "play-00-2", "name": "Voice exchange", "how": "Copy the baby's coos back, then pause and wait", "grows": "Wish to vocalise; timing of turns", "hope": "The baby learns that sounds get an answer, and vocalises more" },
+        { "id": "play-00-3", "name": "Lullabies and rhymes", "how": "Sway gently while holding the baby and repeat the same song", "grows": "Listening; settling", "hope": "A familiar song becomes a cue for calm at sleep and care times" },
+        { "id": "play-00-4", "name": "Tummy-time face to face", "how": "While awake, on your chest or the floor, with your face in view (always supervised)", "grows": "Neck, shoulder and back strength", "hope": "Leads to lifting the head and steady head control" }
       ]
     },
     {
@@ -1445,10 +1447,10 @@
         { "ref": "pik-3-12-objects", "basis": "practice", "do": "Place a cotton cloth within reach and wait for the baby to reach", "effect": "A first experience of acting on an object by their own choice" }
       ],
       "play": [
-        { "name": "Smiling games", "how": "Smile when eyes meet; answer sounds in the same tone" },
-        { "name": "Tracking", "how": "Move your face or a toy slowly side to side for the baby to follow" },
-        { "name": "Kicking time", "how": "Give free time on the back to wave arms and legs, and talk along with the movement" },
-        { "name": "Reaching for a cloth", "how": "Put a thin cotton cloth within reach and wait for a touch" }
+        { "id": "play-02-1", "name": "Smiling games", "how": "Smile when eyes meet; answer sounds in the same tone", "grows": "Exchanging smiles; interest in people", "hope": "The baby starts smiling first and calling with their voice" },
+        { "id": "play-02-2", "name": "Tracking", "how": "Move your face or a toy slowly side to side for the baby to follow", "grows": "Visual tracking; head turning", "hope": "Prepares for looking and then reaching" },
+        { "id": "play-02-3", "name": "Kicking time", "how": "Give free time on the back to wave arms and legs, and talk along with the movement", "grows": "Limb movement; body awareness", "hope": "Discovering their own hands and feet" },
+        { "id": "play-02-4", "name": "Reaching for a cloth", "how": "Put a thin cotton cloth within reach and wait for a touch", "grows": "Reaching and grasping", "hope": "Reaching for and taking hold of what they see" }
       ]
     },
     {
@@ -1461,10 +1463,10 @@
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Once head control is steady and food looks interesting, start solids a spoonful at a time", "effect": "Supplies iron and other nutrients that milk alone stops covering" }
       ],
       "play": [
-        { "name": "Peekaboo", "how": "Hide your face with hands or a cloth and slowly reappear" },
-        { "name": "Grasp, shake, mouth", "how": "Place easy-to-grasp rings or wooden toys nearby (safe for the mouth)" },
-        { "name": "Mirror play", "how": "Lie the baby by an unbreakable mirror and look at the reflections together" },
-        { "name": "Inviting a roll", "how": "Call from the side, or place a toy a little way off" }
+        { "id": "play-04-1", "name": "Peekaboo", "how": "Hide your face with hands or a cloth and slowly reappear", "grows": "Sense that hidden things still exist; anticipation", "hope": "Laughing in anticipation; reassurance when stranger wariness begins" },
+        { "id": "play-04-2", "name": "Grasp, shake, mouth", "how": "Place easy-to-grasp rings or wooden toys nearby (safe for the mouth)", "grows": "Grip; hand-to-mouth coordination", "hope": "Leads to passing between hands and two-handed holding" },
+        { "id": "play-04-3", "name": "Mirror play", "how": "Lie the baby by an unbreakable mirror and look at the reflections together", "grows": "Looking; interest in faces", "hope": "Smiling and vocalising at the face in the mirror" },
+        { "id": "play-04-4", "name": "Inviting a roll", "how": "Call from the side, or place a toy a little way off", "grows": "Trunk rotation; wish to move", "hope": "Leads to rolling and moving towards what they want" }
       ]
     },
     {
@@ -1478,10 +1480,10 @@
         { "ref": "bt-4-9-focus", "basis": "research", "do": "Play together with books and simple toys more than with toys that flash and beep", "effect": "More adult words and more back-and-forth exchanges" }
       ],
       "play": [
-        { "name": "Babble chat", "how": "Answer \"bababa\" as if in conversation" },
-        { "name": "Bang and drop", "how": "Two blocks or cups to bang together, or drop and listen" },
-        { "name": "Lap songs", "how": "Sit the baby on your knee and bounce gently to a song" },
-        { "name": "Cloth and board books", "how": "Turning, mouthing and patting all count; point at pictures and name them" }
+        { "id": "play-06-1", "name": "Babble chat", "how": "Answer \"bababa\" as if in conversation", "grows": "Sound imitation; turn-taking", "hope": "A wider range of babble sounds and longer exchanges" },
+        { "id": "play-06-2", "name": "Bang and drop", "how": "Two blocks or cups to bang together, or drop and listen", "grows": "Two-hand coordination; cause and effect", "hope": "Experimenting with 'if I do this, that happens'" },
+        { "id": "play-06-3", "name": "Lap songs", "how": "Sit the baby on your knee and bounce gently to a song", "grows": "Trunk balance; rhythm", "hope": "Steadier sitting, and looking forward to the song" },
+        { "id": "play-06-4", "name": "Cloth and board books", "how": "Turning, mouthing and patting all count; point at pictures and name them", "grows": "Finger movement; interest in pictures", "hope": "Leads to turning pages and pointing at pictures" }
       ]
     },
     {
@@ -1494,10 +1496,10 @@
         { "ref": "mon-5-12-grasp", "basis": "practice", "do": "Make chances for finger foods and picking things up (mind choking)", "effect": "Practice in the thumb-and-finger pincer grip" }
       ],
       "play": [
-        { "name": "Crawling chase", "how": "Get down on all fours and slowly chase or be chased" },
-        { "name": "In and out", "how": "Things into a box or basket, out again, in again" },
-        { "name": "Find the hidden toy", "how": "Cover a toy with a cloth while the baby watches, and wait" },
-        { "name": "Give and take", "how": "Receive with \"thank you\", hand back with \"here you are\"" }
+        { "id": "play-08-1", "name": "Crawling chase", "how": "Get down on all fours and slowly chase or be chased", "grows": "Crawling stamina; joy of exchange", "hope": "Faster crawling, and laughing in anticipation of the chase" },
+        { "id": "play-08-2", "name": "In and out", "how": "Things into a box or basket, out again, in again", "grows": "Wrist and finger movement; sense of size", "hope": "Testing what fits, leading to shape sorters" },
+        { "id": "play-08-3", "name": "Find the hidden toy", "how": "Cover a toy with a cloth while the baby watches, and wait", "grows": "Object permanence; memory", "hope": "Finding hidden things unaided" },
+        { "id": "play-08-4", "name": "Give and take", "how": "Receive with \"thank you\", hand back with \"here you are\"", "grows": "Pattern of exchange; trust", "hope": "Handing things over in give-and-take moments" }
       ]
     },
     {
@@ -1510,10 +1512,10 @@
         { "ref": "sci-5-12-solids", "basis": "guideline", "do": "Eat at the same table and offer foods to pick up", "effect": "Builds familiarity with varied foods; no honey before the first birthday" }
       ],
       "play": [
-        { "name": "Copycat", "how": "Clap, wave, arms up — copy each other's actions" },
-        { "name": "Pointing walk", "how": "On a walk or in arms, name whatever the child points to" },
-        { "name": "Rolling a ball", "how": "Sit facing each other and roll a ball back and forth" },
-        { "name": "Cruising route", "how": "Set toys a little apart along a low table or sofa" }
+        { "id": "play-10-1", "name": "Copycat", "how": "Clap, wave, arms up — copy each other's actions", "grows": "Imitation; communicating by gesture", "hope": "Using gestures such as waving and 'give me'" },
+        { "id": "play-10-2", "name": "Pointing walk", "how": "On a walk or in arms, name whatever the child points to", "grows": "Pointing; shared attention; groundwork for words", "hope": "Telling by pointing, and looking at a thing when it is named" },
+        { "id": "play-10-3", "name": "Rolling a ball", "how": "Sit facing each other and roll a ball back and forth", "grows": "Eye-hand coordination; taking turns", "hope": "Rolling and receiving back and forth" },
+        { "id": "play-10-4", "name": "Cruising route", "how": "Set toys a little apart along a low table or sofa", "grows": "Balance in standing and side-stepping", "hope": "Leads to standing unaided and first steps" }
       ]
     },
     {
@@ -1526,10 +1528,10 @@
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Keep bedtime and its routine regular, and no more than 1 hour at a time strapped in", "effect": "The sleep range at ages 1–2 is 11–14 hours including naps" }
       ],
       "play": [
-        { "name": "Walk and carry", "how": "Carry a favourite thing to and fro, or into a basket" },
-        { "name": "Stack and topple", "how": "Stack two or three blocks or cups and knock them down" },
-        { "name": "Shapes and lids", "how": "Simple shape sorters and containers with lids" },
-        { "name": "Action songs", "how": "Songs that name body parts, like 'Head, Shoulders, Knees and Toes'" }
+        { "id": "play-12-1", "name": "Walk and carry", "how": "Carry a favourite thing to and fro, or into a basket", "grows": "Walking balance; moving while using the hands", "hope": "Longer walks, and walking while carrying" },
+        { "id": "play-12-2", "name": "Stack and topple", "how": "Stack two or three blocks or cups and knock them down", "grows": "Fine control; cause and effect", "hope": "Taller stacks, and enjoying the predicted crash" },
+        { "id": "play-12-3", "name": "Shapes and lids", "how": "Simple shape sorters and containers with lids", "grows": "Shape recognition; wrist rotation", "hope": "Turning a piece to fit, and later unscrewing lids" },
+        { "id": "play-12-4", "name": "Action songs", "how": "Songs that name body parts, like 'Head, Shoulders, Knees and Toes'", "grows": "Names of body parts; imitation", "hope": "Touching the right body part on hearing its name" }
       ]
     },
     {
@@ -1542,10 +1544,10 @@
         { "ref": "ps-12-72-outdoor", "basis": "guideline", "do": "Go outside every day: soil, sand, slopes", "effect": "More movement, and sensory experience that indoors lacks" }
       ],
       "play": [
-        { "name": "Push and pull", "how": "Push a cart or box; pull a toy on a string" },
-        { "name": "Scribbling", "how": "Thick crayons and big paper, drawing with the whole arm" },
-        { "name": "Sand and water", "how": "Scoop, tip and pat (never look away from water, however shallow)" },
-        { "name": "Pointing at books", "how": "Name what the child points to, in place of quizzing \"Where's the dog?\"" }
+        { "id": "play-14-1", "name": "Push and pull", "how": "Push a cart or box; pull a toy on a string", "grows": "Whole-body strength; changing direction", "hope": "Steadier walking and steering round obstacles" },
+        { "id": "play-14-2", "name": "Scribbling", "how": "Thick crayons and big paper, drawing with the whole arm", "grows": "Shoulder-to-arm movement; joy of marking", "hope": "Marks change from dots and lines to round scribbles" },
+        { "id": "play-14-3", "name": "Sand and water", "how": "Scoop, tip and pat (never look away from water, however shallow)", "grows": "Sense of texture; tool use", "hope": "Growing skill with scoops and cups" },
+        { "id": "play-14-4", "name": "Pointing at books", "how": "Name what the child points to, in place of quizzing \"Where's the dog?\"", "grows": "Word comprehension; shared attention", "hope": "Pointing out familiar things to tell you about them" }
       ]
     },
     {
@@ -1558,10 +1560,10 @@
         { "ref": "sci-9-18-joint", "basis": "research", "do": "Share a picture book and name whatever the child points to", "effect": "Words heard while sharing attention are easier to learn" }
       ],
       "play": [
-        { "name": "First pretending", "how": "Pretend to drink from an empty cup; feed a doll" },
-        { "name": "Pouring and transferring", "how": "Move beans or water from one container to another (mind choking with small items)" },
-        { "name": "Climb and crawl through", "how": "A cushion hill, a low platform, a tunnel under a table" },
-        { "name": "Helping as play", "how": "Laundry into the basket; wiping the table" }
+        { "id": "play-16-1", "name": "First pretending", "how": "Pretend to drink from an empty cup; feed a doll", "grows": "Pretending; imitation", "hope": "The base for pretend play; re-enacting what familiar people do" },
+        { "id": "play-16-2", "name": "Pouring and transferring", "how": "Move beans or water from one container to another (mind choking with small items)", "grows": "Wrist control; concentration", "hope": "Pouring without spilling, which also helps self-feeding" },
+        { "id": "play-16-3", "name": "Climb and crawl through", "how": "A cushion hill, a low platform, a tunnel under a table", "grows": "Whole-body coordination; sense of height and space", "hope": "Steadier on stairs and play equipment" },
+        { "id": "play-16-4", "name": "Helping as play", "how": "Laundry into the basket; wiping the table", "grows": "Pleasure in being useful; everyday actions", "hope": "Offering to help, and interest in looking after things" }
       ]
     },
     {
@@ -1574,10 +1576,10 @@
         { "ref": "ps-18-72-helping", "basis": "research", "do": "Hand over truly useful steps: washing vegetables, passing the laundry", "effect": "18-month-olds help unasked; this puts that wish to use" }
       ],
       "play": [
-        { "name": "Playing house", "how": "Pretend cooking with a pan and spoon; looking after a doll" },
-        { "name": "Throw and kick", "how": "Throw a soft ball; kick a ball that is still" },
-        { "name": "Stickers and dough", "how": "Stick stickers; tear and roll dough" },
-        { "name": "Book talk", "how": "Answer the child's \"What's that?\" and expand a little on what they say" }
+        { "id": "play-18-1", "name": "Playing house", "how": "Pretend cooking with a pan and spoon; looking after a doll", "grows": "Pretend play; verbal exchange", "hope": "More two-word phrases, and play that takes on roles" },
+        { "id": "play-18-2", "name": "Throw and kick", "how": "Throw a soft ball; kick a ball that is still", "grows": "Coordination in throwing and kicking; balance", "hope": "Aiming a throw, and kicking on the run" },
+        { "id": "play-18-3", "name": "Stickers and dough", "how": "Stick stickers; tear and roll dough", "grows": "Fingertip strength; two hands in different roles", "hope": "Prepares the hands for scissors and other tools" },
+        { "id": "play-18-4", "name": "Book talk", "how": "Answer the child's \"What's that?\" and expand a little on what they say", "grows": "Asking; vocabulary", "hope": "More \"What's that?\" and a run of new words" }
       ]
     },
     {
@@ -1590,10 +1592,10 @@
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "Avoid screens until 2; if used, briefly and with an adult", "effect": "The WHO and AAP benchmark; cut background TV at meals and before bed" }
       ],
       "play": [
-        { "name": "Run and stop", "how": "\"Ready, go\" and \"stop\" — running and stopping on the word" },
-        { "name": "Building with blocks", "how": "Stack high, or line up into a train or road" },
-        { "name": "Early hide-and-seek", "how": "Hide behind a curtain or cloth and pop out" },
-        { "name": "Rhythm play", "how": "Sway to music; drum on a pan" }
+        { "id": "play-20-1", "name": "Run and stop", "how": "\"Ready, go\" and \"stop\" — running and stopping on the word", "grows": "Stopping the body; acting on words", "hope": "Stopping on a signal, which also helps safety outdoors" },
+        { "id": "play-20-2", "name": "Building with blocks", "how": "Stack high, or line up into a train or road", "grows": "Spatial sense; pretending", "hope": "Naming what was built and using it in play" },
+        { "id": "play-20-3", "name": "Early hide-and-seek", "how": "Hide behind a curtain or cloth and pop out", "grows": "Waiting; joy of being found", "hope": "Understanding hider and seeker, leading to hide-and-seek" },
+        { "id": "play-20-4", "name": "Rhythm play", "how": "Sway to music; drum on a pan", "grows": "Rhythm; whole-body expression", "hope": "Moving to songs and starting to sing" }
       ]
     },
     {
@@ -1606,10 +1608,10 @@
         { "ref": "pik-12-48-limits", "basis": "practice", "do": "State what isn't optional plainly, and accept the tears that follow", "effect": "The limit holds and the feeling is not denied, which is reassuring" }
       ],
       "play": [
-        { "name": "Make-believe objects", "how": "A block becomes a car, a box a house; the adult follows the story" },
-        { "name": "Simple puzzles", "how": "Puzzles of 2–4 pieces; picture matching" },
-        { "name": "Stairs and slopes", "how": "Up and down holding a rail; walking a gentle slope" },
-        { "name": "Finish the song", "how": "Leave the last word of a known song for the child" }
+        { "id": "play-22-1", "name": "Make-believe objects", "how": "A block becomes a car, a box a house; the adult follows the story", "grows": "Imagination; play with a storyline", "hope": "Short stories appear in play, explained in words" },
+        { "id": "play-22-2", "name": "Simple puzzles", "how": "Puzzles of 2–4 pieces; picture matching", "grows": "Shape matching; trial and correction", "hope": "Turning pieces to fit and finishing the puzzle" },
+        { "id": "play-22-3", "name": "Stairs and slopes", "how": "Up and down holding a rail; walking a gentle slope", "grows": "Leg strength; balance", "hope": "Leads to climbing with alternating feet" },
+        { "id": "play-22-4", "name": "Finish the song", "how": "Leave the last word of a known song for the child", "grows": "Memory; wish to speak", "hope": "Singing a song line by line" }
       ]
     },
     {
@@ -1623,11 +1625,11 @@
         { "ref": "ps-18-72-helping", "basis": "practice", "do": "Cook and clean slowly where the child can see, and hand over one step", "effect": "Everyday skills are picked up through imitation" }
       ],
       "play": [
-        { "name": "Pretend scenes", "how": "Shop, doctor — acting out familiar scenes" },
-        { "name": "Jumping and trikes", "how": "Two-footed jumps; scooting along on a tricycle" },
-        { "name": "Draw and glue", "how": "Drawing circles; gluing paper" },
-        { "name": "Sort and line up", "how": "Sort by colour or shape; order by size" },
-        { "name": "\"What happens next?\"", "how": "Wonder together before turning the page" }
+        { "id": "play-24-1", "name": "Pretend scenes", "how": "Shop, doctor — acting out familiar scenes", "grows": "Understanding roles; conversation", "hope": "Lines that fit the other person, and longer exchanges" },
+        { "id": "play-24-2", "name": "Jumping and trikes", "how": "Two-footed jumps; scooting along on a tricycle", "grows": "Leg power; two-leg coordination", "hope": "Leads to running, jumping down and pedalling" },
+        { "id": "play-24-3", "name": "Draw and glue", "how": "Drawing circles; gluing paper", "grows": "Wrist and finger control; expression", "hope": "Closed circles, and naming what was drawn" },
+        { "id": "play-24-4", "name": "Sort and line up", "how": "Sort by colour or shape; order by size", "grows": "Sorting; sense of order", "hope": "Saying 'same', 'different', 'big' and 'small'" },
+        { "id": "play-24-5", "name": "\"What happens next?\"", "how": "Wonder together before turning the page", "grows": "Prediction; following a plot", "hope": "Asking \"why?\" and offering their own ideas" }
       ]
     },
     {
@@ -1641,11 +1643,11 @@
         { "ref": "ps-12-72-outdoor", "basis": "guideline", "do": "Daily outdoor play using the whole body: running, climbing, squatting", "effect": "Makes the 180-minutes-a-day activity benchmark easier to reach" }
       ],
       "play": [
-        { "name": "Taking a role", "how": "Being the parent or the driver — play with a chosen role" },
-        { "name": "First scissors", "how": "One-snip cuts of narrow strips with child scissors (stay close)" },
-        { "name": "Chase and ball games", "how": "Run away, catch, chase a rolling ball" },
-        { "name": "Big-block building", "how": "Build a house or vehicle and play inside it" },
-        { "name": "Finger plays", "how": "Hand movements to a song or rhyme" }
+        { "id": "play-30-1", "name": "Taking a role", "how": "Being the parent or the driver — play with a chosen role", "grows": "Taking another's viewpoint; language", "hope": "Speaking in role and sharing play with friends" },
+        { "id": "play-30-2", "name": "First scissors", "how": "One-snip cuts of narrow strips with child scissors (stay close)", "grows": "Two-hand coordination; finger strength", "hope": "Prepares for cutting along a line and holding a pencil" },
+        { "id": "play-30-3", "name": "Chase and ball games", "how": "Run away, catch, chase a rolling ball", "grows": "Running, stopping, turning", "hope": "Matching movements with friends in play" },
+        { "id": "play-30-4", "name": "Big-block building", "how": "Build a house or vehicle and play inside it", "grows": "Constructing space; cooperation", "hope": "Pretend play starts in the place that was built" },
+        { "id": "play-30-5", "name": "Finger plays", "how": "Hand movements to a song or rhyme", "grows": "Finger movement; rhythm of song and speech", "hope": "Remembering the words and matching hands to them" }
       ]
     },
     {
@@ -1659,11 +1661,11 @@
         { "ref": "mon-36-72-grace", "basis": "practice", "do": "At a calm moment, act out and practise greetings and how to ask", "effect": "More words and ways to use when a tricky moment comes" }
       ],
       "play": [
-        { "name": "Richer pretend play", "how": "Sharing out roles with friends and making up the story as they go" },
-        { "name": "Pedalling and balancing", "how": "Pedal a tricycle; stand briefly on one foot" },
-        { "name": "Scissors, glue, folding", "how": "Cut straight, stick, fold in half" },
-        { "name": "Comparing", "how": "Collect things that match; put them in order" },
-        { "name": "Remembering together", "how": "Look at photos and talk about what happened" }
+        { "id": "play-36-1", "name": "Richer pretend play", "how": "Sharing out roles with friends and making up the story as they go", "grows": "Imagination; negotiation", "hope": "Agreeing roles and plot with friends" },
+        { "id": "play-36-2", "name": "Pedalling and balancing", "how": "Pedal a tricycle; stand briefly on one foot", "grows": "Balance; left-right coordination", "hope": "Prepares for hopping and riding a bicycle" },
+        { "id": "play-36-3", "name": "Scissors, glue, folding", "how": "Cut straight, stick, fold in half", "grows": "Dexterity; following steps", "hope": "Thinking of something to make and making it in order" },
+        { "id": "play-36-4", "name": "Comparing", "how": "Collect things that match; put them in order", "grows": "Comparing; groundwork for quantity", "hope": "Understanding 'the longest' and 'the same number'" },
+        { "id": "play-36-5", "name": "Remembering together", "how": "Look at photos and talk about what happened", "grows": "Memory; telling about events", "hope": "Recounting the day in order" }
       ]
     },
     {
@@ -1676,11 +1678,11 @@
         { "ref": "sci-12-60-daily", "basis": "guideline", "do": "At least 180 minutes of movement a day, 60 of them out-of-breath play", "effect": "The WHO benchmark for ages 3–4; sleep 10–13 hours" }
       ],
       "play": [
-        { "name": "Turn-taking games", "how": "Turns on the slide; simple card-flipping games" },
-        { "name": "Stop-and-go games", "how": "'Statues'; freeze when the music stops" },
-        { "name": "Sound games", "how": "\"Something that starts with 'k'…\"" },
-        { "name": "Hear and act a story", "how": "Listen to a short folk tale and replay it in pretend play" },
-        { "name": "Modelling", "how": "Balls, snakes, a hill with a tunnel" }
+        { "id": "play-42-1", "name": "Turn-taking games", "how": "Turns on the slide; simple card-flipping games", "grows": "Waiting; understanding rules", "hope": "Keeping turns, and gradually carrying on after losing" },
+        { "id": "play-42-2", "name": "Stop-and-go games", "how": "'Statues'; freeze when the music stops", "grows": "Holding back movement; switching attention", "hope": "Switching actions on a signal" },
+        { "id": "play-42-3", "name": "Sound games", "how": "\"Something that starts with 'k'…\"", "grows": "Awareness of speech sounds", "hope": "Splitting words into sounds, leading to interest in letters" },
+        { "id": "play-42-4", "name": "Hear and act a story", "how": "Listen to a short folk tale and replay it in pretend play", "grows": "Sustained listening; remembering a plot", "hope": "Retelling a story in their own words" },
+        { "id": "play-42-5", "name": "Modelling", "how": "Balls, snakes, a hill with a tunnel", "grows": "Hand strength; making in three dimensions", "hope": "Picturing a shape and making it" }
       ]
     },
     {
@@ -1693,11 +1695,11 @@
         { "ref": "ps-36-72-arts", "basis": "practice", "do": "Do the same handwork on the same weekday: wet painting, modelling, baking", "effect": "Experience of materials, and a sense of the week's shape" }
       ],
       "play": [
-        { "name": "Tag with rules", "how": "Colour tag, freeze tag — tag with a simple rule added" },
-        { "name": "Board and card games", "how": "Move by the dice; grab the matching picture card" },
-        { "name": "Counting play", "how": "Hand out snacks, count stairs, pay in a pretend shop" },
-        { "name": "Making things", "how": "Think of something to make from boxes and paper, and make it" },
-        { "name": "Hopping and catching", "how": "Hop on one foot; catch a ball with both hands" }
+        { "id": "play-48-1", "name": "Tag with rules", "how": "Colour tag, freeze tag — tag with a simple rule added", "grows": "Keeping rules; quick decisions", "hope": "Checking the rules with each other as they play" },
+        { "id": "play-48-2", "name": "Board and card games", "how": "Move by the dice; grab the matching picture card", "grows": "Counting; waiting for a turn", "hope": "Matching dice to moves, and coping with winning and losing" },
+        { "id": "play-48-3", "name": "Counting play", "how": "Hand out snacks, count stairs, pay in a pretend shop", "grows": "Matching number to quantity", "hope": "Counting objects accurately up to about ten" },
+        { "id": "play-48-4", "name": "Making things", "how": "Think of something to make from boxes and paper, and make it", "grows": "Planning; resourcefulness", "hope": "Trying another way when something doesn't work" },
+        { "id": "play-48-5", "name": "Hopping and catching", "how": "Hop on one foot; catch a ball with both hands", "grows": "One-leg balance; eye-hand coordination", "hope": "The base for skipping and ball games" }
       ]
     },
     {
@@ -1710,11 +1712,11 @@
         { "ref": "ps-12-72-outdoor", "basis": "practice", "do": "Watch over slightly challenging outdoor play: climbing roots, walking a log", "effect": "Judging one's own ability, and whole-body coordination" }
       ],
       "play": [
-        { "name": "Story making", "how": "Invent what comes next from a picture; put on a puppet show" },
-        { "name": "Letter and number play", "how": "Name cards, pretend letters, marking the calendar" },
-        { "name": "Cooperative play", "how": "Build something big with friends; assign parts and act a play" },
-        { "name": "Climb and balance", "how": "Climbing frame, balance beam, trees" },
-        { "name": "Nature watching", "how": "Find insects and flowers and look them up" }
+        { "id": "play-54-1", "name": "Story making", "how": "Invent what comes next from a picture; put on a puppet show", "grows": "Imagination; structuring a story", "hope": "Making stories with a beginning, an event and an end" },
+        { "id": "play-54-2", "name": "Letter and number play", "how": "Name cards, pretend letters, marking the calendar", "grows": "Interest in letters and numbers; a reason to use them", "hope": "Trying to read and write their own name" },
+        { "id": "play-54-3", "name": "Cooperative play", "how": "Build something big with friends; assign parts and act a play", "grows": "Talking it over; sharing roles", "hope": "Settling differences by discussion" },
+        { "id": "play-54-4", "name": "Climb and balance", "how": "Climbing frame, balance beam, trees", "grows": "Whole-body coordination; judging one's limits", "hope": "Choosing challenges within their own ability" },
+        { "id": "play-54-5", "name": "Nature watching", "how": "Find insects and flowers and look them up", "grows": "Observation; the habit of finding out", "hope": "Sharing discoveries in words or drawings" }
       ]
     },
     {
@@ -1727,11 +1729,11 @@
         { "ref": "bt-36-72-narrative", "basis": "research", "do": "Talk about tomorrow's plans and 'what if' too", "effect": "Children who hear more talk beyond the here and now tend to have larger vocabularies" }
       ],
       "play": [
-        { "name": "Plan and build", "how": "Decide what to make, gather materials, finish over several days" },
-        { "name": "Making the rules", "how": "Agree rules with friends, and change them" },
-        { "name": "Rope and ball", "how": "Run through a long rope, bounce a ball, throw at a target" },
-        { "name": "Cards and board games", "how": "Memory, Old Maid, simple board games" },
-        { "name": "Handwork", "how": "Finger knitting, simple sewing, woodwork" }
+        { "id": "play-60-1", "name": "Plan and build", "how": "Decide what to make, gather materials, finish over several days", "grows": "Looking ahead; seeing it through", "hope": "Picking the work up again the next day" },
+        { "id": "play-60-2", "name": "Making the rules", "how": "Agree rules with friends, and change them", "grows": "Discussion; sense of fairness", "hope": "Adjusting rules so everyone can enjoy the game" },
+        { "id": "play-60-3", "name": "Rope and ball", "how": "Run through a long rope, bounce a ball, throw at a target", "grows": "Rhythm and timing; aiming", "hope": "Jumping in a row; hitting a target" },
+        { "id": "play-60-4", "name": "Cards and board games", "how": "Memory, Old Maid, simple board games", "grows": "Memory; thinking tactically", "hope": "Choosing a move with the next one in mind" },
+        { "id": "play-60-5", "name": "Handwork", "how": "Finger knitting, simple sewing, woodwork", "grows": "Dexterity; perseverance", "hope": "Finishing something slow to make, and giving it to someone" }
       ]
     },
     {
@@ -1744,11 +1746,11 @@
         { "ref": "ps-36-72-story", "basis": "practice", "do": "Prepare seasonal festivals together from the start", "effect": "A feel for the year's cycle, and for what a festival means" }
       ],
       "play": [
-        { "name": "Team games", "how": "Dodgeball, relays — games played in teams" },
-        { "name": "Games of strategy", "how": "Reversi, pick-up sticks, making a treasure map" },
-        { "name": "Writing and counting play", "how": "Letters, shop signs, adding up in a pretend shop" },
-        { "name": "Longer stories", "how": "A serial story a little each night; telling one yourself" },
-        { "name": "Physical challenges", "how": "Bicycle, skipping in a row, the bar" }
+        { "id": "play-66-1", "name": "Team games", "how": "Dodgeball, relays — games played in teams", "grows": "Cooperation; playing one's part", "hope": "Acting for the team and sharing the result" },
+        { "id": "play-66-2", "name": "Games of strategy", "how": "Reversi, pick-up sticks, making a treasure map", "grows": "Thinking ahead; planning", "hope": "Thinking several moves on, and reflecting on a loss" },
+        { "id": "play-66-3", "name": "Writing and counting play", "how": "Letters, shop signs, adding up in a pretend shop", "grows": "Using reading, writing and sums", "hope": "Meeting school learning as tools already found useful" },
+        { "id": "play-66-4", "name": "Longer stories", "how": "A serial story a little each night; telling one yourself", "grows": "Sustained listening; imagination", "hope": "Enjoying long stories without pictures and predicting what comes next" },
+        { "id": "play-66-5", "name": "Physical challenges", "how": "Bicycle, skipping in a row, the bar", "grows": "Balance; practising repeatedly", "hope": "The experience of practice turning 'can't' into 'can'" }
       ]
     }
   ],
