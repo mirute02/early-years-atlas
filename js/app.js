@@ -510,8 +510,40 @@
     });
   }
 
+  // --- Making things: mobiles and origami (static per language) ---
+  function renderMakeCard() {
+    const root = document.getElementById('makeCard');
+    const data = state.dict.make;
+    if (!root || !data || root.dataset.lang === state.lang) return;
+    root.dataset.lang = state.lang;
+    const item = (it) => `
+      <details class="make-item">
+        <summary>${escapeHtml(it.name)}${it.age ? `<span class="badge">${escapeHtml(it.age)}</span>` : ''}</summary>
+        <p class="make-need"><b>${escapeHtml(t('makeNeed'))}</b>${escapeHtml(it.need)}</p>
+        <ol class="make-steps">${it.steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('')}</ol>
+        ${it.tip ? `<p class="make-tip">${escapeHtml(it.tip)}</p>` : ''}
+        ${it.q ? `<a class="ctrl-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('makeVideo'))} ↗</a>` : ''}
+      </details>`;
+    root.innerHTML = `
+      <details class="guide-fold make-fold">
+        <summary>${escapeHtml(data.title)}</summary>
+        <div class="card make-body">
+          <p class="guide-sub">${escapeHtml(data.sub)}</p>
+          <div class="make-safety">
+            <h3 class="guide-subhead">${escapeHtml(data.safetyTitle)}</h3>
+            <ul>${data.safety.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+          </div>
+          ${data.groups.map((g) => `
+            <h3 class="guide-subhead song-cat">${escapeHtml(g.title)}</h3>
+            <div class="make-items">${g.items.map(item).join('')}</div>`).join('')}
+          <p class="chart-note">${escapeHtml(data.note)}</p>
+        </div>
+      </details>`;
+  }
+
   function renderNowView() {
     renderAgeGuide();
+    renderMakeCard();
     const filterRow = document.getElementById('nowLaneFilter');
     const allBtn = `<button type="button" class="pill-btn" data-now-lane="all" aria-pressed="${state.nowLaneFilter === 'all'}">${escapeHtml(t('filterAllLanes'))}</button>`;
     const laneBtns = state.shared.lanes.map((l) => {
