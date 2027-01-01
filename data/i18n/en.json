@@ -70,8 +70,11 @@
     "songsSearch": "Find a recording",
     "songsNow": "Fits this age",
     "songsNoAudio": "This device cannot play sound",
-    "songsNote": "\"Hear the tune\" plays gentle instrumental recordings in 3 switchable sounds (curated per song, music box, or soft piano) for all 25 songs, with a scrolling karaoke pitch guide bar, synchronized lyrics, and a bedtime loop toggle. Where Japanese lyrics remain in copyright, humming or rhythm cues are shown instead. Traditional Japanese play songs vary by region and family, so each track follows one widely published score. \"Find a recording\" opens YouTube search results in a new tab (external site).",
+    "songsNote": "\"Hear the tune\" includes only public-domain compositions and traditional Japanese folk/play songs, synthesized locally using FluidSynth and FluidR3_GM SoundFont (MIT License, Copyright © Frank Wen) in 3 switchable sounds (curated, music box, soft piano) for all 25 songs, with a scrolling karaoke pitch guide bar, synchronized lyrics, and a bedtime loop toggle. Where Japanese lyrics remain in copyright, only humming or solfege cues are shown. Traditional play songs vary by region and family, so each track follows one widely published score. \"Find a recording\" opens YouTube search results in a new tab (external site).",
     "guideAbout": "How to read this guide",
+    "makeAge": "Age",
+    "makeNeed": "You need",
+    "makeVideo": "Find a video",
     "guideShared": "{n} approaches agree",
     "guideSharedNote": "Lines with several coloured dots and a \"shared\" badge are recommended by more than one approach. When in doubt, start there.",
     "guidePlayGrows": "Builds",
@@ -1610,6 +1613,56 @@
       ]
     }
   },
+  "make": {
+    "title": "Making things: mobiles and origami",
+    "sub": "Ideas for visual mobiles from birth to about 5 months, how to build the hanger, and how to fold a few origami shapes to hang.",
+    "safetyTitle": "First: safety rules",
+    "safety": [
+      "Hang visual mobiles out of the baby's reach",
+      "At 5 months, or once the baby pushes up on hands and knees (whichever comes first), take every hanging object down. Untying one end and letting it dangle is also dangerous (AAP, US CPSC)",
+      "Hang it over the awake play area, not over the sleep space. Use it only with an adult nearby",
+      "Fix it firmly to the ceiling or wall and pull hard on it yourself to check",
+      "No small parts, beads, buttons, magnets or glass: anything that falls off can end up in the mouth",
+      "Never let string or ribbon dangle within reach (risk of wrapping around neck or fingers)",
+      "About 20–30 cm from the eyes, over the chest rather than straight above the face; not directly under a bright light"
+    ],
+    "groups": [
+      { "title": "Mobiles in age order", "items": [
+        {"id": "m-bw", "name": "Black-and-white mobile (Munari)", "facts": [["When", "Birth to about 6 weeks (sources say 2–8 weeks)"], ["How many", "Three flat black-and-white shapes and one clear sphere"], ["Distance", "About 30 cm above the chest, out of reach; not straight over the face"], ["Materials", "Black and white card, a light rod, thread. Use a clear plastic sphere, not glass"], ["How to use", "Awake and content, on the back, only while an adult is beside the baby. Never over the sleep space"], ["Why this one", "Nothing but strong contrast; black and white swap as it turns slowly"], ["Basis", "Research: newborns are far less sensitive to contrast than adults and see bold contrast best. Shapes and number come from Montessori practice"]]},
+        {"id": "m-octa", "name": "Shiny octahedron mobile", "facts": [["When", "About 5–8 weeks"], ["How many", "Three octahedra (red, blue, yellow)"], ["Distance", "About 30 cm above the chest, at three different heights"], ["Materials", "Glossy paper in saturated primary colours"], ["How to use", "As above. Change it when the baby seems to have lost interest"], ["Why this one", "Saturated colour and reflected light; the faces change as it turns"], ["Basis", "Research: colour vision is limited at birth and needs large, saturated colour; the three-colour system is in place by about 3 months. Shapes and number come from practice"]]},
+        {"id": "m-gobbi", "name": "Colour-gradient mobile (Gobbi)", "facts": [["When", "About 7–10 weeks (sources say 2–4 months)"], ["How many", "Five spheres of the same size"], ["Distance", "About 30 cm above the chest; thread lengths set so the spheres hang on a slope of about 45 degrees"], ["Materials", "Light balls wrapped in embroidery thread, five shades of one colour from light to dark"], ["How to use", "As above"], ["Why this one", "Small differences in shade of a single colour"], ["Basis", "Practice only. It coincides with colour vision maturing (by about 3 months), but no study was found testing the effect of showing shades"]]},
+        {"id": "m-dancers", "name": "Dancing figures mobile (Dancers)", "facts": [["When", "About 8–12 weeks"], ["How many", "A few light paper figures"], ["Distance", "About 30 cm above the chest"], ["Materials", "Light reflective paper (holographic paper); head, arms and legs cut separately and joined with thread"], ["How to use", "As above. It moves in the slightest draught, so there is no need to fan or shake it"], ["Why this one", "Very light, so it moves a lot"], ["Basis", "Research: smooth eye-tracking of moving things starts to develop at about 6–8 weeks and dominates by about 4 months. The shape comes from practice"]]},
+        {"id": "m-bell", "name": "Bell on a ribbon (a mobile to touch)", "facts": [["When", "From about 3 months (once the baby starts batting)"], ["How many", "One bell"], ["Distance", "Over the chest, where an outstretched hand hits it (unlike the visual mobiles, within reach)"], ["Materials", "A bell sewn very firmly to a strong ribbon; choose a bell with no parts that can come off"], ["How to use", "Only while an adult is watching. Take it down afterwards. Check the stitching every time"], ["Why this one", "It rings when hit: the baby's own movement makes something happen"], ["Basis", "Research: infants aged 2–6 months learn in a single session that their own movement makes a mobile move, and remember it for a long time (leg-to-mobile experiments, over 50 years). Bell and ribbon come from practice"]]},
+        {"id": "m-ring", "name": "Wooden ring on elastic (a mobile to grasp)", "facts": [["When", "About 3–4 months (as early as 2½, as late as 4)"], ["How many", "One wooden ring"], ["Distance", "Over the chest, within reach"], ["Materials", "A smooth wooden ring too large to fit in the mouth, tied firmly to wide elastic"], ["How to use", "Only while an adult is watching. Take it down afterwards"], ["Why this one", "The elastic pulls back and returns the ring: practice for grasping"], ["Basis", "Same research as the bell. Grasping emerges at about 3–4 months. Ring and elastic come from practice"]]}
+      ] },
+      { "title": "The hanger", "items": [
+        {"id": "h-rod", "name": "One rod", "need": "One dowel or chopstick (20–30 cm), cotton thread or string", "steps": ["Tie the hanging pieces to both ends and the middle", "Tie the hanging thread at the centre, lift and watch the tilt", "Slide the knot towards the low side until the rod is level, then fix the knot with a dab of glue"], "tip": "The simplest. Start here."},
+        {"id": "h-cross", "name": "Two crossed rods", "need": "Two rods, thread", "steps": ["Cross the rods and bind the crossing with thread in an X", "Hang one piece from each end and the centre, with different thread lengths so they do not collide", "Hang from the crossing; if it tilts, slide the thread on the light side outwards"]},
+        {"id": "h-tier", "name": "Tiered mobile", "need": "Two or three rods, thread", "steps": ["Start with the lowest tier: hang a piece at each end of a short rod and find the point where it balances", "Tie that thread to one end of the rod above and hang another piece from its other end", "Balance the upper rod the same way. Always work from the bottom up"], "tip": "Built from the top, every added tier upsets the balance above."},
+        {"id": "h-hoop", "name": "A hoop", "need": "The inner ring of an embroidery hoop, three or four threads", "steps": ["Tie equal threads at three or four points on the hoop and knot them together above", "Tie the hanging pieces at even spacing around the hoop"], "tip": "Easy to balance and keeps its shape."},
+        {"id": "h-fix", "name": "Fixing to ceiling or wall", "need": "A hook rated for the load, or a wall-mounted mobile arm", "steps": ["Screw the hook into solid ceiling structure. Adhesive hooks and drawing pins fall off", "Pull down hard by hand to test it", "Set the height with the thread length: out of reach even with arms stretched"]}
+      ] },
+      { "title": "Origami folds", "items": [
+        {"id": "o-balloon", "name": "Balloon (water bomb)", "need": "One sheet", "q": "origami balloon water bomb instructions", "steps": ["Colour side out, fold corner to corner and unfold; repeat with the other corners", "Turn over; fold in half edge to edge and unfold, both ways", "Collapse along the creases into a double triangle", "Fold the two lower corners of the top layer up to the tip. Repeat behind", "Fold the side corners to the centre line. Repeat behind", "Tuck each small top flap into the pocket just made, all four", "Blow into the hole at the bottom to inflate"], "tip": "Light and three-dimensional, it turns in the slightest draught."},
+        {"id": "o-crane", "name": "Crane", "need": "One sheet", "q": "origami crane instructions", "steps": ["Fold into a triangle, then in half again into a smaller triangle", "Open the top flap and squash it into a square; turn over and repeat (square base)", "Open end down, fold the side edges to the centre line, fold the top triangle down, then unfold these creases", "Lift the bottom corner of the top layer and fold the sides in along the creases into a long diamond. Repeat behind (bird base)", "Fold the side edges to the centre line to narrow it. Repeat behind", "Inside-reverse-fold the two narrow points up and out: neck and tail", "Reverse-fold one tip for the head and spread the wings"], "tip": "Thread through the centre of the back to hang it level."},
+        {"id": "o-octa", "name": "Octahedron", "need": "Coloured paper (thicker is easier), ruler, tape", "q": "octahedron net paper model", "steps": ["Cut eight equilateral triangles with 4–5 cm sides (or copy a net: six triangles in a row with one above and one below)", "Tape four together into a pyramid without a base, twice", "Tape the two open bases together. Before closing, knot a thread inside the top point"], "tip": "Glossy paper changes with the light as it turns."},
+        {"id": "o-pinwheel", "name": "Pinwheel shape", "need": "One sheet", "q": "origami pinwheel no cut instructions", "steps": ["Colour side down, fold in half both ways to crease, then unfold", "Fold the top and bottom edges to the centre crease", "Fold the left and right edges to the centre", "Pull the inner corners of the top half out to the left and right", "Flatten them into a boat shape, then pull out the bottom half the same way", "With both halves as boats, fold the top-right point up", "Fold the bottom-left point down so all four blades turn the same way"], "tip": "It is flat: glue two back to back so it looks right from both sides."}
+      ] }
+    ],
+    "sourcesTitle": "Sources",
+    "sources": [
+      {"label": "Sen & Gredebäck (2021) Learning, motor development and memory in the mobile paradigm", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7956955"},
+      {"label": "Newborn contrast sensitivity (2015)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4309312"},
+      {"label": "Adams et al. (1994) Systematic measurement of human neonatal color vision", "url": "https://pubmed.ncbi.nlm.nih.gov/7941376/"},
+      {"label": "Infant colour vision review", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9314692/"},
+      {"label": "Smooth pursuit development in infants", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3123744"},
+      {"label": "AAP HealthyChildren: Make Baby's Room Safe", "url": "https://healthychildren.org/English/safety-prevention/at-home/pages/Make-Babys-Room-Safe.aspx"},
+      {"label": "MedlinePlus: Cribs and crib safety", "url": "https://medlineplus.gov/ency/patientinstructions/000542.htm"},
+      {"label": "The Montessori Baby (Davies & Uzodike): grasping activities", "url": "https://www.hachettebookgroup.com/wp-content/uploads/2023/06/WorkmanPublishing-Additional-Resources-MB-Grasping-activities.pdf"},
+      {"label": "Montessori visual mobiles: the sequence (practice guide)", "url": "https://montessoriedited.com/visual-mobiles-guide/"}
+    ],
+    "note": "Shapes, numbers and weeks follow Montessori practice and vary between sources. \"Basis\" separates what matches research from what is practice only. No mobile has been shown to speed up development. The instructions are ordinary steps put into words. The step diagrams were machine-generated and some folds are not exact; use \"Find a video\" when a step is unclear (opens YouTube search results in a new tab)."
+  },
   "songs": {
     "cats": {
       "lull": "Lullabies",
@@ -1705,11 +1758,11 @@
         "cat": "touch",
         "start": 5,
         "end": 36,
-        "title": "Ofune wa gitchirako (Rowing the boat)",
-        "native": "おふねはぎっちらこ",
-        "first": "おふねは ぎっちらこ ぎっちらこ ぎっちらこ",
+        "title": "Ofune ga gitchirako (Rowing the boat)",
+        "native": "おふねがぎっちらこ",
+        "first": "おふねが ぎっちらこ ぎっちらこ ぎっちらこ",
         "how": "Sit face to face, hold hands and rock slowly back and forth",
-        "q": "おふねはぎっちらこ わらべうた",
+        "q": "おふねがぎっちらこ わらべうた",
         "melody": "ofune"
       },
       {
@@ -1749,16 +1802,16 @@
         "melody": "daruma"
       },
       {
-        "id": "genkotsu",
+        "id": "hiraita",
         "cat": "hand",
         "start": 12,
         "end": 48,
-        "title": "Genkotsu-yama no tanuki-san",
-        "native": "げんこつやまのたぬきさん",
-        "first": "げんこつやまの たぬきさん",
-        "how": "Stack your fists, mime drinking, sleeping, carrying, then finish with rock-paper-scissors",
-        "q": "げんこつやまのたぬきさん わらべうた",
-        "melody": "genkotsu"
+        "title": "Hiraita hiraita (Opening and closing)",
+        "native": "ひらいたひらいた",
+        "first": "ひらいた ひらいた なんのはなが ひらいた",
+        "how": "Open both hands wide like a lotus blossom, then close them tight; older toddlers can hold hands in a circle",
+        "q": "ひらいたひらいた わらべうた",
+        "melody": "hiraita"
       },
       {
         "id": "musunde",

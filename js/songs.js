@@ -11,7 +11,7 @@
   const TRACKS = new Set([
     'edo', 'yurikago', 'brahms', 'twinkle',
     'ippon', 'chochi', 'agarime', 'ofune', 'uma', 'koko', 'daruma',
-    'genkotsu', 'musunde', 'osenbe', 'chocho', 'jacques',
+    'hiraita', 'musunde', 'osenbe', 'chocho', 'jacques',
     'nabe', 'kaeru', 'kagome', 'ochara', 'antagata', 'zuizui', 'hana', 'toryanse', 'hotaru'
   ]);
 
