@@ -31,6 +31,7 @@
     guideIndex: null, // band picked with the guide's own buttons; null follows the age
     guideForMonths: null,
     guideAll: false,
+    guideOpen: { map: { plays: false, note: false }, now: { plays: true, note: false } },
     detail: 'full', // 'simple' hides detail-only topics and the long sections
     enabledLanes: new Set(),
     nowLaneFilter: 'all',
@@ -381,15 +382,19 @@
     return i === -1 ? bands.length - 1 : i;
   }
 
-  function renderGuideBand(band, isCurrent) {
+  function renderGuideBand(band, isCurrent, playsOpen) {
     const known = new Set(state.shared.itemSchedule.map((it) => it.id));
     const rows = (state.detail === 'simple' ? band.items.slice(0, 3) : band.items).map((it) => {
-      const sched = state.shared.itemSchedule.find((x) => x.id === it.ref);
-      const lane = sched ? getLaneMeta(sched.lane) : null;
+      // Lanes that recommend the same thing: the line's own topic plus `also`.
+      const laneIds = [it.ref, ...(it.also || [])].map((id) => {
+        const entry = state.shared.itemSchedule.find((x) => x.id === id);
+        return entry && entry.lane;
+      }).filter((v, i, arr) => v && arr.indexOf(v) === i);
+      const lanes = laneIds.map((id) => getLaneMeta(id)).filter(Boolean);
       return `
         <li class="guide-row">
           <div class="guide-do">
-            ${lane ? `<span class="dot" style="background: var(${lane.colorToken});" title="${escapeHtml(lane.shortName)}"></span>` : ''}
+            <span class="guide-dots">${lanes.map((l) => `<span class="dot" style="background: var(${l.colorToken});" title="${escapeHtml(l.shortName)}"></span>`).join('')}</span>
             <span>${escapeHtml(it.do)}</span>
           </div>
           <div class="guide-effect">
@@ -397,6 +402,7 @@
             <span>${escapeHtml(it.effect)}</span>
           </div>
           <div class="guide-meta">
+            ${lanes.length > 1 ? `<span class="badge guide-shared" title="${escapeHtml(lanes.map((l) => l.shortName).join(' / '))}">${escapeHtml(t('guideShared', { n: lanes.length }))}</span>` : ''}
             <span class="badge guide-basis guide-basis--${escapeHtml(it.basis)}">${escapeHtml(t('guideBasis_' + it.basis))}</span>
             ${known.has(it.ref) ? `<button type="button" class="btn-subtle" data-open-item="${escapeHtml(it.ref)}">${escapeHtml(t('guideOpen'))}</button>` : ''}
           </div>
@@ -414,7 +420,8 @@
         <h4 class="guide-subhead">${escapeHtml(t('guideDoTitle'))}</h4>
         <ul class="guide-rows">${rows}</ul>
         ${plays.length ? `
-          <h4 class="guide-subhead">${escapeHtml(t('guidePlayTitle'))}</h4>
+          <details class="guide-fold" data-guide-fold="plays" ${playsOpen ? 'open' : ''}>
+          <summary>${escapeHtml(t('guidePlayTitle'))}<span class="guide-fold-count">${plays.length}</span></summary>
           <ul class="guide-plays">
             ${plays.map((pl) => `
               <li>
@@ -426,6 +433,7 @@
               </li>
             `).join('')}
           </ul>
+          </details>
         ` : ''}
       </section>
     `;
@@ -439,10 +447,14 @@
     if (state.guideForMonths !== state.months) { state.guideIndex = null; state.guideForMonths = state.months; }
     const nowIdx = guideBandIndexFor(state.months);
     const idx = state.guideIndex === null ? nowIdx : state.guideIndex;
-    const body = state.guideAll
-      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx)).join('')
-      : renderGuideBand(bands[idx], idx === nowIdx);
     cards.forEach((card) => {
+    // Each copy remembers which parts are unfolded. The map view starts
+    // compact; the "Right now" view starts with the play ideas showing.
+    const where = card.classList.contains('age-guide--in-map') ? 'map' : 'now';
+    const open = state.guideOpen[where];
+    const body = state.guideAll
+      ? bands.map((b, i) => renderGuideBand(b, i === nowIdx, open.plays)).join('')
+      : renderGuideBand(bands[idx], idx === nowIdx, open.plays);
     card.innerHTML = `
       <div class="guide-head">
         <div>
@@ -459,8 +471,16 @@
         </div>
       </div>
       ${body}
-      <p class="chart-note">${escapeHtml(t('guideNote'))} ${escapeHtml(t('guidePlayNote'))}</p>
+      <details class="guide-fold guide-fold--note" data-guide-fold="note" ${open.note ? 'open' : ''}>
+        <summary>${escapeHtml(t('guideAbout'))}</summary>
+        <p class="chart-note">${escapeHtml(t('guideSharedNote'))}</p>
+        <p class="chart-note">${escapeHtml(t('guideNote'))}</p>
+        <p class="chart-note">${escapeHtml(t('guidePlayNote'))}</p>
+      </details>
     `;
+    card.querySelectorAll('[data-guide-fold]').forEach((fold) => {
+      fold.addEventListener('toggle', () => { open[fold.dataset.guideFold] = fold.open; });
+    });
     card.querySelectorAll('[data-guide-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const step = Number(btn.dataset.guideStep);
