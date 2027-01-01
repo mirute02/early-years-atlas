@@ -521,8 +521,9 @@
       <details class="make-item">
         <summary>${escapeHtml(it.name)}${it.age ? `<span class="badge">${escapeHtml(it.age)}</span>` : ''}</summary>
         ${lib && it.id ? lib.getMake(it.id) : ''}
-        <p class="make-need"><b>${escapeHtml(t('makeNeed'))}</b>${escapeHtml(it.need)}</p>
-        <ol class="make-steps">${it.steps.map((st, i) => `<li>${escapeHtml(st)}${lib && it.id ? lib.getMakeStep(it.id, i + 1) : ''}</li>`).join('')}</ol>
+        ${it.facts ? `<dl class="make-facts">${it.facts.map((f) => `<dt>${escapeHtml(f[0])}</dt><dd>${escapeHtml(f[1])}</dd>`).join('')}</dl>` : ''}
+        ${it.need ? `<p class="make-need"><b>${escapeHtml(t('makeNeed'))}</b>${escapeHtml(it.need)}</p>` : ''}
+        ${it.steps ? `<ol class="make-steps">${it.steps.map((st, i) => `<li>${escapeHtml(st)}${lib && it.id ? lib.getMakeStep(it.id, i + 1) : ''}</li>`).join('')}</ol>` : ''}
         ${it.tip ? `<p class="make-tip">${escapeHtml(it.tip)}</p>` : ''}
         ${it.q ? `<a class="ctrl-btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('makeVideo'))} ↗</a>` : ''}
       </details>`;
@@ -539,6 +540,9 @@
             <h3 class="guide-subhead song-cat">${escapeHtml(g.title)}</h3>
             <div class="make-items">${g.items.map(item).join('')}</div>`).join('')}
           <p class="chart-note">${escapeHtml(data.note)}</p>
+          ${data.sources ? `
+            <h3 class="guide-subhead song-cat">${escapeHtml(data.sourcesTitle)}</h3>
+            <ul class="make-sources">${data.sources.map((x) => `<li><a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.label)} ↗</a></li>`).join('')}</ul>` : ''}
         </div>
       </details>`;
   }

@@ -102,7 +102,7 @@
   // Making section: one picture per item (assets/illustrations/make/<id>.webp)
   // and, for some folds, numbered step diagrams (<id>-<n>.webp).
   const MAKE_STEPS = {
-    'm-bw': 0, 'm-octa': 0, 'm-gobbi': 0, 'm-dancers': 0, 'm-origami': 0, 'm-spiral': 0,
+    'm-bw': 0, 'm-octa': 0, 'm-gobbi': 0, 'm-dancers': 0,
     'h-rod': 0, 'h-cross': 0, 'h-tier': 0, 'h-hoop': 0, 'h-fix': 0,
     'o-balloon': 0, 'o-crane': 7, 'o-octa': 3, 'o-pinwheel': 7
   };

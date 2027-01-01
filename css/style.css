@@ -2086,3 +2086,39 @@ a:focus-visible {
 .make-steps li + li {
   margin-top: 6px;
 }
+
+.make-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.make-facts dt {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  align-self: start;
+  white-space: nowrap;
+}
+
+.make-facts dd {
+  margin: 0;
+}
+
+.make-sources {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.make-sources a {
+  display: inline-block;
+  padding-block: 6px;
+}

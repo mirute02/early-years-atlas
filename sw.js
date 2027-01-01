@@ -1,4 +1,4 @@
-const CACHE_NAME = 'early-years-atlas-v30';
+const CACHE_NAME = 'early-years-atlas-v31';
 const ASSETS = [
   './',
   './index.html',
@@ -6,11 +6,11 @@ const ASSETS = [
   './ja/index.html',
   './en/',
   './en/index.html',
-  './css/style.css?v=30',
-  './js/illustrations.js?v=30',
-  './js/songs.js?v=30',
-  './js/charts.js?v=30',
-  './js/app.js?v=30',
+  './css/style.css?v=31',
+  './js/illustrations.js?v=31',
+  './js/songs.js?v=31',
+  './js/charts.js?v=31',
+  './js/app.js?v=31',
   './data/sources.json',
   './data/i18n/ja.json',
   './data/i18n/en.json',
@@ -164,8 +164,6 @@ const ILLUSTRATIONS = [
   './assets/illustrations/make/m-dancers.webp',
   './assets/illustrations/make/m-gobbi.webp',
   './assets/illustrations/make/m-octa.webp',
-  './assets/illustrations/make/m-origami.webp',
-  './assets/illustrations/make/m-spiral.webp',
   './assets/illustrations/make/o-balloon.webp',
   './assets/illustrations/make/o-crane-1.webp',
   './assets/illustrations/make/o-crane-2.webp',
